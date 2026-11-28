@@ -2,20 +2,767 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#092d22">
-<meta name="description" content="PHYTO-NET — explore global plant species, plant health, agriculture and smart plant technology.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103c2b">
+<meta name="description" content="PHYTO-NET: Global plant knowledge, plant health education and smart plant technology.">
 <title>PHYTO-NET | Global Plant Knowledge Network</title>
-<style>
-:root{--forest:#082d22;--forest2:#104b35;--leaf:#28764e;--red:#aa2929;--gold:#e4bf68;--cream:#f4f2e9;--paper:#fffefa;--ink:#19372b;--muted:#6c7b72;--line:#e3e9e1;--shadow:0 12px 36px #092d2210}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}.top{background:var(--forest);color:#e6eee8;padding:8px 5%;display:flex;justify-content:space-between;font-size:11px;letter-spacing:1.1px}.header{background:var(--red);color:white;position:sticky;top:0;z-index:20;box-shadow:0 5px 20px #0002}.nav{max-width:1400px;margin:auto;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand-icon{font-size:34px}.brand strong{font-size:26px;letter-spacing:.5px}.brand strong span{color:var(--gold)}.brand small{display:block;font-size:9px;letter-spacing:2.5px;margin-top:3px}.links{display:flex;gap:4px;flex-wrap:wrap}.links button{border:0;background:transparent;color:white;font-weight:700;font-size:12px;padding:10px;border-radius:8px}.links button:hover,.links button.active{background:#ffffff20;color:var(--gold)}.menu{display:none;background:transparent;color:white;border:1px solid #ffffff80;border-radius:8px;padding:9px}.page{display:none;min-height:75vh;animation:fade .2s}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.wrap{max-width:1240px;margin:auto;padding:48px 24px}.hero{min-height:520px;color:white;background:linear-gradient(90deg,#04271ff2,#04271fb8 58%,#04271f35),url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1900&q=85') center/cover;display:flex;align-items:center}.hero-inner{max-width:1240px;margin:auto;padding:65px 24px;width:100%}.eyebrow{font-size:11px;font-weight:900;letter-spacing:3px;color:var(--leaf);text-transform:uppercase}.hero .eyebrow{color:var(--gold)}h1{font-size:clamp(42px,6vw,76px);line-height:1.03;max-width:850px;margin:18px 0;letter-spacing:-2px}.hero p{max-width:700px;color:#e4eee7;font-size:18px;line-height:1.7}.searchbar{display:flex;gap:10px;max-width:760px;margin-top:25px}.searchbar input{flex:1;min-width:0;border:0;border-radius:10px;padding:17px}.btn{border:0;border-radius:9px;padding:13px 18px;font-weight:800}.gold{background:var(--gold);color:var(--forest)}.green{background:var(--forest2);color:white}.redbtn{background:var(--red);color:white}.outline{background:transparent;color:white;border:1px solid #ffffff99;margin-top:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:1080px;margin:-25px auto 0;position:relative;padding:0 15px}.stat{background:white;border-radius:13px;padding:19px;text-align:center;box-shadow:var(--shadow)}.stat b{display:block;color:var(--forest2);font-size:20px}.stat span{font-size:11px;color:var(--muted)}.heading{margin-bottom:25px}.heading h2{color:var(--forest);font-size:clamp(28px,4vw,39px);margin:9px 0}.heading p{color:var(--muted);max-width:780px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}.cardbody{padding:19px}.card h3{margin:8px 0;color:var(--forest)}.card p{color:var(--muted);line-height:1.6}.plantimg{height:190px;width:100%;object-fit:cover;background:#e5eddf;display:block}.placeholder{height:190px;display:grid;place-items:center;font-size:65px;background:linear-gradient(135deg,#e1eddf,#f6edcf)}.tag{display:inline-block;border-radius:20px;background:#e8f1e7;color:#286144;padding:5px 10px;font-size:10px;font-weight:800}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.searchline{display:flex;gap:9px;max-width:800px;margin:20px 0}.searchline input{flex:1;min-width:0;padding:14px;border:1px solid var(--line);border-radius:9px}.hint{font-size:12px;color:var(--muted);line-height:1.6}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.filter{border:1px solid #cbd8cd;background:white;color:var(--forest);padding:8px 13px;border-radius:25px}.filter.active{background:var(--forest2);color:white}.dashboard{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:30px}.panel{background:white;border-radius:15px;padding:23px;box-shadow:var(--shadow)}.panel h3{color:var(--forest);margin-top:0}.quickgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{border:0;background:#edf3e9;color:var(--forest);text-align:left;padding:17px;border-radius:11px;font-weight:800}.quick span{display:block;font-size:25px;margin-bottom:6px}.articleline{padding:12px 0;border-bottom:1px solid var(--line)}.articleline:last-child{border:0}.articleline small{color:var(--leaf);font-weight:800}.articleline h4{margin:4px 0}.articleline button,.textbtn{background:none;border:0;color:var(--leaf);font-weight:800;padding:0}.notice{background:#fff5dd;color:#72551b;border:1px solid #efdfa9;padding:14px;border-radius:10px;margin-top:18px;font-size:12px;line-height:1.6}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.aboutbox{background:var(--forest);color:white;padding:32px;border-radius:20px}.aboutbox h2{color:white}.aboutbox p{color:#d6e5da;line-height:1.8}.devicegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.device{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}.device .ico{font-size:32px}.device h3{color:var(--forest);margin:8px 0}.device p{font-size:13px;color:var(--muted);line-height:1.6}.chat{background:white;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}.chathead{background:var(--forest);color:white;padding:18px}.chatlog{height:330px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}.bubble{padding:12px 15px;border-radius:13px;max-width:88%;white-space:pre-wrap;line-height:1.55;font-size:14px}.bot{background:#edf3e9;align-self:flex-start}.user{background:#dceee0;align-self:flex-end}.chatform{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line)}.chatform input{flex:1;min-width:0;padding:13px;border:1px solid var(--line);border-radius:8px}.modal{display:none;position:fixed;inset:0;background:#00150fbd;z-index:50;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{background:white;border-radius:16px;max-width:780px;width:100%;max-height:88vh;overflow:auto;padding:25px}.modalhead{display:flex;justify-content:space-between;gap:15px}.close{border:0;background:#edf1eb;border-radius:50%;width:36px;height:36px}.profilegrid{display:grid;grid-template-columns:220px 1fr;gap:20px}.profilegrid img{width:100%;height:220px;object-fit:cover;border-radius:12px}.source{font-size:11px;color:var(--muted)}.source a{color:var(--leaf)}.code{background:#102019;color:#dcf4e1;padding:16px;border-radius:10px;overflow:auto;font:12px/1.6 monospace;white-space:pre}.device-status{padding:13px;background:#edf3e9;border-radius:10px;margin:12px 0;font-size:13px}footer{background:var(--forest);color:white;text-align:center;padding:28px 15px;margin-top:35px}footer p{color:#c8d9ce;font-size:12px}
-@media(max-width:950px){.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--red);padding:12px;flex-direction:column;align-items:stretch}.links.open{display:flex}.links button{text-align:left}.menu{display:block}.grid,.devicegrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.top span:last-child{display:none}.nav{padding:12px 16px}.brand strong{font-size:22px}.hero{min-height:480px}.hero-inner{padding:55px 20px}.hero p{font-size:15px}.searchbar,.searchline{flex-direction:column}.stats{grid-template-columns:repeat(2,1fr);margin:15px auto}.wrap{padding:35px 17px}.grid,.devicegrid,.dashboard,.split{grid-template-columns:1fr}.profilegrid{grid-template-columns:1fr}.profilegrid img{height:200px}.chatform{flex-wrap:wrap}.chatform input{flex-basis:100%}}
-.links button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.panel p{line-height:1.65}.cardbody{line-height:1.6}.page .heading{padding-top:5px}#diseaseCards .card{height:100%}
 
-/* STUDY VIDEOS */
-.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
-.video-card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
-.video-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#102019}
-.video-info{padding:18px}.video-info h3{color:var(--forest);margin:10px 0 7px}.video-info p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
-.video-search{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.video-search input{flex:1;min-width:220px;padding:13px;border:1px solid var(--line);border
+<style>
+:root{
+ --green:#103c2b;
+ --green2:#1d6545;
+ --leaf:#38865a;
+ --gold:#d8b96d;
+ --cream:#f4f6ef;
+ --white:#fff;
+ --ink:#18372b;
+ --muted:#718078;
+ --border:#e0e8df;
+ --shadow:0 12px 35px rgba(16,60,43,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#08251b;color:#dce9df;padding:8px 5%;font-size:11px;letter-spacing:1.5px;display:flex;justify-content:space-between}
+header{position:sticky;top:0;z-index:50;background:var(--green);color:white;box-shadow:0 5px 20px #0002}
+.nav{max-width:1350px;margin:auto;padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px;text-decoration:none;color:white}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;font-weight:400}
+.navlinks{display:flex;flex-wrap:wrap;gap:3px}
+.navlinks button{background:none;border:0;color:white;padding:10px 11px;border-radius:7px;font-size:12px;font-weight:bold}
+.navlinks button:hover,.navlinks button.active{background:#ffffff20;color:var(--gold)}
+.menu{display:none;background:transparent;color:white;border:1px solid #ffffff70;border-radius:7px;padding:9px}
+.page{display:none;min-height:75vh}
+.page.active{display:block;animation:appear .25s ease}
+@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.container{max-width:1200px;margin:auto;padding:48px 22px}
+.hero{min-height:540px;background:linear-gradient(90deg,#06271feF,#06271fb8 60%,#06271f33),url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:white}
+.hero-content{max-width:1200px;margin:auto;padding:65px 25px;width:100%}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:900;color:var(--leaf)}
+.hero .kicker{color:var(--gold)}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.05;max-width:850px;margin:18px 0}
+.hero p{font-size:17px;line-height:1.8;color:#e4eee7;max-width:680px}
+.hero-search{display:flex;gap:10px;max-width:720px;margin-top:25px}
+.hero-search input{flex:1;min-width:0;padding:17px;border:0;border-radius:9px}
+.btn{border:0;border-radius:8px;padding:13px 18px;font-weight:800}
+.btn-gold{background:var(--gold);color:var(--green)}
+.btn-green{background:var(--green2);color:white}
+.btn-light{background:#edf3e9;color:var(--green)}
+.btn-red{background:#a83b35;color:white}
+.section-title{margin-bottom:26px}
+.section-title h2{font-size:clamp(28px,4vw,40px);color:var(--green);margin:8px 0}
+.section-title p{max-width:800px;color:var(--muted);line-height:1.7}
+.stats{max-width:1050px;margin:-25px auto 0;padding:0 15px;display:grid;grid-template-columns:repeat(4,1fr);gap:13px;position:relative}
+.stat{background:white;padding:20px;border-radius:12px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:23px;color:var(--green2)}
+.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.card-img{width:100%;height:190px;object-fit:cover;background:#e5eee1;display:block}
+.card-body{padding:19px}
+.card h3{margin:8px 0;color:var(--green)}
+.card p{font-size:14px;line-height:1.65;color:var(--muted)}
+.tag{display:inline-block;background:#e8f2e8;color:var(--green2);font-size:10px;font-weight:bold;padding:5px 10px;border-radius:20px}
+.search-row{display:flex;gap:10px;max-width:850px;margin:20px 0}
+.search-row input,.field{width:100%;padding:14px;border:1px solid var(--border);border-radius:8px;background:white}
+.search-row input{flex:1;min-width:0}
+.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.notice{background:#fff5dc;border:1px solid #eedca7;color:#755c25;padding:15px;border-radius:9px;font-size:12px;line-height:1.7;margin:18px 0}
+.panel{background:white;border-radius:14px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.panel h3{color:var(--green);margin-top:0}
+.dashboard{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick{border:0;background:#edf3e9;color:var(--green);padding:18px;text-align:left;border-radius:10px;font-weight:bold}
+.quick span{display:block;font-size:25px;margin-bottom:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.darkbox{background:var(--green);color:white;padding:32px;border-radius:18px}
+.darkbox h2{color:white}
+.darkbox p{color:#d8e8dc;line-height:1.8}
+.device-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.device{background:white;padding:20px;border:1px solid var(--border);border-radius:12px}
+.device-icon{font-size:32px}
+.device h3{color:var(--green)}
+.device p{font-size:13px;line-height:1.6;color:var(--muted)}
+.chat{background:white;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.chat-head{background:var(--green);color:white;padding:18px}
+.chat-log{height:310px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:88%;padding:12px 15px;border-radius:12px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.bot{background:#edf3e9;align-self:flex-start}
+.user{background:#dceee0;align-self:flex-end}
+.chat-form{display:flex;gap:10px;padding:14px;border-top:1px solid var(--border)}
+.chat-form input{flex:1;min-width:0;padding:13px;border:1px solid var(--border);border-radius:8px}
+.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.video-card{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.video-card iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.video-info{padding:17px}
+.video-info h3{color:var(--green)}
+.video-info p{color:var(--muted);font-size:13px;line-height:1.6}
+.article{padding:15px 0;border-bottom:1px solid var(--border)}
+.article h3{margin:5px 0}
+.article a{color:var(--green2);font-weight:bold;font-size:13px}
+.status{background:#edf3e9;padding:13px;border-radius:9px;margin:12px 0;font-size:13px}
+footer{background:#08251b;color:white;text-align:center;padding:30px 15px;margin-top:35px}
+footer p{color:#c8d9ce;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#00150fbd;z-index:100;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-content{background:white;border-radius:15px;padding:25px;max-width:750px;width:100%;max-height:88vh;overflow:auto}
+.close{float:right;border:0;background:#edf3e9;border-radius:50%;width:35px;height:35px}
+@media(max-width:950px){
+ .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--green);padding:12px;flex-direction:column}
+ .navlinks.open{display:flex}
+ .navlinks button{text-align:left}
+ .menu{display:block}
+ .grid,.device-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .topbar span:last-child{display:none}
+ .hero{min-height:470px}
+ .hero-content{padding:45px 20px}
+ .hero-search,.search-row{flex-direction:column}
+ .stats{grid-template-columns:repeat(2,1fr);margin:15px auto}
+ .container{padding:35px 16px}
+ .grid,.device-grid,.dashboard,.split,.video-grid{grid-template-columns:1fr}
+ .chat-form{flex-wrap:wrap}
+ .chat-form input{flex-basis:100%}
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+</head>
+
+<body>
+
+<div class="topbar">
+<span>🌍 GLOBAL PLANT KNOWLEDGE NETWORK</span>
+<span>PHYTO-BILLY-2026 · RWANDA</span>
+</div>
+
+<header>
+<nav class="nav">
+<a class="logo" href="#" onclick="go('home');return false">🌿 PHYTO<span>-NET</span><small>PLANTS • KNOWLEDGE • TECHNOLOGY</small></a>
+<button class="menu" onclick="toggleMenu()">☰ MENU</button>
+<div class="navlinks" id="navlinks">
+<button class="active" data-page="home">Home</button>
+<button data-page="plants">Plant Explorer</button>
+<button data-page="health">Plant Health</button>
+<button data-page="diseases">Diseases</button>
+<button data-page="monitor">Live Monitor</button>
+<button data-page="articles">Articles</button>
+<button data-page="videos">Study Videos</button>
+<button data-page="devices">Devices</button>
+<button data-page="assistant">AI Assistant</button>
+<button data-page="about">About</button>
+</div>
+</nav>
+</header>
+
+<!-- HOME -->
+<section class="page active" id="home">
+<div class="hero">
+<div class="hero-content">
+<div class="kicker">Discover the world of plants</div>
+<h1>Knowledge that helps plants thrive.</h1>
+<p>Explore plant species, learn about plant health, discover agricultural knowledge and connect technology with nature through PHYTO-NET.</p>
+<form class="hero-search" onsubmit="event.preventDefault();document.getElementById('plantSearch').value=document.getElementById('heroSearch').value;go('plants');searchPlants()">
+<input id="heroSearch" placeholder="Search a plant by its name..." required>
+<button class="btn btn-gold">Explore Plants →</button>
+</form>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><b>Global</b><span>Plant species discovery</span></div>
+<div class="stat"><b>AI</b><span>Image recognition demo</span></div>
+<div class="stat"><b>Smart</b><span>Plant-care technology</span></div>
+<div class="stat"><b>Rwanda</b><span>Student innovation</span></div>
+</div>
+
+<div class="container">
+<div class="section-title">
+<div class="kicker">Welcome to PHYTO-NET</div>
+<h2>Explore. Understand. Protect.</h2>
+<p>A plant knowledge platform bringing together botanical information, plant-health education, agriculture and smart technology.</p>
+</div>
+
+<div class="grid">
+<div class="card"><div class="card-body"><span class="tag">01 · DISCOVER</span><h3>🌱 Plant Explorer</h3><p>Search plant species using their common or scientific names through a global biodiversity database.</p><button class="btn btn-green" onclick="go('plants')">Explore plants</button></div></div>
+<div class="card"><div class="card-body"><span class="tag">02 · LEARN</span><h3>🩺 Plant Health</h3><p>Learn about plant symptoms, image recognition and responsible plant-care practices.</p><button class="btn btn-green" onclick="go('health')">Explore health</button></div></div>
+<div class="card"><div class="card-body"><span class="tag">03 · CONNECT</span><h3>⚙️ Smart Technology</h3><p>Explore the connection between plants, Arduino boards, sensors and digital monitoring.</p><button class="btn btn-green" onclick="go('devices')">Explore devices</button></div></div>
+</div>
+
+<div class="dashboard">
+<div class="panel">
+<h3>🌿 Explore PHYTO-NET</h3>
+<div class="quick-grid">
+<button class="quick" onclick="go('plants')"><span>🌳</span>Plant Explorer</button>
+<button class="quick" onclick="go('diseases')"><span>🔬</span>Disease Library</button>
+<button class="quick" onclick="go('articles')"><span>📚</span>Articles</button>
+<button class="quick" onclick="go('monitor')"><span>📟</span>Plant Monitor</button>
+</div>
+</div>
+<div class="panel">
+<h3>🌍 Useful plant resources</h3>
+<p><a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF — Global Biodiversity Information Facility</a></p>
+<p><a href="https://powo.science.kew.org/" target="_blank" rel="noopener">Kew — Plants of the World Online</a></p>
+<p><a href="https://www.fao.org/" target="_blank" rel="noopener">FAO — Food and Agriculture Organization</a></p>
+<p><a href="https://www.rab.gov.rw/" target="_blank" rel="noopener">Rwanda Agriculture and Animal Resources Development Board</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PLANT EXPLORER -->
+<section class="page" id="plants">
+<div class="container">
+<div class="section-title">
+<div class="kicker">Global botanical discovery</div>
+<h2>Plant Explorer</h2>
+<p>Search plant names and explore scientific records from GBIF. Try names such as Tomato, Maize, Coffee, Banana or Mangifera indica.</p>
+</div>
+<div class="search-row">
+<input id="plantSearch" placeholder="Enter common or scientific plant name...">
+<button class="btn btn-green" onclick="searchPlants()">Search plants</button>
+</div>
+<div id="plantStatus" class="hint">Enter a plant name to begin searching.</div>
+<div id="plantResults" class="grid"></div>
+<div class="notice">Plant records are provided by GBIF. A taxonomic record does not automatically provide complete growing instructions, disease diagnoses or treatments.</div>
+</div>
+</section>
+
+<!-- PLANT HEALTH -->
+<section class="page" id="health">
+<div class="container">
+<div class="section-title">
+<div class="kicker">Plant health learning centre</div>
+<h2>Plant Health & Image Recognition</h2>
+<p>Upload a plant photograph to let MobileNet identify broad visual categories. You can also learn about symptoms and plant-care questions.</p>
+</div>
+
+<div class="split">
+<div class="panel">
+<h3>📷 Plant Image Recognition</h3>
+<p class="hint">Choose a clear photograph of a plant or leaf.</p>
+<input class="field" type="file" id="plantImage" accept="image/*">
+<img id="imagePreview" alt="Selected plant image" style="display:none;width:100%;max-height:300px;object-fit:contain;margin-top:15px;border-radius:10px">
+<br><br>
+<button class="btn btn-green" onclick="recognizePlant()">Recognize image</button>
+<div id="visionStatus" class="status">The image model will load when you start recognition.</div>
+<div id="visionResult"></div>
+</div>
+
+<div class="panel">
+<h3>🩺 Plant Health Questions</h3>
+<p>Describe what you observe on your plant. Include the plant name and visible symptoms.</p>
+<textarea id="symptoms" class="field" rows="5" placeholder="Example: My tomato plant has yellow leaves and brown spots..."></textarea>
+<br><br>
+<button class="btn btn-green" onclick="analyzeSymptoms()">Study these symptoms</button>
+<div id="symptomResult" class="status">Your symptom notes will be reviewed using the educational guide.</div>
+</div>
+</div>
+
+<div class="notice">Important: MobileNet is a general image classifier, not a specialist plant disease detector. Symptom guidance is educational and cannot confirm a diagnosis. Ask a qualified agricultural adviser before treating serious crop problems.</div>
+</div>
+</section>
+
+<!-- DISEASE LIBRARY -->
+<section class="page" id="diseases">
+<div class="container">
+<div class="section-title">
+<div class="kicker">Plant disease education</div>
+<h2>Disease Library</h2>
+<p>Learn about common plant-health problems, their symptoms, possible causes and prevention.</p>
+</div>
+<div class="search-row">
+<input id="diseaseSearch" placeholder="Search a disease or symptom..." oninput="filterDiseases()">
+</div>
+<div class="grid" id="diseaseCards"></div>
+</div>
+</section>
+
+<!-- MONITOR -->
+<section class="page" id="monitor">
+<div class="container">
+<div class="section-title">
+<div class="kicker">PHYTO-BILLY-2026 prototype</div>
+<h2>Smart Plant Monitoring</h2>
+<p>A demonstration dashboard for the three sample plants in the PHYTO-NET project.</p>
+</div>
+
+<div class="grid">
+<div class="card"><div class="card-body"><span class="tag">PLANT A</span><h3>🌿 Healthy Plant</h3><p>Demonstration case: plant with suitable growing conditions.</p><div class="status">Example status: Healthy</div></div></div>
+<div class="card"><div class="card-body"><span class="tag">PLANT B</span><h3>🪴 Dry Soil Plant</h3><p>Demonstration case: plant that needs a soil-moisture check.</p><div class="status">Example status: Soil is dry</div></div></div>
+<div class="card"><div class="card-body"><span class="tag">PLANT C</span><h3>🍂 Unhealthy Plant</h3><p>Demonstration case: unhealthy plant in dry soil.</p><div class="status">Example status: Needs inspection</div></div></div>
+</div>
+
+<div class="dashboard">
+<div class="panel">
+<h3>📟 Sensor readings</h3>
+<p>Soil moisture: <b id="soilValue">--</b></p>
+<p>Temperature: <b id="tempValue">--</b></p>
+<p>Humidity: <b id="humidityValue">--</b></p>
+<p>Buzzer: <b id="buzzerValue">Not connected</b></p>
+<div id="monitorStatus" class="status">No live Arduino readings received yet.</div>
+<button class="btn btn-green" onclick="refreshMonitor()">Refresh display</button>
+</div>
+<div class="panel">
+<h3>🔌 Prototype components</h3>
+<ul>
+<li>Arduino UNO R3</li>
+<li>YL-69 soil moisture sensor</li>
+<li>DHT11 temperature and humidity sensor</li>
+<li>16×2 LCD with I2C module</li>
+<li>Buzzer</li>
+<li>5V water pump with suitable driver or relay</li>
+<li>Separate suitable pump power supply</li>
+</ul>
+</div>
+</div>
+<div class="notice">These are demonstration values until the hardware is actually connected. The website does not control a pump or receive real sensor data without suitable firmware and a communication connection. Never power a pump directly from an Arduino I/O pin.</div>
+</div>
+</section>
+
+<!-- ARTICLES -->
+<section class="page" id="articles">
+<div class="container">
+<div class="section-title">
+<div class="kicker">Knowledge and learning</div>
+<h2>Plant Knowledge Articles</h2>
+<p>Educational reading about plant biology, agriculture, plant care and technology.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="card-body"><span class="tag">BOTANY</span><h3>Understanding Plant Photosynthesis</h3><p>Learn how plants use sunlight, water and carbon dioxide to make food.</p><a href="https://www.britannica.com/science/photosynthesis" target="_blank" rel="noopener">Read more ↗</a></div></div>
+<div class="card"><div class="card-body"><span class="tag">AGRICULTURE</span><h3>Understanding Soil Health</h3><p>Discover why soil structure, nutrients, water and living organisms matter.</p><a href="https://www.fao.org/soils-portal/en/" target="_blank" rel="noopener">Read more ↗</a></div></div>
+<div class="card"><div class="card-body"><span class="tag">PLANT CARE</span><h3>Water and Plant Growth</h3><p>Explore the role of water in plant transport, growth and development.</p><a href="https://extension.umn.edu/planting-and-growing-guides/watering" target="_blank" rel="noopener">Read more ↗</a></div></div>
+<div class="card"><div class="card-body"><span class="tag">TECHNOLOGY</span><h3>Smart Agriculture</h3><p>Learn how sensors and digital systems can help monitor growing conditions.</p><a href="https://www.fao.org/digital-agriculture/en/" target="_blank" rel="noopener">Read more ↗</a></div></div>
+<div class="card"><div class="card-body"><span class="tag">RWANDA</span><h3>Agriculture in Rwanda</h3><p>Explore agricultural information and research from Rwanda's agriculture institutions.</p><a href="https://www.rab.gov.rw/" target="_blank" rel="noopener">Visit RAB ↗</a></div></div>
+<div class="card"><div class="card-body"><span class="tag">BIODIVERSITY</span><h3>Why Plant Biodiversity Matters</h3><p>Understand the importance of plant diversity for ecosystems and people.</p><a href="https://www.cbd.int/" target="_blank" rel="noopener">Learn more ↗</a></div></div>
+</div>
+</div>
+</section>
+
+<!-- STUDY VIDEOS -->
+<section class="page" id="videos">
+<div class="container">
+<div class="section-title">
+<div class="kicker">Watch and learn</div>
+<h2>Study Videos</h2>
+<p>Educational videos to support plant science, agriculture and technology learning.</p>
+</div>
+<div class="video-grid">
+<div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/sQK3Yr4Sc_k" title="Photosynthesis learning video" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Photosynthesis</h3><p>Learn how plants make their own food using light energy.</p></div></div>
+<div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/UPBMG5EYydo" title="Plant growth learning video" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Plant Growth</h3><p>Explore the stages and conditions involved in plant growth.</p></div></div>
+<div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/2F3r5x1o7xw" title="Arduino introduction video" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Introduction to Arduino</h3><p>Discover microcontrollers and how they are used in projects.</p></div></div>
+<div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/6a7p2Y7v9mQ" title="Soil and agriculture video" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Soil and Agriculture</h3><p>Learn why soil is important for plant growth and farming.</p></div></div>
+</div>
+<p class="hint">Video availability depends on the original publisher and YouTube settings.</p>
+</div>
+</section>
+
+<!-- DEVICES -->
+<section class="page" id="devices">
+<div class="container">
+<div class="section-title">
+<div class="kicker">Hardware connection centre</div>
+<h2>Connect Your Devices</h2>
+<p>Explore supported ways to connect microcontrollers, sensors and computers to PHYTO-NET.</p>
+</div>
+
+<div class="device-grid">
+<div class="device"><div class="device-icon">🔌</div><h3>Arduino UNO / Mega</h3><p>Compatible desktop browsers can communicate with supported boards using USB Serial.</p><button class="btn btn-green" onclick="connectUSB()">Connect USB</button></div>
+<div class="device"><div class="device-icon">📡</div><h3>ESP32</h3><p>Use Wi-Fi to send sensor readings to a secure server or gateway.</p><button class="btn btn-light" onclick="showGuide('esp32')">Connection guide</button></div>
+<div class="device"><div class="device-icon">📶</div><h3>ESP8266</h3><p>Connect through Wi-Fi and a suitable server endpoint.</p><button class="btn btn-light" onclick="showGuide('esp8266')">Connection guide</button></div>
+<div class="device"><div class="device-icon">🍓</div><h3>Raspberry Pi</h3><p>Can act as a local gateway, data collector or server.</p><button class="btn btn-light" onclick="showGuide('pi')">Connection guide</button></div>
+<div class="device"><div class="device-icon">🌡️</div><h3>Plant Sensors</h3><p>Soil moisture, temperature, humidity and other suitable sensors.</p><button class="btn btn-light" onclick="showGuide('sensors')">Sensor guide</button></div>
+<div class="device"><div class="device-icon">🌐</div><h3>SIM / GSM Module</h3><p>A cellular module can send data through a mobile network using suitable firmware and a data service.</p><button class="btn btn-light" onclick="showGuide('sim')">SIM guide</button></div>
+</div>
+
+<div id="deviceGuide" class="panel" style="display:none;margin-top:22px"></div>
+<div class="panel" style="margin-top:22px">
+<h3>USB connection status</h3>
+<div class="status" id="usbStatus">No USB device connected.</div>
+<button class="btn btn-red" onclick="disconnectUSB()" id="disconnectBtn" disabled>Disconnect</button>
+<p class="hint">USB Serial support depends on browser, device and operating system. Use HTTPS or localhost and a compatible desktop browser such as Chrome or Edge.</p>
+</div>
+
+<div class="notice">A website cannot automatically connect to every device. USB boards need a supported browser and firmware. ESP boards, Raspberry Pi and SIM modules need their own communication software and a reachable server. Never publish Wi-Fi passwords or private API keys in this file.</div>
+</div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section class="page" id="assistant">
+<div class="container">
+<div class="section-title">
+<div class="kicker">Ask · Learn · Explore</div>
+<h2>PHYTO-NET Assistant</h2>
+<p>Ask questions about plants, plant science, agriculture and your innovation project.</p>
+</div>
+<div class="chat">
+<div class="chat-head"><b>🌿 PHYTO Assistant</b><div id="aiStatus">Educational assistant mode</div></div>
+<div class="chat-log" id="chatLog"><div class="bubble bot">Welcome to PHYTO-NET! Ask me about plant science, plant care or agriculture.</div></div>
+<form class="chat-form" onsubmit="sendMessage(event)">
+<input id="chatInput" placeholder="Ask a plant-related question..." required>
+<button class="btn btn-green">Send</button>
+</form>
+</div>
+<div class="notice">This version uses a basic educational response system. A genuine AI assistant needs a secure backend connected to an AI service. Do not put a private API key in a public website.</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+<div class="container">
+<div class="split">
+<div class="darkbox">
+<div style="font-size:55px">🌱</div>
+<div class="kicker" style="color:var(--gold)">Student innovation</div>
+<h2>About Billy & PHYTO-BILLY-2026</h2>
+<p>PHYTO-NET is part of the PHYTO-BILLY-2026 innovation project. It is a student initiative in Rwanda exploring the connection between plant knowledge, plant care and technology.</p>
+</div>
+<div>
+<div class="kicker">Our mission</div>
+<h2>Knowledge for plants and people.</h2>
+<p>PHYTO-NET aims to make plant information easier to explore and understand. It brings together global plant discovery, educational resources, plant-health learning and smart monitoring ideas.</p>
+<h3>Project objectives</h3>
+<ul>
+<li>Explore plant species from global databases.</li>
+<li>Learn about plant health and responsible care.</li>
+<li>Support agricultural education.</li>
+<li>Connect plant monitoring with Arduino technology.</li>
+<li>Encourage innovation and environmental awareness.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<b>🌿 PHYTO-NET</b>
+<p>THE GLOBAL PLANT KNOWLEDGE NETWORK</p>
+<p>Part of PHYTO-BILLY-2026 · Rwanda</p>
+<p>Educational platform. Plant records from GBIF. Verify plant-health decisions with qualified agricultural experts.</p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<button class="close" onclick="closeModal()">✕</button>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<script>
+/* =========================================
+   PHYTO-NET WEBSITE JAVASCRIPT
+   ========================================= */
+
+/* PAGE NAVIGATION */
+function go(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
+ document.querySelectorAll(".navlinks button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+ document.getElementById("navlinks").classList.remove("open");
+ history.replaceState(null,"","#"+id);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>go(button.dataset.page));
+});
+function toggleMenu(){
+ document.getElementById("navlinks").classList.toggle("open");
+}
+window.addEventListener("load",()=>{
+ const id=location.hash.replace("#","");
+ if(document.getElementById(id)?.classList.contains("page"))go(id);
+});
+
+/* SAFE TEXT DISPLAY */
+function safeText(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+/* GLOBAL PLANT SEARCH USING GBIF */
+async function searchPlants(){
+ const query=document.getElementById("plantSearch").value.trim();
+ const results=document.getElementById("plantResults");
+ const status=document.getElementById("plantStatus");
+ if(!query){status.textContent="Please enter a plant name.";return}
+ results.innerHTML="";
+ status.textContent="Searching the global plant database...";
+ try{
+  const url="https://api.gbif.org/v1/species/search?q="+encodeURIComponent(query)+"&rank=SPECIES&highertaxon_key=6&status=ACCEPTED&limit=18";
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Database unavailable");
+  const data=await response.json();
+  if(!data.results||data.results.length===0){
+   status.textContent="No matching plant records found. Try another name.";
+   return;
+  }
+  status.textContent="Found "+data.count.toLocaleString()+" matching records. Showing up to 18.";
+  for(const plant of data.results){
+   const name=plant.canonicalName||plant.scientificName||"Plant";
+   const card=document.createElement("article");
+   card.className="card";
+   card.innerHTML=`
+    <div class="card-body">
+     <span class="tag">${safeText(plant.rank||"PLANT")}</span>
+     <h3>${safeText(name)}</h3>
+     <p><i>${safeText(plant.scientificName||"Scientific name unavailable")}</i></p>
+     <p>Family: ${safeText(plant.family||"Not recorded")}</p>
+     <p>Genus: ${safeText(plant.genus||"Not recorded")}</p>
+     <button class="btn btn-green">View record</button>
+     <p class="hint">Source: GBIF</p>
+    </div>`;
+   card.querySelector("button").addEventListener("click",()=>{
+    showPlantRecord(plant.key,name,plant.scientificName,plant.family,plant.rank);
+   });
+   results.appendChild(card);
+  }
+ }catch(error){
+  status.textContent="Unable to reach GBIF. Check your internet connection and try again.";
+ }
+}
+async function showPlantRecord(key,name,scientific,family,rank){
+ const modal=document.getElementById("modal");
+ document.getElementById("modalBody").innerHTML=`
+  <h2>${safeText(name)}</h2>
+  <p><i>${safeText(scientific||"")}</i></p>
+  <p><b>Family:</b> ${safeText(family||"Not recorded")}</p>
+  <p><b>Rank:</b> ${safeText(rank||"Not recorded")}</p>
+  <p>GBIF provides biodiversity and taxonomy records. Growing conditions and disease information may need additional sources.</p>
+  <a href="https://www.gbif.org/species/${encodeURIComponent(key)}" target="_blank" rel="noopener">Open original GBIF record ↗</a>`;
+ modal.classList.add("show");
+}
+
+/* PLANT IMAGE PREVIEW */
+document.getElementById("plantImage").addEventListener("change",function(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/"))return;
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const image=document.getElementById("imagePreview");
+  image.src=e.target.result;
+  image.style.display="block";
+  document.getElementById("visionResult").innerHTML="";
+ };
+ reader.readAsDataURL(file);
+});
+
+/* MOBILENET IMAGE RECOGNITION */
+let mobileNetModel=null;
+async function recognizePlant(){
+ const file=document.getElementById("plantImage").files[0];
+ const status=document.getElementById("visionStatus");
+ const result=document.getElementById("visionResult");
+ if(!file){status.textContent="Please choose an image first.";return}
+ status.textContent="Loading image recognition model...";
+ result.innerHTML="";
+ try{
+  if(!mobileNetModel){
+   if(!window.mobilenet)throw new Error("Recognition library did not load");
+   mobileNetModel=await mobilenet.load();
+  }
+  status.textContent="Recognizing image...";
+  const image=document.getElementById("imagePreview");
+  const predictions=await mobileNetModel.classify(image);
+  status.textContent="Recognition complete.";
+  result.innerHTML="<h4>Recognition results</h4>"+predictions.map(p=>
+   `<p>${safeText(p.className)} — ${(p.probability*100).toFixed(1)}%</p>`
+  ).join("");
+  result.innerHTML+="<p class='hint'>These are general image classifications, not confirmed plant species or disease diagnoses.</p>";
+ }catch(error){
+  status.textContent="Could not run image recognition. Check your internet connection and try again.";
+ }
+}
+
+/* EDUCATIONAL SYMPTOM GUIDE */
+function analyzeSymptoms(){
+ const text=document.getElementById("symptoms").value.trim();
+ const output=document.getElementById("symptomResult");
+ if(!text){output.textContent="Please describe the symptoms first.";return}
+ const lower=text.toLowerCase();
+ let advice="Your description is not enough to identify a specific problem. Check the plant, soil moisture, light, recent weather and visible changes.";
+ if(lower.includes("yellow")){
+  advice="Yellow leaves can be linked to watering problems, nutrient availability, natural leaf ageing, pests or disease. Check whether the soil is too wet or too dry and inspect the whole plant.";
+ }
+ if(lower.includes("brown")||lower.includes("spot")){
+  advice="Brown spots can have several causes, including fungal or bacterial diseases, sun damage and physical injury. Observe whether spots spread and check both sides of the leaves.";
+ }
+ if(lower.includes("wilt")||lower.includes("dry")){
+  advice="Wilting can be associated with insufficient water, root problems, heat or disease. Check soil moisture before watering and inspect the roots if appropriate.";
+ }
+ if(lower.includes("white")||lower.includes("powder")){
+  advice="White powdery areas may be associated with powdery mildew or other surface deposits. Inspect carefully and seek local agricultural advice before choosing a treatment.";
+ }
+ output.textContent=advice+" This is educational guidance, not a confirmed diagnosis.";
+}
+
+/* DISEASE LIBRARY */
+const diseases=[
+ {name:"Powdery Mildew",type:"Fungal disease",symptoms:"White powder-like growth on leaves and stems.",cause:"Fungal organisms that develop under suitable environmental conditions.",prevention:"Improve air circulation, avoid overcrowding and monitor plants regularly."},
+ {name:"Leaf Spot",type:"Plant disease symptom",symptoms:"Brown, black or yellow spots on leaves.",cause:"Can be caused by fungi, bacteria or environmental stress.",prevention:"Use clean tools, avoid unnecessary leaf wetness and remove severely affected material responsibly."},
+ {name:"Root Rot",type:"Root health problem",symptoms:"Wilting, yellow leaves and unhealthy roots.",cause:"Often associated with excessive soil moisture and poor drainage.",prevention:"Use well-drained soil and avoid overwatering."},
+ {name:"Aphids",type:"Insect pest",symptoms:"Small insects on new growth, curled leaves and sticky residue.",cause:"Sap-feeding insects.",prevention:"Inspect new growth regularly and encourage beneficial insects."},
+ {name:"Late Blight",type:"Crop disease",symptoms:"Dark lesions on leaves and stems, sometimes with rapid plant decline.",cause:"A disease caused by the organism Phytophthora infestans.",prevention:"Use healthy planting material, monitor crops and follow local agricultural advice."},
+ {name:"Nutrient Deficiency",type:"Plant nutrition",symptoms:"Discoloration, slow growth or unusual leaf patterns.",cause:"Insufficient availability of one or more essential nutrients.",prevention:"Use soil testing where possible and apply suitable balanced nutrients."}
+];
+function renderDiseases(list){
+ const area=document.getElementById("diseaseCards");
+ area.innerHTML="";
+ list.forEach(d=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`
+   <div class="card-body">
+    <span class="tag">${safeText(d.type)}</span>
+    <h3>${safeText(d.name)}</h3>
+    <p><b>Symptoms:</b> ${safeText(d.symptoms)}</p>
+    <p><b>Possible cause:</b> ${safeText(d.cause)}</p>
+    <p><b>Prevention:</b> ${safeText(d.prevention)}</p>
+   </div>`;
+  area.appendChild(card);
+ });
+}
+function filterDiseases(){
+ const query=document.getElementById("diseaseSearch").value.toLowerCase();
+ renderDiseases(diseases.filter(d=>
+  (d.name+" "+d.type+" "+d.symptoms+" "+d.cause).toLowerCase().includes(query)
+ ));
+}
+renderDiseases(diseases);
+
+/* MONITOR DEMONSTRATION */
+function refreshMonitor(){
+ document.getElementById("monitorStatus").textContent=
+ "No live device data received. The dashboard is waiting for an Arduino or server connection.";
+}
+
+/* DEVICE GUIDES */
+function showGuide(type){
+ const guides={
+  esp32:["ESP32 Wi-Fi connection","Program the ESP32 to connect to Wi-Fi. Read the sensors and send data to a secure server using HTTPS or MQTT. The server can then update this website."],
+  esp8266:["ESP8266 Wi-Fi connection","Use suitable firmware to connect the board to Wi-Fi. Send sensor readings to a secure server endpoint. Do not place private passwords or keys in public code."],
+  pi:["Raspberry Pi connection","A Raspberry Pi can collect sensor information, run a local gateway or communicate with a server. Use suitable software and secure access."],
+  sensors:["Plant sensor connection","Connect compatible sensors to the correct board pins. Check voltage, signal type and power requirements before wiring. Calibrate soil moisture sensors using your own soil."],
+  sim:["SIM/GSM module connection","A cellular module needs a suitable SIM card, network coverage, power supply and firmware. It can send readings to a server through mobile data or supported messaging services."]
+ };
+ const guide=guides[type];
+ const box=document.getElementById("deviceGuide");
+ box.style.display="block";
+ box.innerHTML="<h3>"+guide[0]+"</h3><p>"+guide[1]+"</p>";
+ box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* USB SERIAL */
+let serialPort=null;
+let reader=null;
+async function connectUSB(){
+ const status=document.getElementById("usbStatus");
+ if(!("serial" in navigator)){
+  status.textContent="Web Serial is not supported by this browser. Try a compatible desktop Chrome or Edge browser.";
+  return;
+ }
+ try{
+  serialPort=await navigator.serial.requestPort();
+  await serialPort.open({baudRate:9600});
+  status.textContent="USB device connected. Waiting for serial data...";
+  document.getElementById("disconnectBtn").disabled=false;
+  readSerial();
+ }catch(error){
+  status.textContent="USB connection was cancelled or could not be opened.";
+ }
+}
+async function readSerial(){
+ if(!serialPort||!serialPort.readable)return;
+ const decoder=new TextDecoderStream();
+ const closed=serialPort.readable.pipeTo(decoder.writable);
+ reader=decoder.readable.getReader();
+ try{
+  while(true){
+   const {value,done}=await reader.read();
+   if(done)break;
+   if(value){
+    document.getElementById("usbStatus").textContent="Received: "+value.trim();
+    parseSensorData(value);
+   }
+  }
+ }catch(error){
+  document.getElementById("usbStatus").textContent="Serial reading stopped.";
+ }finally{
+  if(reader){reader.releaseLock();reader=null}
+  await closed.catch(()=>{});
+ }
+}
+function parseSensorData(line){
+ // Expected example: SOIL:45,TEMP:25,HUM:60
+ const soil=line.match(/SOIL:(\d+)/i);
+ const temp=line.match(/TEMP:(\d+)/i);
+ const humidity=line.match(/HUM:(\d+)/i);
+ if(soil)document.getElementById("soilValue").textContent=soil[1]+"%";
+ if(temp)document.getElementById("tempValue").textContent=temp[1]+" °C";
+ if(humidity)document.getElementById("humidityValue").textContent=humidity[1]+"%";
+}
+async function disconnectUSB(){
+ try{
+  if(reader){await reader.cancel();reader=null}
+  if(serialPort){await serialPort.close();serialPort=null}
+  document.getElementById("usbStatus").textContent="USB device disconnected.";
+  document.getElementById("disconnectBtn").disabled=true;
+ }catch(error){
+  document.getElementById("usbStatus").textContent="Could not close the USB connection.";
+ }
+}
+
+/* BASIC EDUCATIONAL ASSISTANT */
+function sendMessage(event){
+ event.preventDefault();
+ const input=document.getElementById("chatInput");
+ const question=input.value.trim();
+ if(!question)return;
+ addBubble(question,"user");
+ input.value="";
+ const q=question.toLowerCase();
+ let answer="I can help with general plant science, plant care and agriculture. Try asking about photosynthesis, soil, watering, plant diseases or the PHYTO-NET project.";
+ if(q.includes("photosynthesis")){
+  answer="Photosynthesis is the process by which green plants use light energy to make sugars from water and carbon dioxide. Oxygen is released during the process.";
+ }else if(q.includes("water")||q.includes("watering")){
+  answer="Plants need water for photosynthesis, nutrient transport and cell functions. Water needs differ between plant species, soil types, weather and growth stages. Check soil moisture before watering.";
+ }else if(q.includes("soil")){
+  answer="Healthy soil supports plant roots, stores water and provides nutrients. Soil structure, organic matter, drainage and living organisms are all important.";
+ }else if(q.includes("arduino")){
+  answer="Arduino is a microcontroller platform. In PHYTO-BILLY-2026, an Arduino UNO can read soil moisture and environmental sensors and control suitable devices through safe driver circuits.";
+ }else if(q.includes("disease")||q.includes("yellow leaves")){
+  answer="Plant symptoms can have several causes. Observe the whole plant, check soil moisture, inspect the leaves and compare symptoms with trusted plant-health resources. A symptom alone cannot confirm a disease.";
+ }else if(q.includes("phyto")||q.includes("project")){
+  answer="PHYTO-NET is the plant knowledge website connected to the PHYTO-BILLY-2026 innovation project. The project explores plant information, smart plant care and Arduino-based monitoring.";
+ }
+ addBubble(answer,"bot");
+}
+function addBubble(text,type){
+ const log=document.getElementById("chatLog");
+ const bubble=document.createElement("div");
+ bubble.className="bubble "+type;
+ bubble.textContent=text;
+ log.appendChild(bubble);
+ log.scrollTop=log.scrollHeight;
+}
+
+/* MODAL */
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+}
+document.getElementById("modal").addEventListener("click",event=>{
+ if(event.target.id==="modal")closeModal();
+});
+</script>
+
+</body>
+</html>
