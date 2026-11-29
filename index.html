@@ -5,1285 +5,1018 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#03150e">
-<meta name="description" content="PHYTO-NET: Global plant knowledge, plant health education and smart plant technology.">
-<title>PHYTO-NET | PHYTO-BILLY-2026</title>
+<meta name="description" content="PHYTO-NET: Explore global plant biodiversity, taxonomy, scientific descriptions, photographs and occurrence records.">
+<title>PHYTO-NET | Global Plant Knowledge Network</title>
 
 <style>
 :root{
- --green:#031b13;
- --green2:#07552e;
- --leaf:#39e600;
- --gold:#a5ff00;
- --cream:#04150f;
- --white:#ffffff;
- --ink:#f2fff5;
+ --bg:#03150e;
+ --bg2:#061d13;
+ --panel:#09251a;
+ --panel2:#0c3020;
+ --green:#39e600;
+ --lime:#a5ff00;
+ --text:#effff2;
  --muted:#b6c9bd;
- --border:#17623b;
- --shadow:0 12px 35px rgba(0,255,70,.12);
+ --border:#17643a;
+ --gold:#e9ce64;
+ --red:#b94138;
+ --shadow:0 12px 35px rgba(0,0,0,.3);
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-
 body{
  margin:0;
  background:
- radial-gradient(ellipse at 15% 15%,rgba(27,125,44,.18),transparent 45%),
- radial-gradient(ellipse at 85% 75%,rgba(0,255,90,.08),transparent 40%),
- #03150f;
- color:#f2fff5;
+ radial-gradient(ellipse at 15% 15%,rgba(27,125,44,.16),transparent 45%),
+ radial-gradient(ellipse at 85% 75%,rgba(0,255,90,.07),transparent 40%),
+ var(--bg);
+ color:var(--text);
  font-family:Arial,Helvetica,sans-serif;
 }
-
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-
+a{color:#aaff70}
+a:hover{color:white}
 .topbar{
- background:#010d09;
- color:#d9ffe2;
- padding:8px 5%;
- font-size:11px;
- letter-spacing:1.5px;
- display:flex;
- justify-content:space-between;
+ background:#010d09;color:#d9ffe2;padding:8px 5%;
+ font-size:11px;letter-spacing:1.5px;
+ display:flex;justify-content:space-between;
  border-bottom:1px solid #17452d;
 }
-
 header{
- position:sticky;
- top:0;
- z-index:50;
+ position:sticky;top:0;z-index:50;
  background:#010f0a;
- color:white;
  box-shadow:0 5px 25px rgba(0,255,70,.12);
  border-bottom:1px solid #176b36;
 }
-
 .nav{
- max-width:1350px;
- margin:auto;
- padding:13px 4%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
+ max-width:1450px;margin:auto;padding:13px 3%;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
 }
-
 .logo{
- font-size:27px;
- font-weight:900;
- letter-spacing:1px;
- text-decoration:none;
- color:white;
+ font-size:25px;font-weight:900;letter-spacing:1px;
+ color:white;text-decoration:none;white-space:nowrap;
 }
-
 .logo span{color:#65ff00}
-
-.logo small{
- display:block;
- font-size:9px;
- letter-spacing:3px;
- font-weight:400;
-}
-
-.navlinks{
- display:flex;
- flex-wrap:wrap;
- gap:3px;
-}
-
+.logo small{display:block;font-size:9px;letter-spacing:2px;font-weight:400}
+.navlinks{display:flex;flex-wrap:wrap;gap:2px}
 .navlinks button{
- background:none;
- border:0;
- color:white;
- padding:10px 11px;
- border-radius:7px;
- font-size:12px;
- font-weight:bold;
+ background:none;border:0;color:white;padding:9px 10px;
+ border-radius:7px;font-size:11px;font-weight:bold;
 }
-
-.navlinks button:hover,
-.navlinks button.active{
- background:#27d900;
- color:#001b0b;
-}
-
+.navlinks button:hover,.navlinks button.active{background:#27d900;color:#001b0b}
 .menu{
- display:none;
- background:transparent;
- color:white;
- border:1px solid #ffffff70;
- border-radius:7px;
- padding:9px;
+ display:none;background:transparent;color:white;
+ border:1px solid #ffffff70;border-radius:7px;padding:9px;
 }
-
-.page{
- display:none;
- min-height:75vh;
- background:
- radial-gradient(ellipse at 15% 15%,rgba(27,125,44,.18),transparent 45%),
- radial-gradient(ellipse at 85% 75%,rgba(0,255,90,.08),transparent 40%),
- #03150f;
-}
-
-.page.active{
- display:block;
- animation:appear .25s ease;
-}
-
-@keyframes appear{
- from{opacity:.4;transform:translateY(5px)}
- to{opacity:1;transform:none}
-}
-
-.container{
- max-width:1200px;
- margin:auto;
- padding:48px 22px;
-}
-
-/* UPDATED HOME BACKGROUND ONLY */
-
+.page{display:none;min-height:75vh}
+.page.active{display:block;animation:appear .25s ease}
+@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.container{max-width:1300px;margin:auto;padding:45px 22px}
 .hero{
- min-height:540px;
+ min-height:550px;
  background:
- linear-gradient(
-  90deg,
-  rgba(0,15,9,.90),
-  rgba(0,30,15,.72),
-  rgba(0,15,9,.48)
- ),
+ linear-gradient(90deg,rgba(0,15,9,.90),rgba(0,30,15,.72),rgba(0,15,9,.48)),
  url("phyto-home-bg.png") center/cover no-repeat;
- display:flex;
- align-items:center;
- color:white;
- border-bottom:2px solid #45ed00;
+ display:flex;align-items:center;
+ border-bottom:2px solid var(--green);
 }
-
-.hero-content{
- max-width:1200px;
- margin:auto;
- padding:65px 25px;
- width:100%;
+.hero-content{max-width:1250px;margin:auto;padding:65px 25px;width:100%}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:900;color:var(--green)}
+.hero .kicker{color:var(--lime)}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.05;max-width:850px;margin:18px 0;text-shadow:0 3px 18px #000}
+.hero p{font-size:17px;line-height:1.8;color:#e1f8e7;max-width:700px}
+.hero-search,.search-row{display:flex;gap:10px;max-width:850px;margin-top:22px}
+.hero-search input,.search-row input{
+ flex:1;min-width:0;padding:15px;border:1px solid #287443;
+ border-radius:9px;background:#071e14;color:white;
 }
-
-.kicker{
- font-size:11px;
- letter-spacing:3px;
- text-transform:uppercase;
- font-weight:900;
- color:#39e600;
-}
-
-.hero .kicker{color:#9aff00}
-
-h1{
- font-size:clamp(40px,6vw,76px);
- line-height:1.05;
- max-width:850px;
- margin:18px 0;
- color:white;
- text-shadow:0 3px 18px #000;
-}
-
-.hero p{
- font-size:17px;
- line-height:1.8;
- color:#e1f8e7;
- max-width:680px;
-}
-
-.hero-search{
- display:flex;
- gap:10px;
- max-width:720px;
- margin-top:25px;
-}
-
-.hero-search input{
- flex:1;
- min-width:0;
- padding:17px;
- border:1px solid #287443;
- border-radius:9px;
- background:#071e14;
- color:white;
-}
-
+input::placeholder,textarea::placeholder{color:#9bb5a2}
 .btn{
- border:0;
- border-radius:8px;
- padding:13px 18px;
- font-weight:800;
+ border:0;border-radius:8px;padding:12px 17px;
+ font-weight:800;transition:.2s;
 }
-
-.btn-gold{
- background:linear-gradient(135deg,#aaff00,#39d900);
- color:#001b09;
- box-shadow:0 0 18px rgba(100,255,0,.25);
-}
-
-.btn-green{
- background:linear-gradient(135deg,#20b900,#08752c);
- color:white;
- box-shadow:0 0 14px rgba(0,255,65,.15);
-}
-
-.btn-light{
- background:#103b27;
- color:#baff91;
- border:1px solid #247c43;
-}
-
-.btn-red{
- background:#a83b35;
- color:white;
-}
-
-.btn:hover{filter:brightness(1.15)}
-
-.section-title{margin-bottom:26px}
-
-.section-title h2{
- font-size:clamp(28px,4vw,40px);
- color:#8cff00;
- margin:8px 0;
-}
-
-.section-title p{
- max-width:800px;
- color:#b8cbbd;
- line-height:1.7;
-}
-
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn-green{background:linear-gradient(135deg,#20b900,#08752c);color:white}
+.btn-gold{background:linear-gradient(135deg,#aaff00,#39d900);color:#001b09}
+.btn-light{background:#103b27;color:#baff91;border:1px solid #247c43}
+.btn-red{background:#9d3731;color:white}
+.btn-small{padding:8px 11px;font-size:12px}
 .stats{
- max-width:1050px;
- margin:-25px auto 0;
- padding:0 15px;
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:13px;
- position:relative;
+ max-width:1100px;margin:-25px auto 0;padding:0 15px;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:13px;position:relative;
 }
-
 .stat{
  background:linear-gradient(145deg,#09251a,#03130d);
- padding:20px;
- border-radius:12px;
- text-align:center;
- border:1px solid #1a6637;
- box-shadow:0 0 18px rgba(0,255,70,.09);
+ padding:20px;border-radius:12px;text-align:center;
+ border:1px solid #1a6637;box-shadow:var(--shadow);
 }
-
-.stat b{
- display:block;
- font-size:23px;
- color:#8cff00;
-}
-
-.stat span{
- font-size:11px;
- color:#c4d8ca;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:18px;
-}
-
-.card{
+.stat b{display:block;font-size:23px;color:var(--lime)}
+.stat span{font-size:11px;color:#c4d8ca}
+.section-title{margin-bottom:25px}
+.section-title h2{font-size:clamp(28px,4vw,42px);color:var(--lime);margin:8px 0}
+.section-title p{max-width:850px;color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card,.panel{
  background:linear-gradient(145deg,#09251a,#03130d);
- border:1px solid #17643a;
- border-radius:14px;
- overflow:hidden;
- box-shadow:0 8px 25px rgba(0,0,0,.35);
- transition:.25s;
-}
-
-.card:hover{
- border-color:#65ff00;
- box-shadow:0 0 22px rgba(75,255,0,.13);
- transform:translateY(-3px);
-}
-
-.card-img{
- width:100%;
- height:190px;
- object-fit:cover;
- background:#e5eee1;
- display:block;
-}
-
-.card-body{
- padding:19px;
- color:#f4fff5;
-}
-
-.card h3{
- margin:8px 0;
- color:#8cff00;
-}
-
-.card p{
- font-size:14px;
- line-height:1.65;
- color:#c1d3c7;
-}
-
-.tag{
- display:inline-block;
- background:#123e25;
- color:#a5ff66;
- border:1px solid #236b37;
- font-size:10px;
- font-weight:bold;
- padding:5px 10px;
- border-radius:20px;
-}
-
-.search-row{
- display:flex;
- gap:10px;
- max-width:850px;
- margin:20px 0;
-}
-
-.search-row input,.field{
- width:100%;
- padding:14px;
- border:1px solid #287443;
- border-radius:8px;
- background:#071e14;
- color:white;
-}
-
-.search-row input{flex:1;min-width:0}
-
-input::placeholder,textarea::placeholder{color:#9bb5a2}
-
-.hint{
- font-size:12px;
- color:#b6c9bd;
- line-height:1.6;
-}
-
-.notice{
- background:#28250d;
- border:1px solid #88722c;
- color:#f5e9ae;
- padding:15px;
- border-radius:9px;
- font-size:12px;
- line-height:1.7;
- margin:18px 0;
-}
-
-.panel{
- background:linear-gradient(145deg,#09251a,#03130d);
- border-radius:14px;
- padding:22px;
- box-shadow:0 8px 25px rgba(0,0,0,.3);
- border:1px solid #17643a;
- color:#effff2;
- transition:.25s;
-}
-
-.panel:hover{
- border-color:#65ff00;
- box-shadow:0 0 22px rgba(75,255,0,.13);
-}
-
-.panel h3{color:#8cff00;margin-top:0}
-.panel p,.panel li{color:#d0e1d5}
-
-.dashboard{
- display:grid;
- grid-template-columns:1.2fr 1fr;
- gap:20px;
-}
-
-.quick-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
-}
-
-.quick{
- border:1px solid #216d3d;
- background:#103b27;
- color:#aaff70;
- padding:18px;
- text-align:left;
- border-radius:10px;
- font-weight:bold;
-}
-
-.quick:hover{background:#176c31}
-
-.quick span{
- display:block;
- font-size:25px;
- margin-bottom:8px;
-}
-
-.split{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:25px;
- align-items:center;
-}
-
-.darkbox{
- background:linear-gradient(135deg,#03150e,#07502a);
- color:white;
- padding:32px;
- border-radius:18px;
- border:1px solid #36c900;
- box-shadow:0 0 25px rgba(0,255,70,.12);
-}
-
-.darkbox h2{color:white}
-.darkbox p{color:#d8e8dc;line-height:1.8}
-
-.device-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:15px;
-}
-
-.device{
- background:linear-gradient(145deg,#09251a,#03130d);
- padding:20px;
- border:1px solid #17643a;
- border-radius:12px;
- color:white;
- box-shadow:0 8px 22px rgba(0,0,0,.3);
-}
-
-.device-icon{font-size:32px}
-.device h3{color:#8cff00}
-.device p{font-size:13px;line-height:1.6;color:#c1d3c7}
-
-.chat{
- background:#061b11;
- border-radius:14px;
- overflow:hidden;
+ border:1px solid var(--border);border-radius:14px;overflow:hidden;
  box-shadow:var(--shadow);
- border:1px solid #17643a;
 }
-
-.chat-head{
- background:#020e09;
- color:#9cff00;
- padding:18px;
- border-bottom:1px solid #17643a;
+.card{transition:.2s}
+.card:hover{border-color:var(--lime);transform:translateY(-3px)}
+.card-body{padding:18px}
+.card h3,.panel h3{color:var(--lime);margin:8px 0}
+.card p,.panel p{color:#c1d3c7;font-size:14px;line-height:1.65}
+.card-img{width:100%;height:205px;object-fit:cover;display:block;background:#10291b}
+.tag{
+ display:inline-block;background:#123e25;color:#a5ff66;
+ border:1px solid #236b37;font-size:10px;font-weight:bold;
+ padding:5px 9px;border-radius:20px;
 }
-
-.chat-log{
- height:310px;
- overflow:auto;
- padding:18px;
- display:flex;
- flex-direction:column;
- gap:10px;
- background:#04170e;
+.panel{padding:21px}
+.panel h3{margin-top:0}
+.muted{color:var(--muted)}
+.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.notice{
+ background:#28250d;border:1px solid #88722c;color:#f5e9ae;
+ padding:14px;border-radius:9px;font-size:12px;line-height:1.7;margin:17px 0;
 }
-
-.bubble{
- max-width:88%;
- padding:12px 15px;
- border-radius:12px;
- font-size:14px;
- line-height:1.6;
- white-space:pre-wrap;
-}
-
-.bot{
- background:#123b25;
- color:#eaffed;
- align-self:flex-start;
-}
-
-.user{
- background:#1c632e;
- color:white;
- align-self:flex-end;
-}
-
-.chat-form{
- display:flex;
- gap:10px;
- padding:14px;
- border-top:1px solid #17643a;
- background:#061b11;
-}
-
-.chat-form input{
- flex:1;
- min-width:0;
- padding:13px;
- border:1px solid #287443;
- border-radius:8px;
- background:#071e14;
- color:white;
-}
-
-.video-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:20px;
-}
-
-.video-card{
- background:#071d13;
- border:1px solid #17643a;
- border-radius:13px;
- overflow:hidden;
-}
-
-.video-card iframe{
- width:100%;
- aspect-ratio:16/9;
- border:0;
- display:block;
-}
-
-.video-info{padding:17px}
-.video-info h3{color:#8cff00}
-.video-info p{color:#c1d3c7;font-size:13px;line-height:1.6}
-
-.article{
- padding:15px 0;
- border-bottom:1px solid #1c5934;
-}
-
-.article h3{margin:5px 0;color:#8cff00}
-.article a{color:#aaff66;font-weight:bold;font-size:13px}
-
 .status{
- background:#10351f;
- color:#caffd1;
- padding:13px;
- border-radius:9px;
- margin:12px 0;
- border:1px solid #236b3b;
+ background:#10351f;color:#caffd1;padding:13px;border-radius:9px;
+ margin:12px 0;border:1px solid #236b3b;font-size:13px;line-height:1.5;
 }
-
-footer{
- background:#010d08;
- color:white;
- text-align:center;
- padding:30px 15px;
- margin-top:35px;
- border-top:3px solid #52ef00;
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.mini-stat{background:#103b27;border:1px solid #236b3b;padding:13px;border-radius:9px}
+.mini-stat b{display:block;color:var(--lime);font-size:20px}
+.mini-stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
+.tabs button{
+ background:#103b27;color:#d9ffe2;border:1px solid #236b3b;
+ border-radius:7px;padding:9px 13px;font-size:12px;
 }
-
+.tabs button.active{background:#39d900;color:#001b09}
+.profile-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.profile-image{width:100%;height:340px;object-fit:cover;border-radius:12px;background:#10291b}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table td,.data-table th{padding:11px;border-bottom:1px solid #245237;text-align:left;vertical-align:top}
+.data-table th{color:#aaff70;width:35%}
+.data-table td{color:#e2f0e5;overflow-wrap:anywhere}
+.record-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.record{
+ background:#09251a;border:1px solid #1b5834;border-radius:10px;padding:14px;
+}
+.record h4{color:var(--lime);margin:5px 0 9px}
+.record p{font-size:12px;color:#c6d8ca;line-height:1.6;margin:5px 0}
+.record a{font-size:12px}
+.pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin:20px 0}
+.pagination span{font-size:12px;color:var(--muted)}
+.dashboard{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick{border:1px solid #216d3d;background:#103b27;color:#aaff70;padding:17px;text-align:left;border-radius:10px;font-weight:bold}
+.quick span{display:block;font-size:25px;margin-bottom:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.darkbox{background:linear-gradient(135deg,#03150e,#07502a);padding:30px;border-radius:18px;border:1px solid var(--green)}
+.darkbox p{line-height:1.8;color:#d8e8dc}
+.device-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.device{background:linear-gradient(145deg,#09251a,#03130d);padding:20px;border:1px solid #17643a;border-radius:12px}
+.device-icon{font-size:32px}
+.device h3{color:var(--lime)}
+.device p{font-size:13px;line-height:1.6;color:#c1d3c7}
+.chat{background:#061b11;border-radius:14px;overflow:hidden;border:1px solid #17643a}
+.chat-head{background:#020e09;color:#9cff00;padding:18px}
+.chat-log{height:310px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:88%;padding:12px 15px;border-radius:12px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.bot{background:#123b25;color:#eaffed;align-self:flex-start}
+.user{background:#1c632e;color:white;align-self:flex-end}
+.chat-form{display:flex;gap:10px;padding:14px;border-top:1px solid #17643a}
+.chat-form input{flex:1;min-width:0;padding:13px;border:1px solid #287443;border-radius:8px;background:#071e14;color:white}
+.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.video-card{background:#071d13;border:1px solid #17643a;border-radius:13px;overflow:hidden}
+.video-card iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.video-info{padding:15px}
+.video-info h3{color:var(--lime)}
+.article{padding:15px 0;border-bottom:1px solid #1c5934}
+.article h3{color:var(--lime)}
+footer{background:#010d08;text-align:center;padding:30px 15px;margin-top:35px;border-top:3px solid #52ef00}
 footer p{color:#c1d7c8;font-size:12px}
-
-.modal{
- display:none;
- position:fixed;
- inset:0;
- background:#00150fbd;
- z-index:100;
- align-items:center;
- justify-content:center;
- padding:18px;
-}
-
-.modal.show{display:flex}
-
+.modal{display:none;position:fixed;inset:0;background:#00150fdb;z-index:100;padding:15px;overflow:auto}
+.modal.show{display:flex;align-items:center;justify-content:center}
 .modal-content{
- background:#071d13;
- color:white;
- border:1px solid #267a40;
- border-radius:15px;
- padding:25px;
- max-width:750px;
- width:100%;
- max-height:88vh;
- overflow:auto;
+ background:#071d13;color:white;border:1px solid #267a40;border-radius:15px;
+ padding:24px;max-width:850px;width:100%;max-height:92vh;overflow:auto;
 }
-
-.close{
- float:right;
- border:0;
- background:#17452b;
- color:white;
- border-radius:50%;
- width:35px;
- height:35px;
-}
-
-button:focus-visible,input:focus-visible,textarea:focus-visible{
- outline:2px solid #8cff00;
- outline-offset:2px;
-}
-
-@media(max-width:950px){
- .navlinks{
-  display:none;
-  position:absolute;
-  top:100%;
-  left:0;
-  right:0;
-  background:#020f09;
-  border:1px solid #17643a;
-  padding:12px;
-  flex-direction:column;
- }
+.close{float:right;border:0;background:#17452b;color:white;border-radius:50%;width:35px;height:35px}
+footer a{color:#aaff70}
+@media(max-width:1050px){
+ .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:#020f09;border:1px solid #17643a;padding:12px;flex-direction:column}
  .navlinks.open{display:flex}
  .navlinks button{text-align:left}
  .menu{display:block}
  .grid,.device-grid{grid-template-columns:repeat(2,1fr)}
 }
-
-@media(max-width:650px){
+@media(max-width:680px){
  .topbar span:last-child{display:none}
  .hero{min-height:470px}
- .hero-content{padding:45px 20px}
+ .hero-content{padding:42px 18px}
  .hero-search,.search-row{flex-direction:column}
  .stats{grid-template-columns:repeat(2,1fr);margin:15px auto}
- .container{padding:35px 16px}
- .grid,.device-grid,.dashboard,.split,.video-grid{grid-template-columns:1fr}
+ .container{padding:32px 15px}
+ .grid,.device-grid,.dashboard,.split,.video-grid,.profile-layout{grid-template-columns:1fr}
+ .record-grid{grid-template-columns:1fr}
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
  .chat-form{flex-wrap:wrap}
  .chat-form input{flex-basis:100%}
+ .profile-image{height:250px}
 }
 </style>
-
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
 </head>
 
 <body>
-
 <div class="topbar">
-<span>🌍 GLOBAL PLANT KNOWLEDGE NETWORK</span>
-<span>PHYTO-BILLY-2026 · RWANDA</span>
+ <span>GLOBAL PLANT KNOWLEDGE NETWORK</span>
+ <span>PHYTO-BILLY-2026 · RWANDA</span>
 </div>
 
 <header>
-<nav class="nav">
-<a class="logo" href="#" onclick="go('home');return false">🌿 PHYTO<span>-NET</span><small>PLANTS • KNOWLEDGE • TECHNOLOGY</small></a>
-<button class="menu" onclick="toggleMenu()">☰ MENU</button>
-<div class="navlinks" id="navlinks">
-<button class="active" data-page="home">Home</button>
-<button data-page="plants">Plant Explorer</button>
-<button data-page="health">Plant Health</button>
-<button data-page="diseases">Diseases</button>
-<button data-page="monitor">Live Monitor</button>
-<button data-page="articles">Articles</button>
-<button data-page="videos">Study Videos</button>
-<button data-page="devices">Devices</button>
-<button data-page="assistant">AI Assistant</button>
-<button data-page="about">About</button>
-</div>
-</nav>
+ <nav class="nav">
+  <a class="logo" href="#home" onclick="go('home');return false">🌿 PHYTO<span>-NET</span><small>PLANTS · KNOWLEDGE · TECHNOLOGY</small></a>
+  <button class="menu" onclick="toggleMenu()">☰ MENU</button>
+  <div class="navlinks" id="navlinks">
+   <button class="active" data-page="home">Home</button>
+   <button data-page="plants">Plant Explorer</button>
+   <button data-page="health">Plant Health</button>
+   <button data-page="diseases">Diseases</button>
+   <button data-page="monitor">Live Monitor</button>
+   <button data-page="articles">Articles</button>
+   <button data-page="videos">Study Videos</button>
+   <button data-page="devices">Devices</button>
+   <button data-page="assistant">Plant Assistant</button>
+   <button data-page="about">About</button>
+  </div>
+ </nav>
 </header>
 
+<!-- HOME -->
 <section class="page active" id="home">
-<div class="hero">
-<div class="hero-content">
-<div class="kicker">Discover the world of plants</div>
-<h1>Knowledge that helps plants thrive.</h1>
-<p>Explore plant species, learn about plant health, discover agricultural knowledge and connect technology with nature through PHYTO-NET.</p>
-<form class="hero-search" onsubmit="event.preventDefault();document.getElementById('plantSearch').value=document.getElementById('heroSearch').value;go('plants');searchPlants()">
-<input id="heroSearch" placeholder="Search a plant by its name..." required>
-<button class="btn btn-gold">Explore Plants →</button>
-</form>
-</div>
-</div>
+ <div class="hero">
+  <div class="hero-content">
+   <div class="kicker">Discover the world of plants</div>
+   <h1>Knowledge that helps plants thrive.</h1>
+   <p>Explore plant species, discover biodiversity records, learn plant science and connect technology with nature through PHYTO-NET.</p>
+   <form class="hero-search" onsubmit="event.preventDefault();document.getElementById('plantSearch').value=document.getElementById('heroSearch').value;go('plants');searchPlants()">
+    <input id="heroSearch" placeholder="Search a common or scientific plant name..." required>
+    <button class="btn btn-gold">Explore Plants →</button>
+   </form>
+  </div>
+ </div>
 
-<div class="stats">
-<div class="stat"><b>Global</b><span>Plant species discovery</span></div>
-<div class="stat"><b>AI</b><span>Image recognition demo</span></div>
-<div class="stat"><b>Smart</b><span>Plant-care technology</span></div>
-<div class="stat"><b>Rwanda</b><span>Student innovation</span></div>
-</div>
+ <div class="stats">
+  <div class="stat"><b>Global</b><span>Plant biodiversity records</span></div>
+  <div class="stat"><b>GBIF</b><span>Scientific data source</span></div>
+  <div class="stat"><b>Explore</b><span>Plant species and images</span></div>
+  <div class="stat"><b>Rwanda</b><span>Student innovation</span></div>
+ </div>
 
-<div class="container">
-<div class="section-title">
-<div class="kicker">Welcome to PHYTO-NET</div>
-<h2>Explore. Understand. Protect.</h2>
-<p>A plant knowledge platform bringing together botanical information, plant-health education, agriculture and smart technology.</p>
-</div>
-
-<div class="grid">
-<div class="card"><div class="card-body"><span class="tag">01 · DISCOVER</span><h3>🌱 Plant Explorer</h3><p>Search plant species using their common or scientific names through a global biodiversity database.</p><button class="btn btn-green" onclick="go('plants')">Explore plants</button></div></div>
-<div class="card"><div class="card-body"><span class="tag">02 · LEARN</span><h3>🩺 Plant Health</h3><p>Learn about plant symptoms, image recognition and responsible plant-care practices.</p><button class="btn btn-green" onclick="go('health')">Explore health</button></div></div>
-<div class="card"><div class="card-body"><span class="tag">03 · CONNECT</span><h3>⚙️ Smart Technology</h3><p>Explore the connection between plants, Arduino boards, sensors and digital monitoring.</p><button class="btn btn-green" onclick="go('devices')">Explore devices</button></div></div>
-</div>
-
-<div class="dashboard">
-<div class="panel">
-<h3>🌿 Explore PHYTO-NET</h3>
-<div class="quick-grid">
-<button class="quick" onclick="go('plants')"><span>🌳</span>Plant Explorer</button>
-<button class="quick" onclick="go('diseases')"><span>🔬</span>Disease Library</button>
-<button class="quick" onclick="go('articles')"><span>📚</span>Articles</button>
-<button class="quick" onclick="go('monitor')"><span>📟</span>Plant Monitor</button>
-</div>
-</div>
-<div class="panel">
-<h3>🌍 Useful plant resources</h3>
-<p><a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF — Global Biodiversity Information Facility</a></p>
-<p><a href="https://powo.science.kew.org/" target="_blank" rel="noopener">Kew — Plants of the World Online</a></p>
-<p><a href="https://www.fao.org/" target="_blank" rel="noopener">FAO — Food and Agriculture Organization</a></p>
-<p><a href="https://www.rab.gov.rw/" target="_blank" rel="noopener">Rwanda Agriculture and Animal Resources Development Board</a></p>
-</div>
-</div>
-</div>
+ <div class="container">
+  <div class="section-title">
+   <div class="kicker">Welcome to PHYTO-NET</div>
+   <h2>Explore. Understand. Protect.</h2>
+   <p>A plant knowledge platform bringing together global biodiversity information, botanical records, plant-health education and smart technology.</p>
+  </div>
+  <div class="grid">
+   <div class="card"><div class="card-body"><span class="tag">01 · DISCOVER</span><h3>🌱 Plant Explorer</h3><p>Search plant species and open detailed taxonomic profiles and biodiversity records.</p><button class="btn btn-green" onclick="go('plants')">Explore plants</button></div></div>
+   <div class="card"><div class="card-body"><span class="tag">02 · LEARN</span><h3>🔬 Plant Science</h3><p>Study plant structures, biology, diseases, ecosystems and conservation.</p><button class="btn btn-green" onclick="go('health')">Learn plant science</button></div></div>
+   <div class="card"><div class="card-body"><span class="tag">03 · CONNECT</span><h3>⚙️ Smart Technology</h3><p>Explore how Arduino and digital tools can support plant monitoring.</p><button class="btn btn-green" onclick="go('devices')">Explore devices</button></div></div>
+  </div>
+  <div class="dashboard" style="margin-top:22px">
+   <div class="panel">
+    <h3>🌿 Explore PHYTO-NET</h3>
+    <div class="quick-grid">
+     <button class="quick" onclick="go('plants')"><span>🌳</span>Global Plant Explorer</button>
+     <button class="quick" onclick="go('diseases')"><span>🦠</span>Disease Library</button>
+     <button class="quick" onclick="go('articles')"><span>📚</span>Plant Articles</button>
+     <button class="quick" onclick="go('monitor')"><span>📟</span>Project Monitor</button>
+    </div>
+   </div>
+   <div class="panel">
+    <h3>🌍 Scientific resources</h3>
+    <p><a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF — Global Biodiversity Information Facility</a></p>
+    <p><a href="https://powo.science.kew.org/" target="_blank" rel="noopener">Kew — Plants of the World Online</a></p>
+    <p><a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist — Biodiversity observations</a></p>
+    <p><a href="https://www.rab.gov.rw/" target="_blank" rel="noopener">Rwanda Agriculture and Animal Resources Development Board</a></p>
+   </div>
+  </div>
+ </div>
 </section>
 
+<!-- PLANT EXPLORER -->
 <section class="page" id="plants">
-<div class="container">
-<div class="section-title">
-<div class="kicker">Global botanical discovery</div>
-<h2>Plant Explorer</h2>
-<p>Search plant names and explore scientific records from GBIF. Try names such as Tomato, Maize, Coffee, Banana or Mangifera indica.</p>
-</div>
-<div class="search-row">
-<input id="plantSearch" placeholder="Enter common or scientific plant name...">
-<button class="btn btn-green" onclick="searchPlants()">Search plants</button>
-</div>
-<div id="plantStatus" class="hint">Enter a plant name to begin searching.</div>
-<div id="plantResults" class="grid"></div>
-<div class="notice">Plant records are provided by GBIF. A taxonomic record does not automatically provide complete growing instructions, disease diagnoses or treatments.</div>
-</div>
+ <div class="container">
+  <div class="section-title">
+   <div class="kicker">Global botanical discovery database</div>
+   <h2>Plant Explorer</h2>
+   <p>Search for plants by common name or scientific name. Explore taxonomy, common names, descriptions, photographs, distributions and occurrence records available from GBIF.</p>
+  </div>
+
+  <div class="search-row">
+   <input id="plantSearch" placeholder="Try Coffee, Mango, Banana, Hibiscus, Maize...">
+   <button class="btn btn-green" onclick="searchPlants()">Search database</button>
+  </div>
+  <div class="hint">Search results come from the live GBIF species database. Search results are paginated and may include different taxonomic ranks.</div>
+  <div id="plantStatus" class="status">Enter a plant name to search the global database.</div>
+  <div id="plantResults" class="grid"></div>
+  <div class="pagination" id="searchPagination" style="display:none">
+   <button class="btn btn-light btn-small" onclick="changeSearchPage(-1)">← Previous</button>
+   <span id="searchPageLabel"></span>
+   <button class="btn btn-light btn-small" onclick="changeSearchPage(1)">Next →</button>
+  </div>
+
+  <div id="plantProfile" style="display:none;margin-top:35px">
+   <div class="section-title">
+    <div class="kicker">Scientific plant information</div>
+    <h2 id="profileTitle">Plant profile</h2>
+    <p id="profileSubtitle"></p>
+   </div>
+   <div id="profileContent"></div>
+  </div>
+  <div class="notice">
+   GBIF records are contributed by museums, herbaria, research institutions and observation platforms. Not every species has photographs, descriptions, distribution information or occurrence records. PHYTO-NET displays the information that is actually available and links back to its original source.
+  </div>
+ </div>
 </section>
 
+<!-- PLANT HEALTH -->
 <section class="page" id="health">
-<div class="container">
-<div class="section-title">
-<div class="kicker">Plant health learning centre</div>
-<h2>Plant Health & Image Recognition</h2>
-<p>Upload a plant photograph to let MobileNet identify broad visual categories. You can also learn about symptoms and plant-care questions.</p>
-</div>
-
-<div class="split">
-<div class="panel">
-<h3>📷 Plant Image Recognition</h3>
-<p class="hint">Choose a clear photograph of a plant or leaf.</p>
-<input class="field" type="file" id="plantImage" accept="image/*">
-<img id="imagePreview" alt="Selected plant image" style="display:none;width:100%;max-height:300px;object-fit:contain;margin-top:15px;border-radius:10px">
-<br><br>
-<button class="btn btn-green" onclick="recognizePlant()">Recognize image</button>
-<div id="visionStatus" class="status">The image model will load when you start recognition.</div>
-<div id="visionResult"></div>
-</div>
-
-<div class="panel">
-<h3>🩺 Plant Health Questions</h3>
-<p>Describe what you observe on your plant. Include the plant name and visible symptoms.</p>
-<textarea id="symptoms" class="field" rows="5" placeholder="Example: My tomato plant has yellow leaves and brown spots..."></textarea>
-<br><br>
-<button class="btn btn-green" onclick="analyzeSymptoms()">Study these symptoms</button>
-<div id="symptomResult" class="status">Your symptom notes will be reviewed using the educational guide.</div>
-</div>
-</div>
-
-<div class="notice">Important: MobileNet is a general image classifier, not a specialist plant disease detector. Symptom guidance is educational and cannot confirm a diagnosis. Ask a qualified agricultural adviser before treating serious crop problems.</div>
-</div>
+ <div class="container">
+  <div class="section-title">
+   <div class="kicker">Plant health learning centre</div>
+   <h2>Plant Health & Image Recognition</h2>
+   <p>Learn about plant symptoms and use a general image-recognition demonstration.</p>
+  </div>
+  <div class="profile-layout">
+   <div class="panel">
+    <h3>📷 Plant Image Recognition</h3>
+    <p>Choose a clear plant photograph for general image classification.</p>
+    <input class="field" type="file" id="plantImage" accept="image/*">
+    <img id="imagePreview" alt="Selected plant image" style="display:none;width:100%;max-height:300px;object-fit:contain;margin-top:15px;border-radius:10px">
+    <br><br>
+    <button class="btn btn-green" onclick="recognizePlant()">Recognize image</button>
+    <div id="visionStatus" class="status">Choose an image to begin.</div>
+    <div id="visionResult"></div>
+   </div>
+   <div class="panel">
+    <h3>🩺 Plant Symptom Learning</h3>
+    <p>Describe the plant and the symptoms you have observed.</p>
+    <textarea id="symptoms" style="width:100%;padding:13px;background:#071e14;color:white;border:1px solid #287443;border-radius:8px" rows="6" placeholder="Example: My tomato plant has yellow leaves and brown spots..."></textarea>
+    <br><br>
+    <button class="btn btn-green" onclick="analyzeSymptoms()">Study symptoms</button>
+    <div id="symptomResult" class="status">Educational guidance will appear here.</div>
+   </div>
+  </div>
+  <div class="notice">MobileNet is a general image classifier, not a specialist plant disease detector. Symptom guidance is educational and cannot confirm a diagnosis. Consult a qualified agricultural adviser before treating serious crop problems.</div>
+ </div>
 </section>
 
+<!-- DISEASES -->
 <section class="page" id="diseases">
-<div class="container">
-<div class="section-title">
-<div class="kicker">Plant disease education</div>
-<h2>Disease Library</h2>
-<p>Learn about common plant-health problems, their symptoms, possible causes and prevention.</p>
-</div>
-<div class="search-row">
-<input id="diseaseSearch" placeholder="Search a disease or symptom..." oninput="filterDiseases()">
-</div>
-<div class="grid" id="diseaseCards"></div>
-</div>
+ <div class="container">
+  <div class="section-title">
+   <div class="kicker">Plant disease education</div>
+   <h2>Disease Library</h2>
+   <p>Learn about common plant diseases, symptoms, possible causes and prevention.</p>
+  </div>
+  <div class="search-row">
+   <input id="diseaseSearch" placeholder="Search disease or symptom..." oninput="filterDiseases()">
+  </div>
+  <div class="grid" id="diseaseCards"></div>
+ </div>
 </section>
 
+<!-- MONITOR -->
 <section class="page" id="monitor">
-<div class="container">
-<div class="section-title">
-<div class="kicker">PHYTO-BILLY-2026 prototype</div>
-<h2>Smart Plant Monitoring</h2>
-<p>A demonstration dashboard for the three sample plants in the PHYTO-NET project.</p>
-</div>
-
-<div class="grid">
-<div class="card"><div class="card-body"><span class="tag">PLANT A</span><h3>🌿 Healthy Plant</h3><p>Demonstration case: plant with suitable growing conditions.</p><div class="status">Example status: Healthy</div></div></div>
-<div class="card"><div class="card-body"><span class="tag">PLANT B</span><h3>🪴 Dry Soil Plant</h3><p>Demonstration case: plant that needs a soil-moisture check.</p><div class="status">Example status: Soil is dry</div></div></div>
-<div class="card"><div class="card-body"><span class="tag">PLANT C</span><h3>🍂 Unhealthy Plant</h3><p>Demonstration case: unhealthy plant in dry soil.</p><div class="status">Example status: Needs inspection</div></div></div>
-</div>
-
-<div class="dashboard">
-<div class="panel">
-<h3>📟 Sensor readings</h3>
-<p>Soil moisture: <b id="soilValue">--</b></p>
-<p>Temperature: <b id="tempValue">--</b></p>
-<p>Humidity: <b id="humidityValue">--</b></p>
-<p>Buzzer: <b id="buzzerValue">Not connected</b></p>
-<div id="monitorStatus" class="status">No live Arduino readings received yet.</div>
-<button class="btn btn-green" onclick="refreshMonitor()">Refresh display</button>
-</div>
-<div class="panel">
-<h3>🔌 Prototype components</h3>
-<ul>
-<li>Arduino UNO R3</li>
-<li>YL-69 soil moisture sensor</li>
-<li>DHT11 temperature and humidity sensor</li>
-<li>16×2 LCD with I2C module</li>
-<li>Buzzer</li>
-<li>5V water pump with suitable driver or relay</li>
-<li>Separate suitable pump power supply</li>
-</ul>
-</div>
-</div>
-<div class="notice">These are demonstration values until the hardware is actually connected. The website does not control a pump or receive real sensor data without suitable firmware and a communication connection. Never power a pump directly from an Arduino I/O pin.</div>
-</div>
+ <div class="container">
+  <div class="section-title">
+   <div class="kicker">PHYTO-BILLY-2026 prototype</div>
+   <h2>Smart Plant Monitoring</h2>
+   <p>Three demonstration plants and a live environmental monitoring area for future Arduino USB data.</p>
+  </div>
+  <div class="grid">
+   <div class="card"><div class="card-body"><span class="tag">PLANT A</span><h3>🌿 Healthy Plant</h3><p>Demonstration case: plant labelled healthy.</p><div class="status">Demonstration label: Healthy</div></div></div>
+   <div class="card"><div class="card-body"><span class="tag">PLANT B</span><h3>🪴 Dry Soil Plant</h3><p>Demonstration case: soil condition labelled dry.</p><div class="status">Demonstration label: Dry soil</div></div></div>
+   <div class="card"><div class="card-body"><span class="tag">PLANT C</span><h3>🍂 Unhealthy Plant</h3><p>Demonstration case: plant labelled unhealthy.</p><div class="status">Demonstration label: Needs inspection</div></div></div>
+  </div>
+  <div class="dashboard" style="margin-top:20px">
+   <div class="panel">
+    <h3>📟 Environmental readings</h3>
+    <div class="stats-grid">
+     <div class="mini-stat"><b id="tempValue">--</b><span>Temperature °C</span></div>
+     <div class="mini-stat"><b id="humidityValue">--</b><span>Humidity %</span></div>
+     <div class="mini-stat"><b id="buzzerValue">--</b><span>Buzzer</span></div>
+     <div class="mini-stat"><b id="lastReading">--</b><span>Last reading</span></div>
+    </div>
+    <div class="status" id="monitorStatus">Waiting for Arduino USB data.</div>
+    <h3>Water and treatment valve status</h3>
+    <div id="valveStatus" class="record-grid">
+     <div class="record">Water A: Waiting for data</div>
+     <div class="record">Water B: Waiting for data</div>
+     <div class="record">Water C: Waiting for data</div>
+     <div class="record">Treatment A: Waiting for data</div>
+     <div class="record">Treatment B: Waiting for data</div>
+     <div class="record">Treatment C: Waiting for data</div>
+    </div>
+   </div>
+   <div class="panel">
+    <h3>🔌 Current prototype components</h3>
+    <ul>
+     <li>Arduino UNO R3</li>
+     <li>DHT11 temperature and humidity sensor</li>
+     <li>16×2 LCD with I2C</li>
+     <li>Breadboard and buzzer</li>
+     <li>Separate irrigation water reservoir</li>
+     <li>Separate treatment solution reservoir</li>
+     <li>Water and treatment delivery lines</li>
+    </ul>
+    <p class="hint">Soil condition labels for Plants A, B and C are demonstration labels, not measurements from a soil sensor.</p>
+   </div>
+  </div>
+  <div class="notice">
+   This monitor is read-only. It displays data actually received from Arduino. It does not activate pumps or valves. Do not connect pumps directly to Arduino output pins. Use suitable driver circuits and a suitable power supply.
+  </div>
+ </div>
 </section>
 
+<!-- ARTICLES -->
 <section class="page" id="articles">
-<div class="container">
-<div class="section-title">
-<div class="kicker">Knowledge and learning</div>
-<h2>Plant Knowledge Articles</h2>
-<p>Educational reading about plant biology, agriculture, plant care and technology.</p>
-</div>
-<div class="grid">
-<div class="card"><div class="card-body"><span class="tag">BOTANY</span><h3>Understanding Plant Photosynthesis</h3><p>Learn how plants use sunlight, water and carbon dioxide to make food.</p><a href="https://www.britannica.com/science/photosynthesis" target="_blank" rel="noopener">Read more ↗</a></div></div>
-<div class="card"><div class="card-body"><span class="tag">AGRICULTURE</span><h3>Understanding Soil Health</h3><p>Discover why soil structure, nutrients, water and living organisms matter.</p><a href="https://www.fao.org/soils-portal/en/" target="_blank" rel="noopener">Read more ↗</a></div></div>
-<div class="card"><div class="card-body"><span class="tag">PLANT CARE</span><h3>Water and Plant Growth</h3><p>Explore the role of water in plant transport, growth and development.</p><a href="https://extension.umn.edu/planting-and-growing-guides/watering" target="_blank" rel="noopener">Read more ↗</a></div></div>
-<div class="card"><div class="card-body"><span class="tag">TECHNOLOGY</span><h3>Smart Agriculture</h3><p>Learn how sensors and digital systems can help monitor growing conditions.</p><a href="https://www.fao.org/digital-agriculture/en/" target="_blank" rel="noopener">Read more ↗</a></div></div>
-<div class="card"><div class="card-body"><span class="tag">RWANDA</span><h3>Agriculture in Rwanda</h3><p>Explore agricultural information and research from Rwanda's agriculture institutions.</p><a href="https://www.rab.gov.rw/" target="_blank" rel="noopener">Visit RAB ↗</a></div></div>
-<div class="card"><div class="card-body"><span class="tag">BIODIVERSITY</span><h3>Why Plant Biodiversity Matters</h3><p>Understand the importance of plant diversity for ecosystems and people.</p><a href="https://www.cbd.int/" target="_blank" rel="noopener">Learn more ↗</a></div></div>
-</div>
-</div>
+ <div class="container">
+  <div class="section-title"><div class="kicker">Knowledge and learning</div><h2>Plant Knowledge Articles</h2><p>Explore trusted educational resources about plants, biodiversity and agriculture.</p></div>
+  <div class="grid">
+   <div class="card"><div class="card-body"><span class="tag">BOTANY</span><h3>Photosynthesis</h3><p>Learn how plants use light, water and carbon dioxide to produce sugars.</p><a href="https://www.britannica.com/science/photosynthesis" target="_blank" rel="noopener">Read more ↗</a></div></div>
+   <div class="card"><div class="card-body"><span class="tag">BIODIVERSITY</span><h3>Global Biodiversity</h3><p>Understand why recording species and observations is important.</p><a href="https://www.gbif.org/what-is-gbif" target="_blank" rel="noopener">Read more ↗</a></div></div>
+   <div class="card"><div class="card-body"><span class="tag">AGRICULTURE</span><h3>Soil Health</h3><p>Discover why soil structure, organic matter and drainage matter.</p><a href="https://www.fao.org/soils-portal/en/" target="_blank" rel="noopener">Read more ↗</a></div></div>
+   <div class="card"><div class="card-body"><span class="tag">PLANT CARE</span><h3>Water and Plant Growth</h3><p>Explore the role of water in plant transport and development.</p><a href="https://extension.umn.edu/planting-and-growing-guides/watering" target="_blank" rel="noopener">Read more ↗</a></div></div>
+   <div class="card"><div class="card-body"><span class="tag">RWANDA</span><h3>Agriculture in Rwanda</h3><p>Explore research, agricultural information and resources.</p><a href="https://www.rab.gov.rw/" target="_blank" rel="noopener">Visit RAB ↗</a></div></div>
+   <div class="card"><div class="card-body"><span class="tag">CONSERVATION</span><h3>Plant Conservation</h3><p>Learn why protecting plant diversity matters for ecosystems.</p><a href="https://www.cbd.int/" target="_blank" rel="noopener">Learn more ↗</a></div></div>
+  </div>
+ </div>
 </section>
 
+<!-- VIDEOS -->
 <section class="page" id="videos">
-<div class="container">
-<div class="section-title">
-<div class="kicker">Watch and learn</div>
-<h2>Study Videos</h2>
-<p>Educational videos to support plant science, agriculture and technology learning.</p>
-</div>
-<div class="video-grid">
-<div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/sQK3Yr4Sc_k" title="Photosynthesis learning video" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Photosynthesis</h3><p>Learn how plants make their own food using light energy.</p></div></div>
-<div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/UPBMG5EYydo" title="Plant growth learning video" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Plant Growth</h3><p>Explore the stages and conditions involved in plant growth.</p></div></div>
-<div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/2F3r5x1o7xw" title="Arduino introduction video" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Introduction to Arduino</h3><p>Discover microcontrollers and how they are used in projects.</p></div></div>
-<div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/6a7p2Y7v9mQ" title="Soil and agriculture video" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Soil and Agriculture</h3><p>Learn why soil is important for plant growth and farming.</p></div></div>
-</div>
-<p class="hint">Video availability depends on the original publisher and YouTube settings.</p>
-</div>
+ <div class="container">
+  <div class="section-title"><div class="kicker">Watch and learn</div><h2>Study Videos</h2><p>Video lessons for plant science, biology and technology.</p></div>
+  <div class="video-grid">
+   <div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/sQK3Yr4Sc_k" title="Photosynthesis lesson" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Photosynthesis</h3><p>Learn how plants use light energy.</p></div></div>
+   <div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/UPBMG5EYydo" title="Plant growth lesson" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Plant Growth</h3><p>Explore plant growth and development.</p></div></div>
+   <div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/2F3r5x1o7xw" title="Arduino lesson" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Arduino Introduction</h3><p>Discover microcontrollers and electronics.</p></div></div>
+   <div class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/6a7p2Y7v9mQ" title="Soil lesson" loading="lazy" allowfullscreen></iframe><div class="video-info"><h3>Soil and Agriculture</h3><p>Learn why soil matters for plant growth.</p></div></div>
+  </div>
+  <p class="hint">Video availability depends on the original publisher and YouTube settings.</p>
+ </div>
 </section>
 
+<!-- DEVICES -->
 <section class="page" id="devices">
-<div class="container">
-<div class="section-title">
-<div class="kicker">Hardware connection centre</div>
-<h2>Connect Your Devices</h2>
-<p>Explore supported ways to connect microcontrollers, sensors and computers to PHYTO-NET.</p>
-</div>
-
-<div class="device-grid">
-<div class="device"><div class="device-icon">🔌</div><h3>Arduino UNO / Mega</h3><p>Compatible desktop browsers can communicate with supported boards using USB Serial.</p><button class="btn btn-green" onclick="connectUSB()">Connect USB</button></div>
-<div class="device"><div class="device-icon">📡</div><h3>ESP32</h3><p>Use Wi-Fi to send sensor readings to a secure server or gateway.</p><button class="btn btn-light" onclick="showGuide('esp32')">Connection guide</button></div>
-<div class="device"><div class="device-icon">📶</div><h3>ESP8266</h3><p>Connect through Wi-Fi and a suitable server endpoint.</p><button class="btn btn-light" onclick="showGuide('esp8266')">Connection guide</button></div>
-<div class="device"><div class="device-icon">🍓</div><h3>Raspberry Pi</h3><p>Can act as a local gateway, data collector or server.</p><button class="btn btn-light" onclick="showGuide('pi')">Connection guide</button></div>
-<div class="device"><div class="device-icon">🌡️</div><h3>Plant Sensors</h3><p>Soil moisture, temperature, humidity and other suitable sensors.</p><button class="btn btn-light" onclick="showGuide('sensors')">Sensor guide</button></div>
-<div class="device"><div class="device-icon">🌐</div><h3>SIM / GSM Module</h3><p>A cellular module can send data through a mobile network using suitable firmware and a data service.</p><button class="btn btn-light" onclick="showGuide('sim')">SIM guide</button></div>
-</div>
-
-<div id="deviceGuide" class="panel" style="display:none;margin-top:22px"></div>
-<div class="panel" style="margin-top:22px">
-<h3>USB connection status</h3>
-<div class="status" id="usbStatus">No USB device connected.</div>
-<button class="btn btn-red" onclick="disconnectUSB()" id="disconnectBtn" disabled>Disconnect</button>
-<p class="hint">USB Serial support depends on browser, device and operating system. Use HTTPS or localhost and a compatible desktop browser such as Chrome or Edge.</p>
-</div>
-
-<div class="notice">A website cannot automatically connect to every device. USB boards need a supported browser and firmware. ESP boards, Raspberry Pi and SIM modules need their own communication software and a reachable server. Never publish Wi-Fi passwords or private API keys in this file.</div>
-</div>
+ <div class="container">
+  <div class="section-title"><div class="kicker">Hardware connection centre</div><h2>Connect Your Devices</h2><p>USB monitoring for the current Arduino prototype, with other devices shown as future possibilities.</p></div>
+  <div class="device-grid">
+   <div class="device"><div class="device-icon">🔌</div><h3>Arduino UNO</h3><p>Connect a compatible board using USB Serial in a supported desktop browser.</p><button class="btn btn-green" onclick="connectUSB()">Connect USB</button></div>
+   <div class="device"><div class="device-icon">📡</div><h3>ESP32</h3><p>Optional future Wi-Fi development board.</p><span class="tag">FUTURE OPTION</span></div>
+   <div class="device"><div class="device-icon">📶</div><h3>ESP8266</h3><p>Optional future Wi-Fi development board.</p><span class="tag">FUTURE OPTION</span></div>
+   <div class="device"><div class="device-icon">🍓</div><h3>Raspberry Pi</h3><p>Optional future data gateway or local server.</p><span class="tag">FUTURE OPTION</span></div>
+   <div class="device"><div class="device-icon">🌡️</div><h3>DHT11</h3><p>Temperature and humidity readings for the current prototype.</p><span class="tag">CURRENT SENSOR</span></div>
+   <div class="device"><div class="device-icon">🌐</div><h3>Cloud Connection</h3><p>Future website data service for remote monitoring.</p><span class="tag">FUTURE OPTION</span></div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+   <h3>USB connection status</h3>
+   <div class="status" id="usbStatus">No USB device connected.</div>
+   <button class="btn btn-red" onclick="disconnectUSB()" id="disconnectBtn" disabled>Disconnect</button>
+   <p class="hint">Web Serial requires a supported browser and a secure website connection. Try desktop Chrome or Edge with your GitHub Pages HTTPS address.</p>
+   <h3>Expected Arduino data format</h3>
+   <p class="hint">The Arduino firmware must send one JSON line at a time. Example format:</p>
+   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#020e09;color:#aaff70;padding:13px;border-radius:8px;font-size:11px">{"temp":25.0,"humidity":60,"buzzer":"OFF","water":{"A":"OFF","B":"OFF","C":"OFF"},"treatment":{"A":"OFF","B":"OFF","C":"OFF"}}</pre>
+   <p class="hint">This website reads data only. The Arduino firmware must be written to send the matching format. It does not send pump or valve activation commands.</p>
+  </div>
+ </div>
 </section>
 
+<!-- ASSISTANT -->
 <section class="page" id="assistant">
-<div class="container">
-<div class="section-title">
-<div class="kicker">Ask · Learn · Explore</div>
-<h2>PHYTO-NET Assistant</h2>
-<p>Ask questions about plants, plant science, agriculture and your innovation project.</p>
-</div>
-<div class="chat">
-<div class="chat-head"><b>🌿 PHYTO Assistant</b><div id="aiStatus">Educational assistant mode</div></div>
-<div class="chat-log" id="chatLog"><div class="bubble bot">Welcome to PHYTO-NET! Ask me about plant science, plant care or agriculture.</div></div>
-<form class="chat-form" onsubmit="sendMessage(event)">
-<input id="chatInput" placeholder="Ask a plant-related question..." required>
-<button class="btn btn-green">Send</button>
-</form>
-</div>
-<div class="notice">This version uses a basic educational response system. A genuine AI assistant needs a secure backend connected to an AI service. Do not put a private API key in a public website.</div>
-</div>
+ <div class="container">
+  <div class="section-title"><div class="kicker">Ask · Learn · Explore</div><h2>PHYTO-NET Plant Assistant</h2><p>An educational assistant for plant science, biodiversity and the PHYTO-BILLY-2026 project.</p></div>
+  <div class="chat">
+   <div class="chat-head"><b>🌿 PHYTO Assistant</b><div>Educational assistant mode</div></div>
+   <div class="chat-log" id="chatLog"><div class="bubble bot">Welcome to PHYTO-NET! Ask me about plant science, photosynthesis, biodiversity or your project.</div></div>
+   <form class="chat-form" onsubmit="sendMessage(event)"><input id="chatInput" placeholder="Ask a plant-related question..." required><button class="btn btn-green">Send</button></form>
+  </div>
+  <div class="notice">This is a basic educational assistant, not a connected generative AI service. A real AI assistant needs a secure backend. Never put private API keys in public HTML.</div>
+ </div>
 </section>
 
+<!-- ABOUT -->
 <section class="page" id="about">
-<div class="container">
-<div class="split">
-<div class="darkbox">
-<div style="font-size:55px">🌱</div>
-<div class="kicker" style="color:var(--gold)">Student innovation</div>
-<h2>About Billy & PHYTO-BILLY-2026</h2>
-<p>PHYTO-NET is part of the PHYTO-BILLY-2026 innovation project. It is a student initiative in Rwanda exploring the connection between plant knowledge, plant care and technology.</p>
-</div>
-<div>
-<div class="kicker">Our mission</div>
-<h2>Knowledge for plants and people.</h2>
-<p>PHYTO-NET aims to make plant information easier to explore and understand. It brings together global plant discovery, educational resources, plant-health learning and smart monitoring ideas.</p>
-<h3>Project objectives</h3>
-<ul>
-<li>Explore plant species from global databases.</li>
-<li>Learn about plant health and responsible care.</li>
-<li>Support agricultural education.</li>
-<li>Connect plant monitoring with Arduino technology.</li>
-<li>Encourage innovation and environmental awareness.</li>
-</ul>
-</div>
-</div>
-</div>
+ <div class="container">
+  <div class="split">
+   <div class="darkbox"><div style="font-size:55px">🌱</div><div class="kicker" style="color:var(--lime)">Student innovation</div><h2>PHYTO-BILLY-2026</h2><p>PHYTO-NET is the digital plant knowledge platform associated with the Phyto-Net Autonomous Cyber-Clinic project.</p></div>
+   <div><div class="kicker">Our mission</div><h2>Knowledge for plants and people.</h2><p>PHYTO-NET aims to make plant information easier to explore and understand. It combines global plant discovery, educational resources, plant-health learning and smart monitoring ideas.</p><h3>Project objectives</h3><ul><li>Explore plant species from global databases.</li><li>Learn about plant health and responsible care.</li><li>Support agricultural education.</li><li>Connect plant monitoring with Arduino technology.</li><li>Encourage innovation and environmental awareness.</li></ul></div>
+  </div>
+ </div>
 </section>
 
 <footer>
-<b>🌿 PHYTO-NET</b>
-<p>THE GLOBAL PLANT KNOWLEDGE NETWORK</p>
-<p>Part of PHYTO-BILLY-2026 · Rwanda</p>
-<p>Educational platform. Plant records from GBIF. Verify plant-health decisions with qualified agricultural experts.</p>
+ <b>🌿 PHYTO-NET</b>
+ <p>THE GLOBAL PLANT KNOWLEDGE NETWORK</p>
+ <p>Part of PHYTO-BILLY-2026 · Rwanda</p>
+ <p>Plant taxonomy and occurrence data provided by GBIF and its data publishers.</p>
+ <p><a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF</a> · <a href="https://www.gbif.org/terms" target="_blank" rel="noopener">GBIF terms</a></p>
 </footer>
 
 <div class="modal" id="modal">
-<div class="modal-content">
-<button class="close" onclick="closeModal()">✕</button>
-<div id="modalBody"></div>
-</div>
+ <div class="modal-content">
+  <button class="close" onclick="closeModal()">✕</button>
+  <div id="modalBody"></div>
+ </div>
 </div>
 
 <script>
-/* PAGE NAVIGATION */
+/* NAVIGATION */
 function go(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  const page=document.getElementById(id);
  if(page)page.classList.add("active");
- document.querySelectorAll(".navlinks button").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===id);
- });
+ document.querySelectorAll(".navlinks button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
  document.getElementById("navlinks").classList.remove("open");
  history.replaceState(null,"","#"+id);
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-document.querySelectorAll("[data-page]").forEach(button=>{
- button.addEventListener("click",()=>go(button.dataset.page));
-});
-
-function toggleMenu(){
- document.getElementById("navlinks").classList.toggle("open");
-}
-
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function toggleMenu(){document.getElementById("navlinks").classList.toggle("open")}
 window.addEventListener("load",()=>{
- const id=location.hash.replace("#","");
+ const id=location.hash.slice(1);
  if(document.getElementById(id)?.classList.contains("page"))go(id);
 });
 
-/* SAFE TEXT DISPLAY */
-function safeText(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+/* SAFE HTML TEXT */
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function gbifURL(path){return "https://api.gbif.org/v1/"+path}
+async function getJSON(url){
+ const response=await fetch(url);
+ if(!response.ok)throw new Error("Request failed: "+response.status);
+ return response.json();
+}
+function linkTo(url,label){
+ return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
 }
 
-/* GLOBAL PLANT SEARCH USING GBIF */
+/* GBIF PLANT SEARCH */
+let searchQuery="";
+let searchOffset=0;
+let searchTotal=0;
+const searchLimit=24;
+
 async function searchPlants(){
- const query=document.getElementById("plantSearch").value.trim();
- const results=document.getElementById("plantResults");
+ const input=document.getElementById("plantSearch");
+ const query=input.value.trim();
+ if(!query)return;
+ searchQuery=query;
+ searchOffset=0;
+ await loadPlantSearch();
+}
+
+async function loadPlantSearch(){
  const status=document.getElementById("plantStatus");
- if(!query){status.textContent="Please enter a plant name.";return}
+ const results=document.getElementById("plantResults");
+ const pager=document.getElementById("searchPagination");
+ status.textContent="Searching GBIF plant taxonomy records...";
  results.innerHTML="";
- status.textContent="Searching the global plant database...";
+ pager.style.display="none";
+ document.getElementById("plantProfile").style.display="none";
  try{
-  const url="https://api.gbif.org/v1/species/search?q="+encodeURIComponent(query)+"&rank=SPECIES&highertaxon_key=6&status=ACCEPTED&limit=18";
-  const response=await fetch(url);
-  if(!response.ok)throw new Error("Database unavailable");
-  const data=await response.json();
-  if(!data.results||data.results.length===0){
-   status.textContent="No matching plant records found. Try another name.";
+  const url=gbifURL("species/search?q="+encodeURIComponent(searchQuery)+"&highertaxon_key=6&status=ACCEPTED&limit="+searchLimit+"&offset="+searchOffset);
+  const data=await getJSON(url);
+  searchTotal=data.count||0;
+  if(!data.results?.length){
+   status.textContent="No matching plant records found. Try another common or scientific name.";
    return;
   }
-  status.textContent="Found "+data.count.toLocaleString()+" matching records. Showing up to 18.";
-  for(const plant of data.results){
-   const name=plant.canonicalName||plant.scientificName||"Plant";
-   const card=document.createElement("article");
-   card.className="card";
-   card.innerHTML=`
-    <div class="card-body">
-     <span class="tag">${safeText(plant.rank||"PLANT")}</span>
-     <h3>${safeText(name)}</h3>
-     <p><i>${safeText(plant.scientificName||"Scientific name unavailable")}</i></p>
-     <p>Family: ${safeText(plant.family||"Not recorded")}</p>
-     <p>Genus: ${safeText(plant.genus||"Not recorded")}</p>
-     <button class="btn btn-green">View record</button>
-     <p class="hint">Source: GBIF</p>
-    </div>`;
-   card.querySelector("button").addEventListener("click",()=>{
-    showPlantRecord(plant.key,name,plant.scientificName,plant.family,plant.rank);
-   });
-   results.appendChild(card);
-  }
+  status.textContent="Found "+searchTotal.toLocaleString()+" matching taxonomic records. Showing records "+(searchOffset+1)+"–"+(searchOffset+data.results.length)+".";
+  data.results.forEach(item=>results.appendChild(makeTaxonCard(item)));
+  pager.style.display="flex";
+  document.getElementById("searchPageLabel").textContent="Page "+(Math.floor(searchOffset/searchLimit)+1)+" · "+searchTotal.toLocaleString()+" records";
+  pager.querySelectorAll("button")[0].disabled=searchOffset===0;
+  pager.querySelectorAll("button")[1].disabled=searchOffset+searchLimit>=searchTotal;
  }catch(error){
-  status.textContent="Unable to reach GBIF. Check your internet connection and try again.";
+  status.textContent="Could not connect to GBIF. Check your internet connection and try again.";
  }
 }
 
-async function showPlantRecord(key,name,scientific,family,rank){
- const modal=document.getElementById("modal");
- document.getElementById("modalBody").innerHTML=`
-  <h2>${safeText(name)}</h2>
-  <p><i>${safeText(scientific||"")}</i></p>
-  <p><b>Family:</b> ${safeText(family||"Not recorded")}</p>
-  <p><b>Rank:</b> ${safeText(rank||"Not recorded")}</p>
-  <p>GBIF provides biodiversity and taxonomy records. Growing conditions and disease information may need additional sources.</p>
-  <a href="https://www.gbif.org/species/${encodeURIComponent(key)}" target="_blank" rel="noopener">Open original GBIF record ↗</a>`;
- modal.classList.add("show");
+function changeSearchPage(direction){
+ searchOffset=Math.max(0,searchOffset+(direction*searchLimit));
+ loadPlantSearch();
 }
 
-/* PLANT IMAGE PREVIEW */
-document.getElementById("plantImage").addEventListener("change",function(event){
- const file=event.target.files[0];
- if(!file)return;
+function makeTaxonCard(taxon){
+ const card=document.createElement("article");
+ card.className="card";
+ const name=taxon.canonicalName||taxon.scientificName||"Unnamed taxon";
+ card.innerHTML=`
+  <div class="card-body">
+   <span class="tag">${esc(taxon.rank||"TAXON")}</span>
+   <h3>${esc(name)}</h3>
+   <p><i>${esc(taxon.scientificName||"Scientific name unavailable")}</i></p>
+   <p><b>Family:</b> ${esc(taxon.family||"Not recorded")}</p>
+   <p><b>Genus:</b> ${esc(taxon.genus||"Not recorded")}</p>
+   <p><b>Taxonomic key:</b> ${esc(taxon.key)}</p>
+   <button class="btn btn-green btn-small">Open full plant profile →</button>
+  </div>`;
+ card.querySelector("button").addEventListener("click",()=>openPlantProfile(taxon.key));
+ return card;
+}
+
+/* DETAILED GBIF PROFILE */
+let currentTaxonKey=null;
+let currentOccurrenceOffset=0;
+let currentOccurrenceCount=0;
+let currentOccurrenceLimit=12;
+
+async function openPlantProfile(key){
+ currentTaxonKey=key;
+ currentOccurrenceOffset=0;
+ const profile=document.getElementById("plantProfile");
+ profile.style.display="block";
+ document.getElementById("profileTitle").textContent="Loading plant profile...";
+ document.getElementById("profileSubtitle").textContent="Retrieving information from GBIF...";
+ document.getElementById("profileContent").innerHTML='<div class="status">Loading taxonomy, common names, descriptions, distribution and biodiversity records...</div>';
+ profile.scrollIntoView({behavior:"smooth",block:"start"});
+ try{
+  const [taxon,names,descriptions,distributions,media]=await Promise.all([
+   getJSON(gbifURL("species/"+key)),
+   getJSON(gbifURL("species/"+key+"/vernacularNames?limit=100")),
+   getJSON(gbifURL("species/"+key+"/descriptions?limit=100")),
+   getJSON(gbifURL("species/"+key+"/distributions?limit=100")),
+   getJSON(gbifURL("species/"+key+"/media?limit=100"))
+  ]);
+  if(currentTaxonKey!==key)return;
+  const occ=await getJSON(gbifURL("occurrence/search?taxonKey="+key+"&limit=0"));
+  currentOccurrenceCount=occ.count||0;
+  renderPlantProfile(taxon,names.results||[],descriptions.results||[],distributions.results||[],media.results||[],currentOccurrenceCount);
+  loadOccurrences();
+ }catch(error){
+  document.getElementById("profileTitle").textContent="Plant profile unavailable";
+  document.getElementById("profileSubtitle").textContent="GBIF could not return the complete profile.";
+  document.getElementById("profileContent").innerHTML='<div class="notice">Some GBIF services may be temporarily unavailable. Please try again later or open the original GBIF record.</div>';
+ }
+}
+
+function firstText(list,field){
+ const item=list.find(x=>x[field]);
+ return item?item[field]:"";
+}
+function renderPlantProfile(taxon,names,descriptions,distributions,media,occurrenceCount){
+ const title=taxon.canonicalName||taxon.scientificName||"Plant profile";
+ document.getElementById("profileTitle").textContent=title;
+ document.getElementById("profileSubtitle").innerHTML="<i>"+esc(taxon.scientificName||"")+"</i> · "+esc(taxon.rank||"Taxon")+" · GBIF key "+esc(taxon.key);
+ const common=names.filter(x=>x.vernacularName);
+ const desc=descriptions.filter(x=>x.description);
+ const usableMedia=media.filter(x=>x.identifier);
+ const accepted=taxon.taxonomicStatus||"Not supplied";
+ const taxonomy=[
+  ["Kingdom",taxon.kingdom],["Phylum",taxon.phylum],["Class",taxon.class],
+  ["Order",taxon.order],["Family",taxon.family],["Genus",taxon.genus],
+  ["Species",taxon.species],["Scientific name",taxon.scientificName],
+  ["Authorship",taxon.authorship],["Taxonomic rank",taxon.rank],
+  ["Taxonomic status",accepted],["Parent taxon",taxon.parent||""],
+  ["GBIF taxon key",taxon.key]
+ ];
+ const taxonomyRows=taxonomy.filter(x=>x[1]).map(x=>`<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join("");
+ const commonRows=common.length?common.map(x=>`<tr><td>${esc(x.vernacularName)}</td><td>${esc(x.language||"Not supplied")}</td></tr>`).join(""):"<tr><td colspan='2'>No common names are available in this GBIF record.</td></tr>";
+ const descriptionHTML=desc.length?desc.slice(0,10).map(x=>`<div class="record"><p>${esc(x.description)}</p><p class="hint">Language: ${esc(x.language||"Not supplied")} · Source: ${esc(x.source||"GBIF record")}</p></div>`).join(""):"<p class='muted'>No formal descriptions are currently available in this record.</p>";
+ const distributionHTML=distributions.length?distributions.slice(0,100).map(x=>`<tr><td>${esc(x.location||"Not supplied")}</td><td>${esc(x.locality||"")}</td><td>${esc(x.status||"Not supplied")}</td><td>${esc(x.source||"")}</td></tr>`).join(""):"<tr><td colspan='4'>No distribution records supplied for this taxon.</td></tr>";
+ const mediaHTML=usableMedia.length?usableMedia.slice(0,24).map(x=>`
+  <div class="card">
+   <img class="card-img" src="${esc(x.identifier)}" alt="GBIF media for ${esc(title)}" loading="lazy" referrerpolicy="no-referrer">
+   <div class="card-body">
+    <p><b>Creator:</b> ${esc(x.creator||"Not supplied")}</p>
+    <p><b>Type:</b> ${esc(x.type||"Not supplied")}</p>
+    <p><b>Licence:</b> ${esc(x.license||"Not supplied")}</p>
+    <p>${linkTo(x.identifier,"Open original image")}</p>
+   </div>
+  </div>`).join(""):"<p class='muted'>No taxon-level media is available here. Occurrence records may contain photographs.</p>";
+ document.getElementById("profileContent").innerHTML=`
+  <div class="stats-grid">
+   <div class="mini-stat"><b>${occurrenceCount.toLocaleString()}</b><span>Occurrence records</span></div>
+   <div class="mini-stat"><b>${common.length}</b><span>Common-name entries</span></div>
+   <div class="mini-stat"><b>${distributions.length}</b><span>Distribution entries</span></div>
+   <div class="mini-stat"><b>${usableMedia.length}</b><span>Taxon media entries</span></div>
+  </div>
+  <div class="tabs">
+   <button class="active" onclick="showProfileTab('overview',this)">Overview</button>
+   <button onclick="showProfileTab('taxonomy',this)">Taxonomy</button>
+   <button onclick="showProfileTab('names',this)">Common names</button>
+   <button onclick="showProfileTab('description',this)">Descriptions</button>
+   <button onclick="showProfileTab('distribution',this)">Distribution</button>
+   <button onclick="showProfileTab('media',this)">Images & media</button>
+   <button onclick="showProfileTab('occurrences',this)">Occurrence records</button>
+  </div>
+  <div id="profileTab-overview" class="profile-tab">
+   <div class="profile-layout">
+    <div class="panel">
+     <h3>Scientific overview</h3>
+     <p><b>Scientific name:</b> <i>${esc(taxon.scientificName||"Not recorded")}</i></p>
+     <p><b>Taxonomic rank:</b> ${esc(taxon.rank||"Not recorded")}</p>
+     <p><b>Taxonomic status:</b> ${esc(accepted)}</p>
+     <p><b>Family:</b> ${esc(taxon.family||"Not recorded")}</p>
+     <p><b>Genus:</b> ${esc(taxon.genus||"Not recorded")}</p>
+     <p><b>Species:</b> ${esc(taxon.species||"Not recorded")}</p>
+     <p><b>Occurrence records:</b> ${occurrenceCount.toLocaleString()}</p>
+     <p>${linkTo("https://www.gbif.org/species/"+taxon.key,"View original GBIF taxon record ↗")}</p>
+    </div>
+    <div class="panel">
+     <h3>About this record</h3>
+     <p>This profile is assembled from the taxonomic information and related datasets currently returned by GBIF.</p>
+     <p>Information availability varies by species. Missing information does not mean that the plant has no common name, distribution or photographs.</p>
+     <p>GBIF is a biodiversity data infrastructure, not a complete plant-growing manual.</p>
+    </div>
+   </div>
+  </div>
+  <div id="profileTab-taxonomy" class="profile-tab" style="display:none">
+   <div class="panel"><h3>Taxonomic classification</h3><table class="data-table">${taxonomyRows||"<tr><td>No taxonomy fields supplied.</td></tr>"}</table></div>
+  </div>
+  <div id="profileTab-names" class="profile-tab" style="display:none">
+   <div class="panel"><h3>Vernacular and common names</h3><p>Common names may be supplied in different languages by GBIF data publishers.</p><table class="data-table"><tr><th>Common name</th><th>Language</th></tr>${commonRows}</table></div>
+  </div>
+  <div id="profileTab-description" class="profile-tab" style="display:none">
+   <div class="panel"><h3>Scientific descriptions</h3>${descriptionHTML}</div>
+  </div>
+  <div id="profileTab-distribution" class="profile-tab" style="display:none">
+   <div class="panel"><h3>Recorded distribution</h3><p>These are distribution entries supplied to GBIF. They should not automatically be interpreted as confirmed native ranges.</p><div style="overflow-x:auto"><table class="data-table"><tr><th>Location</th><th>Locality</th><th>Status</th><th>Source</th></tr>${distributionHTML}</table></div></div>
+  </div>
+  <div id="profileTab-media" class="profile-tab" style="display:none">
+   <div class="panel"><h3>Plant photographs and media</h3><p class="hint">Image credits and licences are shown when supplied by the data publisher. Check the original licence before reusing images.</p><div class="grid">${mediaHTML}</div></div>
+  </div>
+  <div id="profileTab-occurrences" class="profile-tab" style="display:none">
+   <div class="panel"><h3>Biodiversity occurrence records</h3><p>Occurrence records may represent observations, preserved specimens or other evidence of a taxon's presence at a place and time.</p><div id="occurrenceStatus" class="status">Loading occurrence records...</div><div id="occurrenceResults" class="record-grid"></div><div class="pagination"><button class="btn btn-light btn-small" onclick="changeOccurrencePage(-1)">← Previous</button><span id="occurrencePageLabel"></span><button class="btn btn-light btn-small" onclick="changeOccurrencePage(1)">Next →</button></div><p>${linkTo("https://www.gbif.org/occurrence/search?taxon_key="+taxon.key,"Open all available occurrence records on GBIF ↗")}</p></div>
+  </div>
+  <div class="hint" style="margin-top:18px">Data source: Global Biodiversity Information Facility (GBIF). ${linkTo("https://www.gbif.org/species/"+taxon.key,"Original taxon record")}</div>`;
+}
+
+function showProfileTab(tab,button){
+ document.querySelectorAll(".profile-tab").forEach(x=>x.style.display="none");
+ const target=document.getElementById("profileTab-"+tab);
+ if(target)target.style.display="block";
+ const tabs=button.parentElement.querySelectorAll("button");
+ tabs.forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+ if(tab==="occurrences")loadOccurrences();
+}
+
+async function loadOccurrences(){
+ if(!currentTaxonKey)return;
+ const status=document.getElementById("occurrenceStatus");
+ const area=document.getElementById("occurrenceResults");
+ if(!status||!area)return;
+ status.textContent="Loading occurrence records...";
+ area.innerHTML="";
+ try{
+  const url=gbifURL("occurrence/search?taxonKey="+currentTaxonKey+"&mediaType=StillImage&limit="+currentOccurrenceLimit+"&offset="+currentOccurrenceOffset);
+  const data=await getJSON(url);
+  currentOccurrenceCount=data.count||0;
+  if(!data.results?.length){
+   status.textContent="No image-linked occurrence records were returned for this page. Try the original GBIF occurrence search.";
+   return;
+  }
+  status.textContent="Image-linked occurrence records. Total matching records: "+currentOccurrenceCount.toLocaleString()+".";
+  data.results.forEach(item=>{
+   const record=document.createElement("div");
+   record.className="record";
+   const media=item.media?.find(m=>m.identifier);
+   const date=item.eventDate||"Date not supplied";
+   const country=item.country||"Country not supplied";
+   const locality=item.locality||item.stateProvince||"Locality not supplied";
+   const basis=item.basisOfRecord||"Record type not supplied";
+   record.innerHTML=`
+    <h4>${esc(item.scientificName||"Plant occurrence")}</h4>
+    <p><b>Date:</b> ${esc(date)}</p>
+    <p><b>Country:</b> ${esc(country)}</p>
+    <p><b>Locality:</b> ${esc(locality)}</p>
+    <p><b>Record type:</b> ${esc(basis)}</p>
+    <p><b>Recorded by:</b> ${esc(item.recordedBy||"Not supplied")}</p>
+    <p><b>Dataset:</b> ${esc(item.datasetName||"Not supplied")}</p>
+    ${media?`<p>${linkTo(media.identifier,"View occurrence photograph ↗")}</p>`:""}
+    <p>${linkTo("https://www.gbif.org/occurrence/"+item.key,"Open original occurrence record ↗")}</p>`;
+   area.appendChild(record);
+  });
+  const label=document.getElementById("occurrencePageLabel");
+  if(label)label.textContent="Showing "+(currentOccurrenceOffset+1)+"–"+(currentOccurrenceOffset+data.results.length);
+ }catch(error){
+  status.textContent="Could not load occurrence records. Try again later.";
+ }
+}
+function changeOccurrencePage(direction){
+ const next=currentOccurrenceOffset+(direction*currentOccurrenceLimit);
+ if(next<0||next>=currentOccurrenceCount)return;
+ currentOccurrenceOffset=next;
+ loadOccurrences();
+}
+
+/* MOBILE MENU CLOSE */
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+
+/* IMAGE RECOGNITION */
+document.getElementById("plantImage").addEventListener("change",function(e){
+ const file=e.target.files[0];if(!file)return;
  if(!file.type.startsWith("image/"))return;
  const reader=new FileReader();
- reader.onload=e=>{
-  const image=document.getElementById("imagePreview");
-  image.src=e.target.result;
-  image.style.display="block";
-  document.getElementById("visionResult").innerHTML="";
+ reader.onload=event=>{
+  const img=document.getElementById("imagePreview");
+  img.src=event.target.result;img.style.display="block";
  };
  reader.readAsDataURL(file);
 });
-
-/* MOBILENET IMAGE RECOGNITION */
 let mobileNetModel=null;
-
 async function recognizePlant(){
  const file=document.getElementById("plantImage").files[0];
  const status=document.getElementById("visionStatus");
  const result=document.getElementById("visionResult");
  if(!file){status.textContent="Please choose an image first.";return}
- status.textContent="Loading image recognition model...";
- result.innerHTML="";
+ status.textContent="Loading image model...";
  try{
   if(!mobileNetModel){
-   if(!window.mobilenet)throw new Error("Recognition library did not load");
-   mobileNetModel=await mobilenet.load();
+   const lib=await import("https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/+esm");
+   const tf=await import("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/+esm");
+   mobileNetModel=await lib.load();
   }
   status.textContent="Recognizing image...";
-  const image=document.getElementById("imagePreview");
-  const predictions=await mobileNetModel.classify(image);
+  const predictions=await mobileNetModel.classify(document.getElementById("imagePreview"));
+  result.innerHTML="<h3>General recognition results</h3>"+predictions.map(p=>`<p>${esc(p.className)} — ${(p.probability*100).toFixed(1)}%</p>`).join("");
   status.textContent="Recognition complete.";
-  result.innerHTML="<h4>Recognition results</h4>"+predictions.map(p=>
-   `<p>${safeText(p.className)} — ${(p.probability*100).toFixed(1)}%</p>`
-  ).join("");
-  result.innerHTML+="<p class='hint'>These are general image classifications, not confirmed plant species or disease diagnoses.</p>";
  }catch(error){
-  status.textContent="Could not run image recognition. Check your internet connection and try again.";
+  status.textContent="Image recognition could not load. Check your internet connection and try again.";
  }
 }
 
-/* EDUCATIONAL SYMPTOM GUIDE */
+/* SYMPTOM EDUCATION */
 function analyzeSymptoms(){
  const text=document.getElementById("symptoms").value.trim();
- const output=document.getElementById("symptomResult");
- if(!text){output.textContent="Please describe the symptoms first.";return}
- const lower=text.toLowerCase();
- let advice="Your description is not enough to identify a specific problem. Check the plant, soil moisture, light, recent weather and visible changes.";
- if(lower.includes("yellow")){
-  advice="Yellow leaves can be linked to watering problems, nutrient availability, natural leaf ageing, pests or disease. Check whether the soil is too wet or too dry and inspect the whole plant.";
- }
- if(lower.includes("brown")||lower.includes("spot")){
-  advice="Brown spots can have several causes, including fungal or bacterial diseases, sun damage and physical injury. Observe whether spots spread and check both sides of the leaves.";
- }
- if(lower.includes("wilt")||lower.includes("dry")){
-  advice="Wilting can be associated with insufficient water, root problems, heat or disease. Check soil moisture before watering and inspect the roots if appropriate.";
- }
- if(lower.includes("white")||lower.includes("powder")){
-  advice="White powdery areas may be associated with powdery mildew or other surface deposits. Inspect carefully and seek local agricultural advice before choosing a treatment.";
- }
- output.textContent=advice+" This is educational guidance, not a confirmed diagnosis.";
+ const out=document.getElementById("symptomResult");
+ if(!text){out.textContent="Please describe the symptoms first.";return}
+ const q=text.toLowerCase();
+ let advice="The description is not enough to identify one cause. Check the whole plant, its growing conditions, soil moisture, light and recent changes.";
+ if(q.includes("yellow"))advice="Yellow leaves can be linked to watering problems, nutrient availability, natural ageing, pests or disease. Check whether the soil is too wet or too dry and inspect the whole plant.";
+ if(q.includes("brown")||q.includes("spot"))advice="Brown spots can have several causes, including fungal or bacterial disease, sun damage and physical injury. Observe whether the spots spread and inspect both sides of the leaves.";
+ if(q.includes("wilt")||q.includes("dry"))advice="Wilting can be associated with insufficient water, root problems, heat or disease. Check the soil before watering and inspect the plant carefully.";
+ if(q.includes("white")||q.includes("powder"))advice="White powder-like areas may be associated with powdery mildew or other surface deposits. Compare with reliable plant-health resources before choosing a treatment.";
+ out.textContent=advice+" This is educational guidance, not a confirmed diagnosis.";
 }
 
 /* DISEASE LIBRARY */
 const diseases=[
  {name:"Powdery Mildew",type:"Fungal disease",symptoms:"White powder-like growth on leaves and stems.",cause:"Fungal organisms that develop under suitable environmental conditions.",prevention:"Improve air circulation, avoid overcrowding and monitor plants regularly."},
- {name:"Leaf Spot",type:"Plant disease symptom",symptoms:"Brown, black or yellow spots on leaves.",cause:"Can be caused by fungi, bacteria or environmental stress.",prevention:"Use clean tools, avoid unnecessary leaf wetness and remove severely affected material responsibly."},
+ {name:"Leaf Spot",type:"Plant disease symptom",symptoms:"Brown, black or yellow spots on leaves.",cause:"May be caused by fungi, bacteria or environmental stress.",prevention:"Use clean tools, avoid unnecessary leaf wetness and remove severely affected material responsibly."},
  {name:"Root Rot",type:"Root health problem",symptoms:"Wilting, yellow leaves and unhealthy roots.",cause:"Often associated with excessive soil moisture and poor drainage.",prevention:"Use well-drained soil and avoid overwatering."},
  {name:"Aphids",type:"Insect pest",symptoms:"Small insects on new growth, curled leaves and sticky residue.",cause:"Sap-feeding insects.",prevention:"Inspect new growth regularly and encourage beneficial insects."},
- {name:"Late Blight",type:"Crop disease",symptoms:"Dark lesions on leaves and stems, sometimes with rapid plant decline.",cause:"A disease caused by the organism Phytophthora infestans.",prevention:"Use healthy planting material, monitor crops and follow local agricultural advice."},
- {name:"Nutrient Deficiency",type:"Plant nutrition",symptoms:"Discoloration, slow growth or unusual leaf patterns.",cause:"Insufficient availability of one or more essential nutrients.",prevention:"Use soil testing where possible and apply suitable balanced nutrients."}
+ {name:"Late Blight",type:"Crop disease",symptoms:"Dark lesions on leaves and stems, sometimes with rapid plant decline.",cause:"Caused by the organism Phytophthora infestans.",prevention:"Use healthy planting material, monitor crops and follow local agricultural advice."},
+ {name:"Nutrient Deficiency",type:"Plant nutrition",symptoms:"Discoloration, slow growth or unusual leaf patterns.",cause:"Insufficient availability of one or more essential nutrients.",prevention:"Use soil testing where possible and apply suitable balanced nutrients."},
+ {name:"Rust",type:"Fungal disease",symptoms:"Orange, yellow or brown powdery pustules on plant surfaces.",cause:"Rust fungi affecting different plant groups.",prevention:"Monitor crops, use resistant varieties where available and seek local advice."},
+ {name:"Bacterial Wilt",type:"Bacterial disease",symptoms:"Wilting and decline in affected plants.",cause:"Some bacteria infect the plant's water-conducting tissues.",prevention:"Use healthy planting material, clean tools and follow local crop guidance."},
+ {name:"Mosaic Symptoms",type:"Viral disease symptom",symptoms:"Mottled light and dark patterns on leaves.",cause:"May be associated with plant viruses.",prevention:"Use healthy planting material and manage insect vectors using local advice."}
 ];
-
 function renderDiseases(list){
- const area=document.getElementById("diseaseCards");
- area.innerHTML="";
+ const area=document.getElementById("diseaseCards");area.innerHTML="";
  list.forEach(d=>{
-  const card=document.createElement("article");
-  card.className="card";
-  card.innerHTML=`
-   <div class="card-body">
-    <span class="tag">${safeText(d.type)}</span>
-    <h3>${safeText(d.name)}</h3>
-    <p><b>Symptoms:</b> ${safeText(d.symptoms)}</p>
-    <p><b>Possible cause:</b> ${safeText(d.cause)}</p>
-    <p><b>Prevention:</b> ${safeText(d.prevention)}</p>
-   </div>`;
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`<div class="card-body"><span class="tag">${esc(d.type)}</span><h3>${esc(d.name)}</h3><p><b>Symptoms:</b> ${esc(d.symptoms)}</p><p><b>Possible cause:</b> ${esc(d.cause)}</p><p><b>Prevention:</b> ${esc(d.prevention)}</p></div>`;
   area.appendChild(card);
  });
 }
-
 function filterDiseases(){
- const query=document.getElementById("diseaseSearch").value.toLowerCase();
- renderDiseases(diseases.filter(d=>
-  (d.name+" "+d.type+" "+d.symptoms+" "+d.cause).toLowerCase().includes(query)
- ));
+ const q=document.getElementById("diseaseSearch").value.toLowerCase();
+ renderDiseases(diseases.filter(d=>(d.name+" "+d.type+" "+d.symptoms+" "+d.cause).toLowerCase().includes(q)));
 }
-
 renderDiseases(diseases);
 
-/* MONITOR DEMONSTRATION */
-function refreshMonitor(){
- document.getElementById("monitorStatus").textContent=
- "No live device data received. The dashboard is waiting for an Arduino or server connection.";
-}
-
-/* DEVICE GUIDES */
-function showGuide(type){
- const guides={
-  esp32:["ESP32 Wi-Fi connection","Program the ESP32 to connect to Wi-Fi. Read the sensors and send data to a secure server using HTTPS or MQTT. The server can then update this website."],
-  esp8266:["ESP8266 Wi-Fi connection","Use suitable firmware to connect the board to Wi-Fi. Send sensor readings to a secure server endpoint. Do not place private passwords or keys in public code."],
-  pi:["Raspberry Pi connection","A Raspberry Pi can collect sensor information, run a local gateway or communicate with a server. Use suitable software and secure access."],
-  sensors:["Plant sensor connection","Connect compatible sensors to the correct board pins. Check voltage, signal type and power requirements before wiring. Calibrate soil moisture sensors using your own soil."],
-  sim:["SIM/GSM module connection","A cellular module needs a suitable SIM card, network coverage, power supply and firmware. It can send readings to a server through mobile data or supported messaging services."]
- };
- const guide=guides[type];
- const box=document.getElementById("deviceGuide");
- box.style.display="block";
- box.innerHTML="<h3>"+guide[0]+"</h3><p>"+guide[1]+"</p>";
- box.scrollIntoView({behavior:"smooth",block:"center"});
-}
-
-/* USB SERIAL */
+/* ARDUINO USB SERIAL — READ ONLY */
 let serialPort=null;
-let reader=null;
+let serialReader=null;
+let serialReadTask=null;
+let serialAbort=false;
+let serialBuffer="";
 
 async function connectUSB(){
  const status=document.getElementById("usbStatus");
  if(!("serial" in navigator)){
-  status.textContent="Web Serial is not supported by this browser. Try a compatible desktop Chrome or Edge browser.";
+  status.textContent="Web Serial is not supported in this browser. Try desktop Chrome or Edge.";
   return;
  }
  try{
   serialPort=await navigator.serial.requestPort();
   await serialPort.open({baudRate:9600});
-  status.textContent="USB device connected. Waiting for serial data...";
+  serialAbort=false;
+  serialBuffer="";
+  status.textContent="Arduino connected. Waiting for data...";
   document.getElementById("disconnectBtn").disabled=false;
-  readSerial();
+  serialReadTask=readSerialLoop();
  }catch(error){
-  status.textContent="USB connection was cancelled or could not be opened.";
+  status.textContent="Connection cancelled or could not be opened: "+error.message;
  }
 }
 
-async function readSerial(){
+async function readSerialLoop(){
  if(!serialPort||!serialPort.readable)return;
- const decoder=new TextDecoderStream();
- const closed=serialPort.readable.pipeTo(decoder.writable);
- reader=decoder.readable.getReader();
+ const decoder=new TextDecoder();
+ serialReader=serialPort.readable.getReader();
  try{
-  while(true){
-   const {value,done}=await reader.read();
+  while(!serialAbort){
+   const {value,done}=await serialReader.read();
    if(done)break;
    if(value){
-    document.getElementById("usbStatus").textContent="Received: "+value.trim();
-    parseSensorData(value);
+    serialBuffer+=decoder.decode(value,{stream:true});
+    let lines=serialBuffer.split(/\r?\n/);
+    serialBuffer=lines.pop()||"";
+    for(const line of lines){
+     const trimmed=line.trim();
+     if(trimmed)parseArduinoLine(trimmed);
+    }
    }
   }
  }catch(error){
-  document.getElementById("usbStatus").textContent="Serial reading stopped.";
+  if(!serialAbort)document.getElementById("usbStatus").textContent="Serial reading stopped: "+error.message;
  }finally{
-  if(reader){reader.releaseLock();reader=null}
-  await closed.catch(()=>{});
+  try{serialReader.releaseLock()}catch(e){}
+  serialReader=null;
  }
 }
 
-function parseSensorData(line){
- const soil=line.match(/SOIL:(\d+)/i);
- const temp=line.match(/TEMP:(\d+)/i);
- const humidity=line.match(/HUM:(\d+)/i);
- if(soil)document.getElementById("soilValue").textContent=soil[1]+"%";
- if(temp)document.getElementById("tempValue").textContent=temp[1]+" °C";
- if(humidity)document.getElementById("humidityValue").textContent=humidity[1]+"%";
+function parseArduinoLine(line){
+ let data;
+ try{data=JSON.parse(line)}catch(error){
+  document.getElementById("usbStatus").textContent="Connected. Received non-JSON data: "+line.slice(0,100);
+  return;
+ }
+ const temp=Number(data.temp);
+ const humidity=Number(data.humidity);
+ if(Number.isFinite(temp))document.getElementById("tempValue").textContent=temp.toFixed(1);
+ if(Number.isFinite(humidity))document.getElementById("humidityValue").textContent=humidity.toFixed(0);
+ if(data.buzzer!==undefined)document.getElementById("buzzerValue").textContent=String(data.buzzer);
+ document.getElementById("lastReading").textContent=new Date().toLocaleTimeString();
+ document.getElementById("monitorStatus").textContent="Live Arduino data received.";
+ document.getElementById("usbStatus").textContent="Arduino connected. Latest reading received.";
+ renderValveStatus(data);
+}
+
+function renderValveStatus(data){
+ const area=document.getElementById("valveStatus");
+ const water=data.water||{};
+ const treatment=data.treatment||{};
+ const entries=[
+  ["Water A",water.A],["Water B",water.B],["Water C",water.C],
+  ["Treatment A",treatment.A],["Treatment B",treatment.B],["Treatment C",treatment.C]
+ ];
+ area.innerHTML="";
+ entries.forEach(([name,value])=>{
+  const div=document.createElement("div");div.className="record";
+  div.textContent=name+": "+(value===undefined?"Not reported":String(value));
+  area.appendChild(div);
+ });
 }
 
 async function disconnectUSB(){
+ serialAbort=true;
  try{
-  if(reader){await reader.cancel();reader=null}
+  if(serialReader){await serialReader.cancel();serialReader=null}
   if(serialPort){await serialPort.close();serialPort=null}
   document.getElementById("usbStatus").textContent="USB device disconnected.";
   document.getElementById("disconnectBtn").disabled=true;
  }catch(error){
-  document.getElementById("usbStatus").textContent="Could not close the USB connection.";
+  document.getElementById("usbStatus").textContent="Could not fully close the connection: "+error.message;
  }
 }
 
-/* BASIC EDUCATIONAL ASSISTANT */
+/* EDUCATIONAL ASSISTANT */
+function addBubble(text,type){
+ const log=document.getElementById("chatLog");
+ const bubble=document.createElement("div");bubble.className="bubble "+type;
+ bubble.textContent=text;log.appendChild(bubble);log.scrollTop=log.scrollHeight;
+}
 function sendMessage(event){
  event.preventDefault();
  const input=document.getElementById("chatInput");
- const question=input.value.trim();
- if(!question)return;
- addBubble(question,"user");
- input.value="";
- const q=question.toLowerCase();
- let answer="I can help with general plant science, plant care and agriculture. Try asking about photosynthesis, soil, watering, plant diseases or the PHYTO-NET project.";
- if(q.includes("photosynthesis")){
-  answer="Photosynthesis is the process by which green plants use light energy to make sugars from water and carbon dioxide. Oxygen is released during the process.";
- }else if(q.includes("water")||q.includes("watering")){
-  answer="Plants need water for photosynthesis, nutrient transport and cell functions. Water needs differ between plant species, soil types, weather and growth stages. Check soil moisture before watering.";
- }else if(q.includes("soil")){
-  answer="Healthy soil supports plant roots, stores water and provides nutrients. Soil structure, organic matter, drainage and living organisms are all important.";
- }else if(q.includes("arduino")){
-  answer="Arduino is a microcontroller platform. In PHYTO-BILLY-2026, an Arduino UNO can read soil moisture and environmental sensors and control suitable devices through safe driver circuits.";
- }else if(q.includes("disease")||q.includes("yellow leaves")){
-  answer="Plant symptoms can have several causes. Observe the whole plant, check soil moisture, inspect the leaves and compare symptoms with trusted plant-health resources. A symptom alone cannot confirm a disease.";
- }else if(q.includes("phyto")||q.includes("project")){
-  answer="PHYTO-NET is the plant knowledge website connected to the PHYTO-BILLY-2026 innovation project. The project explores plant information, smart plant care and Arduino-based monitoring.";
- }
+ const q=input.value.trim();if(!q)return;
+ addBubble(q,"user");input.value="";
+ const s=q.toLowerCase();
+ let answer="I can help with general plant science, biodiversity, taxonomy, photosynthesis, plant care and the PHYTO-NET project.";
+ if(s.includes("photosynthesis"))answer="Photosynthesis is the process by which green plants use light energy to make sugars from water and carbon dioxide. Oxygen is released during the process.";
+ else if(s.includes("gbif"))answer="GBIF is the Global Biodiversity Information Facility. It provides open access to biodiversity data contributed by institutions and data publishers around the world.";
+ else if(s.includes("taxonomy")||s.includes("classification"))answer="Plant taxonomy is the science of naming and classifying plants. It organizes plants into groups such as kingdom, phylum, class, order, family, genus and species.";
+ else if(s.includes("water")||s.includes("watering"))answer="Plants need water for photosynthesis, nutrient transport and cell functions. Water needs vary by species, soil, weather and growth stage. Check the soil before watering.";
+ else if(s.includes("soil"))answer="Healthy soil supports plant roots, stores water and provides nutrients. Soil structure, organic matter, drainage and living organisms are important.";
+ else if(s.includes("arduino"))answer="Arduino is a microcontroller platform. In PHYTO-BILLY-2026, the UNO can read environmental sensors and report information through USB serial.";
+ else if(s.includes("phyto")||s.includes("project"))answer="PHYTO-NET is the plant knowledge website connected to PHYTO-BILLY-2026. It combines plant information, biodiversity records, plant-health learning and smart monitoring ideas.";
  addBubble(answer,"bot");
 }
-
-function addBubble(text,type){
- const log=document.getElementById("chatLog");
- const bubble=document.createElement("div");
- bubble.className="bubble "+type;
- bubble.textContent=text;
- log.appendChild(bubble);
- log.scrollTop=log.scrollHeight;
-}
-
-/* MODAL */
-function closeModal(){
- document.getElementById("modal").classList.remove("show");
-}
-
-document.getElementById("modal").addEventListener("click",event=>{
- if(event.target.id==="modal")closeModal();
-});
 </script>
-
 </body>
 </html>
