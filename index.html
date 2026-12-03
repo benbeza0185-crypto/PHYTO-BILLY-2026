@@ -3,353 +3,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHYTO-NET | Smart Plants. Healthy Life.</title>
+<title>PHYTO-NET | Plant Knowledge Network</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#00130e;
-  --panel:#001c14;
-  --panel2:#00251a;
-  --green:#00ef55;
-  --green2:#00a83f;
+  --bg:#00140e;
+  --panel:#002319;
+  --panel2:#003021;
+  --green:#39ff70;
   --cyan:#00eaff;
-  --text:#f3fff8;
-  --muted:#b7cfc4;
-  --border:rgba(0,255,111,.35);
-  --shadow:0 0 18px rgba(0,255,100,.18);
+  --text:#effff5;
+  --muted:#b7d2c2;
+  --border:rgba(39,255,112,.35);
+  --blue:#80baff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   background:var(--bg);
   color:var(--text);
-  font-family:'Roboto Condensed',Arial,sans-serif;
+  font-family:Roboto,Arial,sans-serif;
   overflow-x:hidden;
 }
-button,input{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-a{color:inherit;text-decoration:none}
+a{color:#70b7ff;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* TOP HEADER */
+
 .topbar{
-  height:76px;
+  height:70px;
   display:flex;
   align-items:center;
-  gap:25px;
-  padding:8px 25px;
-  background:linear-gradient(90deg,#00160f,#00100d);
+  gap:17px;
+  padding:8px 18px;
+  background:#001b12;
   border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:50;
+  position:sticky;
+  top:0;
+  z-index:100;
 }
-.brand{
-  width:285px;min-width:220px;
-  display:flex;align-items:center;gap:13px;
+.menu-button{
+  width:43px;height:43px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#00291c;
+  color:white;
+  font-size:25px;
 }
-.logo{
-  font-size:43px;color:#43ff69;
-  filter:drop-shadow(0 0 12px #00ff55);
-}
-.brand h1{font-size:29px;line-height:27px;font-weight:800}
-.brand small{font-size:14px;color:#d3e6dc}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{font-size:36px;color:var(--green)}
+.brand h1{font-size:24px;color:var(--green)}
+.brand small{display:block;color:var(--muted);font-size:11px}
 .search{
-  flex:1;max-width:650px;height:43px;
-  display:flex;align-items:center;gap:12px;
-  padding:0 17px;border:1px solid #00c95a;
-  border-radius:30px;background:#001b13;
-  box-shadow:0 0 13px #00a94b55;
+  margin-left:auto;
+  width:min(460px,40%);
+  display:flex;
+  align-items:center;
+  border:1px solid #008d4b;
+  border-radius:25px;
+  background:#00271b;
+  padding:8px 14px;
 }
 .search input{
-  flex:1;background:transparent;border:0;outline:0;
-  color:white;font-size:14px;min-width:0;
+  width:100%;min-width:0;
+  border:0;outline:0;
+  color:white;background:transparent;
 }
 .search button{
   border:0;background:none;color:var(--green);
-  font-size:22px;
+  font-size:20px;
 }
-.top-actions{
-  margin-left:auto;display:flex;align-items:center;gap:22px;
-}
-.icon-btn{
-  border:0;background:transparent;color:#d9fff0;
-  font-size:22px;
+.header-actions{display:flex;gap:12px;align-items:center}
+.header-actions button{
+  border:0;background:transparent;color:white;
+  font-size:21px;
 }
 .avatar{
-  width:44px;height:44px;border-radius:50%;
-  border:2px solid #00d95b;object-fit:cover;
+  width:38px;height:38px;
+  border-radius:50%;object-fit:cover;
+  border:2px solid var(--green);
 }
-.layout{display:flex;min-height:calc(100vh - 76px)}
+
+/* SIDEBAR */
+
+.layout{display:flex;min-height:calc(100vh - 70px)}
 .sidebar{
-  width:214px;flex-shrink:0;
-  background:linear-gradient(180deg,#001b13,#00130e);
-  border-right:1px solid #00b84e;
-  padding:17px 17px;
-  display:flex;flex-direction:column;
+  width:245px;
+  flex-shrink:0;
+  background:#001b12;
+  border-right:1px solid var(--border);
+  padding:17px 13px;
+  transition:margin-left .25s;
+  overflow-y:auto;
+}
+.sidebar.closed{margin-left:-245px}
+.nav-heading{
+  color:#83a998;font-size:11px;
+  letter-spacing:2px;padding:10px 12px;
 }
 .nav-link{
-  width:100%;height:43px;margin-bottom:12px;
-  display:flex;align-items:center;gap:16px;
-  padding:0 13px;border-radius:25px;
-  color:#e2f4eb;font-size:16px;
-  border:1px solid transparent;background:transparent;
+  width:100%;
+  display:flex;align-items:center;gap:13px;
+  padding:12px;
+  margin:4px 0;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  color:#e5fff0;
   text-align:left;
+  font-size:14px;
 }
-.nav-link .nav-icon{font-size:20px;color:#58eaff;width:23px}
-.nav-link.active{
-  background:linear-gradient(90deg,#00e84b,#007d28);
-  box-shadow:0 0 17px #00e94c88;
-  color:white;font-weight:700;
+.nav-link span{width:23px;color:var(--cyan);font-size:19px}
+.nav-link:hover,.nav-link.active{
+  background:#00512c;
+  border-color:#13d75d;
+  color:white;
 }
-.nav-link:hover{border-color:#00d75c;background:#00301e}
-.sidebar-bottom{
-  margin-top:auto;height:170px;border:1px solid #00d95b;
-  border-radius:20px;overflow:hidden;text-align:center;
-  padding:15px 8px;position:relative;
-  background:
-  linear-gradient(180deg,#002416aa,#001a18aa),
-  url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500') center/cover;
-  box-shadow:0 0 20px #00ed5c66;
+.sidebar-note{
+  margin-top:25px;
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:13px;
+  text-align:center;
+  background:linear-gradient(145deg,#004021,#001d16);
 }
-.sidebar-bottom h2{color:#4dff75;font-size:24px;line-height:27px}
-.sidebar-bottom p{font-size:19px;color:#eafff5}
-.main{flex:1;min-width:0;padding:0 18px 20px}
+.sidebar-note h3{color:var(--green)}
+.sidebar-note p{font-size:12px;color:var(--muted);margin-top:7px}
+
+/* MAIN CONTENT */
+
+.main{flex:1;min-width:0;padding:18px}
+.page{display:none}
+.page.active{display:block}
+.page-heading{margin-bottom:18px}
+.page-heading h1{font-size:29px;color:var(--green)}
+.page-heading p{color:var(--muted);margin-top:7px;line-height:1.5}
+
+/* GREENHOUSE HERO */
+
 .hero{
-  min-height:335px;border:1px solid #007f3d;
-  border-radius:25px;overflow:hidden;position:relative;
+  min-height:340px;
+  border:1px solid #087a42;
+  border-radius:18px;
+  overflow:hidden;
   display:flex;align-items:center;
+  position:relative;
   background:
-  linear-gradient(90deg,#00170ff5 0%,#00180edc 32%,#00180e55 61%,#00180e22 100%),
-  url('https://images.unsplash.com/photo-1483794344563-d27a8d18014e?w=1800') center/cover;
-  box-shadow:var(--shadow);
+    linear-gradient(90deg,#00150ef5 0%,#00180edb 42%,#00180e30 100%),
+    url("https://images.unsplash.com/photo-1483794344563-d27a8d18014e?w=1800") center/cover;
 }
-.hero-content{padding:28px 35px;max-width:520px;position:relative;z-index:2}
-.badge{
-  display:inline-block;padding:8px 17px;border-radius:25px;
-  background:#008e38;color:#eaffef;font-weight:700;
-  margin-bottom:12px;font-size:15px;
+.hero-content{padding:30px;max-width:620px;z-index:2}
+.hero-label{
+  display:inline-block;
+  background:#006c35;
+  padding:8px 14px;
+  border-radius:25px;
+  color:#eaffef;
+  font-size:13px;
 }
-.hero h2{font-size:46px;line-height:1.05;font-weight:800}
-.hero h2 span{color:#4aff6a}
-.hero h3{font-size:25px;margin:4px 0 10px}
-.hero strong{font-size:20px}
-.hero p{font-size:17px;line-height:1.35;margin:7px 0 17px;color:#e0eee6}
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero h2{font-size:43px;margin:15px 0 5px}
+.hero h2 span{color:var(--green)}
+.hero h3{font-size:22px;margin-bottom:12px}
+.hero p{line-height:1.6;color:#e0f5e8;margin:12px 0}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}
 .btn{
-  border:1px solid #00d653;border-radius:25px;
-  padding:10px 20px;background:#00d94c;
-  color:#00190b;font-weight:700;
-  box-shadow:0 0 15px #00ed5b88;
+  padding:11px 18px;
+  border:1px solid var(--green);
+  border-radius:25px;
+  background:#00c94b;
+  color:#00180c;
+  font-weight:700;
 }
-.btn.outline{background:#00190f;color:white;box-shadow:none}
+.btn.secondary{background:#00271a;color:white}
 .hero-slogan{
-  position:absolute;right:3%;bottom:17%;
-  font-family:'Pacifico',cursive;font-size:25px;
-  line-height:1.5;color:white;transform:rotate(-5deg);
-  text-shadow:0 0 10px #00ff9d;
+  position:absolute;right:5%;bottom:12%;
+  font-family:Pacifico,cursive;
+  font-size:23px;
+  color:white;text-shadow:0 0 12px #00ff77;
 }
-.stats{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:7px;margin:0 0 11px;padding:0 15px;
+
+/* HOME FEATURE PANELS */
+
+.home-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;margin-top:17px;
 }
-.stat{
-  min-height:72px;border:1px solid var(--border);
-  border-radius:17px;background:linear-gradient(120deg,#00251a,#00130e);
-  display:flex;align-items:center;gap:12px;padding:9px 15px;
-  box-shadow:var(--shadow);
+.panel{
+  background:linear-gradient(145deg,#002a1d,#001b13);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:17px;
+  min-width:0;
 }
-.stat-icon{font-size:31px;color:#00f45c;filter:drop-shadow(0 0 8px #00ff55)}
-.stat b{font-size:22px;display:block}
-.stat small{font-size:13px;color:#d7e9df}
-.cards{
-  display:grid;grid-template-columns:1.15fr 1fr 1.05fr;
-  gap:10px;margin-bottom:11px;
+.panel h2{font-size:20px;margin-bottom:12px}
+.panel p{color:var(--muted);line-height:1.6}
+.featured-plant{
+  display:grid;
+  grid-template-columns:160px 1fr;
+  gap:15px;
 }
-.card{
-  border:1px solid #008d48;border-radius:19px;
-  background:linear-gradient(145deg,#00251a,#00140f);
-  box-shadow:var(--shadow);padding:15px;min-width:0;
+.featured-plant img{
+  width:100%;height:150px;object-fit:cover;
+  border-radius:10px;
 }
-.card-title{display:flex;align-items:center;gap:12px;margin-bottom:15px}
-.card-title .big-icon{font-size:29px;color:#42ff6c}
-.card-title h2{font-size:20px}
-.card-title p{font-size:13px;color:#c6dcd0;margin-top:2px}.plant-content{
-  display:grid;grid-template-columns:44% 1fr;gap:13px;
+.quick-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.quick-links button{
+  border:1px solid var(--border);
+  background:#003522;color:white;
+  border-radius:20px;padding:8px 13px;
 }
-.plant-content img{
-  width:100%;height:190px;object-fit:cover;
-  border-radius:12px;border:1px solid #00a94b;
+
+/* ARTICLE STYLE */
+
+.article-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 260px;
+  gap:18px;
+  align-items:start;
 }
-.plant-info h3{font-size:20px;margin-bottom:3px}
-.plant-info small{color:#bcd5c8}
-.tags{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
-.tag{
-  background:#00652e;color:white;padding:4px 9px;
-  border-radius:12px;font-size:11px;
+.article{
+  background:#f5fff9;
+  color:#17251c;
+  border:1px solid #a5d9bb;
+  border-radius:5px;
+  padding:22px;
+  line-height:1.8;
 }
-.tabs{display:flex;gap:12px;border-bottom:1px solid #17603a;padding-bottom:7px}
-.tabs span{font-size:12px}
-.plant-details{font-size:12px;line-height:1.8;margin-top:8px}
-.card-button{
-  display:block;margin:10px auto 0;padding:7px 20px;
-  border:1px solid #008d45;border-radius:20px;
-  background:#002b1a;color:white;font-weight:700;
+.article h1{
+  font-size:34px;color:#183e2a;
+  line-height:1.2;margin-bottom:8px;
 }
-.chat-area{display:flex;flex-direction:column;gap:12px}
-.chat-message{
-  padding:12px;border-radius:15px;
-  background:#00372e;border:1px solid #006a5b;
-  font-size:14px;line-height:1.4;max-width:85%;
+.article-subtitle{
+  color:#53675a;
+  border-bottom:1px solid #c6d8cb;
+  padding-bottom:13px;margin-bottom:17px;
 }
-.chat-message.user{align-self:flex-end;background:#00618b}
-.chat-message.bot{align-self:flex-start}
-.chat-input{
-  display:flex;gap:7px;margin-top:auto;
-  background:#00291e;border:1px solid #007a49;
-  border-radius:25px;padding:5px;
+.article h2{
+  font-size:23px;
+  color:#183e2a;
+  border-bottom:1px solid #b8d2c0;
+  margin:25px 0 10px;
 }
-.chat-input input{
-  min-width:0;flex:1;background:transparent;
-  border:0;outline:0;color:white;padding:8px;
+.article h3{font-size:18px;margin:15px 0 5px}
+.article p{margin:10px 0}
+.article ul,.article ol{padding-left:25px;margin:10px 0}
+.article a{color:#245cba}
+.article-image{
+  float:right;
+  width:230px;
+  margin:5px 0 15px 18px;
+  padding:5px;
+  border:1px solid #b8d2c0;
+  background:white;
 }
-.chat-input button{
-  width:38px;height:38px;border-radius:50%;
-  border:0;background:#00e95b;color:#00200d;font-size:20px;
+.article-image img{width:100%;display:block}
+.article-image figcaption{
+  font-size:12px;text-align:center;color:#45584a;
 }
-.disease-content{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.disease-content img{
-  width:100%;height:160px;object-fit:cover;
-  border-radius:12px;
+.article-side{
+  display:flex;flex-direction:column;gap:13px;
 }
-.result-box{
-  border:1px solid #00a95a;border-radius:13px;
-  padding:13px;display:flex;flex-direction:column;
-  justify-content:center;background:#001b12;
+.article-side .panel{
+  background:#f0f7ff;color:#172c43;
+  border-color:#b2cce8;
 }
-.result-box h3{color:#52ff7a;font-size:23px;margin-bottom:10px}
-.progress{
-  height:11px;border-radius:20px;background:#16432d;
-  margin-top:12px;overflow:hidden;
+.article-side h2{
+  background:#d2e4f7;
+  padding:10px;font-size:18px;
 }
-.progress span{display:block;width:85%;height:100%;background:#37f56b}
-.lower-cards{
-  display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px;
+.article-side p{color:#263c54;font-size:14px;margin-top:10px}
+.toc{
+  background:#eaf5ee;
+  border:1px solid #c1d8c8;
+  padding:15px;margin:15px 0;
 }
-.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.video-item{
-  background:#00261a;border:1px solid #17643e;
+.toc h3{margin:0 0 8px}
+.toc a{display:block;font-size:14px;line-height:1.9}
+
+/* VIDEO GALLERY */
+
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+.video-card{
+  background:#00271b;
+  border:1px solid var(--border);
   border-radius:12px;overflow:hidden;
 }
-.video-thumb{height:85px;position:relative}
-.video-thumb img{width:100%;height:100%;object-fit:cover}
-.play{
-  position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  background:#001c16dd;border-radius:50%;
-  width:36px;height:36px;display:grid;place-items:center;
+.video-card video{
+  width:100%;height:190px;
+  display:block;background:#000;
+  object-fit:contain;
 }
-.duration{
-  position:absolute;right:5px;bottom:5px;
-  background:#00130e;padding:3px 5px;border-radius:5px;
-  font-size:11px;
-}
-.video-item h4{font-size:13px;padding:8px;min-height:48px}
+.video-card h3{padding:12px 12px 4px}
+.video-card p{padding:0 12px 13px;color:var(--muted);font-size:13px}
+.video-card input{width:100%;padding:8px;color:white}
+
+/* DEVICE CARDS */
+
 .device-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:8px;text-align:center;margin:25px 0 17px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
 }
-.device-icon{
-  width:58px;height:58px;border:2px solid #00c9a6;
-  border-radius:50%;display:grid;place-items:center;
-  font-size:27px;margin:0 auto 9px;
-  box-shadow:0 0 13px #00c9a666;
-}
-.device-item:nth-child(even) .device-icon{border-color:#665aff}
-.device-item h4{font-size:13px}
-.about-text{font-size:15px;line-height:1.5}
-.creators{display:flex;gap:22px;align-items:center;margin-top:17px}
-.creator{text-align:center;font-size:13px}
-.creator img{
-  width:52px;height:52px;object-fit:cover;
-  border-radius:50%;border:2px solid #00c78b;
-}
-.award{margin-left:auto;font-size:13px;color:#ffe45b;text-align:center}
-.footer{
-  margin-top:15px;padding:20px 15px;
-  border-top:2px solid #00d84d;
-  background:linear-gradient(90deg,#002b18,#00140e);
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;
-}
-.footer-brand{font-size:20px;color:#42ff6a;font-weight:800}
-.footer small{color:#d9eee3}
-.signature{font-family:'Pacifico',cursive;font-size:18px}
-.page{display:none;padding:25px;min-height:65vh}
-.page.active{display:block}
-.page h1{color:#48ff70;margin-bottom:15px}
-.page p{line-height:1.6;color:#d0e8da}
-.page-box{
-  margin-top:20px;padding:20px;border-radius:15px;
-  border:1px solid var(--border);background:var(--panel);
-}
-.page-box input,.page-box select,.page-box textarea{
-  width:100%;padding:12px;margin:8px 0;
-  border-radius:9px;border:1px solid #087c45;
-  background:#00140e;color:white;
-}
-.modal{
-  display:none;position:fixed;inset:0;z-index:100;
-  background:#000b;align-items:center;justify-content:center;
+.device-card{
   padding:20px;
+  background:#00271b;
+  border:1px solid var(--border);
+  border-radius:13px;
 }
-.modal.show{display:flex}
-.modal-content{
-  width:min(440px,100%);padding:25px;
-  background:#002219;border:1px solid #00db5a;
-  border-radius:18px;box-shadow:0 0 30px #00e85a55;
+.device-card h2{color:var(--green);margin-bottom:8px}
+.device-card p{color:var(--muted);line-height:1.6}
+.device-card button{margin-top:12px}
+
+/* FOOTER AND GENERAL */
+
+.footer{
+  margin-top:25px;
+  border-top:1px solid var(--border);
+  padding:20px 5px;
+  display:flex;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;
+  color:var(--muted);
 }
-.modal-content h2{margin-bottom:15px;color:#4dff76}
-.close{
-  float:right;background:transparent;border:0;
-  color:white;font-size:25px;
+input,textarea,select{
+  background:#001b13;
+  color:white;border:1px solid #087c45;
+  padding:11px;border-radius:7px;
 }
-@media(max-width:1050px){
-  .sidebar{width:180px}
-  .brand{width:230px}
-  .stats{grid-template-columns:repeat(3,1fr)}
-  .cards,.lower-cards{grid-template-columns:1fr 1fr}
-  .hero-slogan{display:none}
+textarea{width:100%;resize:vertical}
+.form-row{display:grid;gap:10px;margin:12px 0}
+.notice{
+  background:#153b2a;
+  border-left:4px solid var(--green);
+  padding:12px;margin:13px 0;
+  color:#eaffef;
+}
+.hidden{display:none!important}
+
+@media(max-width:950px){
+  .article-layout{grid-template-columns:1fr}
+  .article-side{display:grid;grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
-  .topbar{height:auto;min-height:70px;padding:10px;gap:10px;flex-wrap:wrap}
-  .brand{width:auto;min-width:0;flex:1}
-  .brand h1{font-size:22px}
-  .brand small{font-size:11px}
-  .logo{font-size:34px}
-  .search{order:3;flex-basis:100%;max-width:none}
-  .top-actions{gap:10px}
-  .layout{display:block}
+  .topbar{gap:8px;padding:8px}
+  .brand h1{font-size:18px}
+  .brand small{font-size:9px}
+  .search{width:auto;flex:1}
+  .header-actions{gap:5px}
   .sidebar{
-    width:100%;height:auto;display:flex;
-    flex-direction:row;overflow-x:auto;padding:8px;
-    border-right:0;border-bottom:1px solid var(--border);
+    position:fixed;top:70px;bottom:0;left:0;
+    z-index:90;width:245px;
+    box-shadow:10px 0 30px #0008;
   }
-  .nav-link{width:auto;min-width:max-content;margin:0 4px;padding:0 12px}
-  .sidebar-bottom{display:none}
+  .sidebar.closed{margin-left:-245px}
   .main{padding:10px}
-  .hero{min-height:350px;background-position:center}
-  .hero-content{padding:20px}
-  .hero h2{font-size:34px}
-  .hero h3{font-size:20px}
-  .stats{grid-template-columns:repeat(2,1fr);padding:0}
-  .cards,.lower-cards{grid-template-columns:1fr}
-  .plant-content{grid-template-columns:40% 1fr}
-  .device-grid{grid-template-columns:repeat(4,1fr)}
-  .footer{justify-content:center;text-align:center}
-}
-@media(max-width:390px){
-  .stats{grid-template-columns:1fr}
-  .plant-content{grid-template-columns:1fr}
-  .plant-content img{height:180px}
+  .hero{min-height:380px}
+  .hero-content{padding:18px}
+  .hero h2{font-size:32px}
+  .hero-slogan{display:none}
+  .home-grid,.device-grid{grid-template-columns:1fr}
   .video-grid{grid-template-columns:1fr}
-  .device-grid{grid-template-columns:repeat(2,1fr)}
+  .featured-plant{grid-template-columns:1fr}
+  .featured-plant img{height:200px}
+  .article{padding:14px}
+  .article h1{font-size:27px}
+  .article-image{float:none;width:100%;margin:10px 0}
+  .article-side{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -357,8 +384,10 @@ a{color:inherit;text-decoration:none}
 <body>
 
 <header class="topbar">
+  <button class="menu-button" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
+
   <div class="brand">
-    <div class="logo">🍃</div>
+    <span class="brand-logo">🍃</span>
     <div>
       <h1>PHYTO-NET</h1>
       <small>Smart Plants. Healthy Life.</small>
@@ -366,426 +395,847 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <div class="search">
-    <span>🔍</span>
-    <input id="globalSearch" placeholder="Search any plant, disease or topic... (Try: Maize disease, Soil pH, Irrigation)">
-    <button onclick="searchSite()">⌕</button>
+    <input id="globalSearch" placeholder="Search plants, articles, diseases...">
+    <button onclick="globalSearch()">⌕</button>
   </div>
 
-  <div class="top-actions">
-    <button class="icon-btn" onclick="toggleTheme()">☀️</button>
-    <button class="icon-btn" onclick="showPage('notifications')">♧</button>
-    <button class="icon-btn" onclick="showPage('notifications')">♧</button>
-    <button class="icon-btn" onclick="showPage('profile')">🔔</button>
-    <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Profile">
+  <div class="header-actions">
+    <button onclick="toggleTheme()" title="Change theme">◐</button>
+    <button onclick="showPage('notifications')" title="Notifications">♧</button>
+    <button onclick="showPage('profile')" title="Profile">👤</button>
   </div>
 </header>
 
 <div class="layout">
 
-<aside class="sidebar">
-  <button class="nav-link active" onclick="showPage('home',this)"><span class="nav-icon">⌂</span>Home</button>
-  <button class="nav-link" onclick="showPage('encyclopedia',this)"><span class="nav-icon">📖</span>Plant Encyclopedia</button>
-  <button class="nav-link" onclick="showPage('diseases',this)"><span class="nav-icon">⚙</span>Disease Detection</button>
-  <button class="nav-link" onclick="showPage('assistant',this)"><span class="nav-icon">🤖</span>AI Assistant</button>
-  <button class="nav-link" onclick="showPage('videos',this)"><span class="nav-icon">▶</span>Videos & Tutorials</button>
-  <button class="nav-link" onclick="showPage('devices',this)"><span class="nav-icon">♧</span>IoT Devices</button>
-  <button class="nav-link" onclick="showPage('research',this)"><span class="nav-icon">▣</span>Research Papers</button>
-  <button class="nav-link" onclick="showPage('community',this)"><span class="nav-icon">♟</span>Community</button>
-  <button class="nav-link" onclick="showPage('settings',this)"><span class="nav-icon">⚙</span>Settings</button>
-  <button class="nav-link" onclick="showPage('login',this)"><span class="nav-icon">⇥</span>Sign In</button>
+<aside class="sidebar" id="sidebar">
+  <div class="nav-heading">MAIN MENU</div>
 
-  <div class="sidebar-bottom">
-    <h2>Green<br>Tomorrow</h2>
-    <p>Together 🌍</p>
+  <button class="nav-link active" onclick="showPage('home',this)">
+    <span>⌂</span> Home
+  </button>
+  <button class="nav-link" onclick="showPage('plants',this)">
+    <span>🌿</span> Plant Encyclopedia
+  </button>
+  <button class="nav-link" onclick="showPage('articles',this)">
+    <span>📖</span> Plant Articles
+  </button>
+  <button class="nav-link" onclick="showPage('photosynthesis',this)">
+    <span>☀</span> Photosynthesis
+  </button>
+  <button class="nav-link" onclick="showPage('diseases',this)">
+    <span>🛡</span> Plant Diseases
+  </button>
+  <button class="nav-link" onclick="showPage('ai',this)">
+    <span>🤖</span> AI Assistant
+  </button>
+
+  <div class="nav-heading">LEARNING CENTRE</div>
+
+  <button class="nav-link" onclick="showPage('videos',this)">
+    <span>▶</span> Videos & Lessons
+  </button>
+  <button class="nav-link" onclick="showPage('research',this)">
+    <span>📚</span> Research
+  </button>
+
+  <div class="nav-heading">TECHNOLOGY</div>
+
+  <button class="nav-link" onclick="showPage('devices',this)">
+    <span>📡</span> IoT Devices
+  </button>
+  <button class="nav-link" onclick="showPage('project',this)">
+    <span>⚙</span> Our Project
+  </button>
+
+  <div class="nav-heading">WEBSITE</div>
+
+  <button class="nav-link" onclick="showPage('about',this)">
+    <span>ⓘ</span> About Us
+  </button>
+  <button class="nav-link" onclick="showPage('settings',this)">
+    <span>⚙</span> Settings
+  </button>
+  <button class="nav-link" onclick="showPage('login',this)">
+    <span>⇥</span> Sign In
+  </button>
+
+  <div class="sidebar-note">
+    <h3>Green Tomorrow</h3>
+    <p>Smart Care for Healthier Plants, Greener Rwanda 🌍</p>
   </div>
 </aside>
 
 <main class="main">
 
+<!-- HOME PAGE -->
+
 <section id="home" class="page active">
-  <section class="hero">
+  <div class="hero">
     <div class="hero-content">
-      <div class="badge">🌱 Next-Gen Agricultural Intelligence</div>
+      <span class="hero-label">NEXT-GENERATION AGRICULTURAL INTELLIGENCE</span>
       <h2>PHYTO-<span>BILLY-2026</span></h2>
       <h3>Phyto-Net Autonomous Cyber-Clinic</h3>
-      <strong>Discover. Learn. Detect. Innovate.</strong>
-      <p>A smart platform that combines AI, IoT and modern technology to protect plants, detect diseases and promote sustainable agriculture.</p>
+      <p><strong>Discover. Learn. Detect. Innovate.</strong></p>
+      <p>Explore plant science, understand plant diseases, learn about photosynthesis and discover how technology can support healthier plants.</p>
       <div class="hero-buttons">
-        <button class="btn" onclick="showPage('encyclopedia')">Explore Plants →</button>
-        <button class="btn outline" onclick="showPage('videos')">Watch Project Video ▷</button>
+        <button class="btn" onclick="showPage('plants')">Explore Plants</button>
+        <button class="btn secondary" onclick="showPage('videos')">Watch Lessons</button>
       </div>
     </div>
     <div class="hero-slogan">Innovating for<br>a Greener Planet</div>
-  </section>
-
-  <div class="stats">
-    <div class="stat"><span class="stat-icon">🌿</span><div><b>3</b><small>Key Plants</small></div></div>
-    <div class="stat"><span class="stat-icon">▤</span><div><b>1M+</b><small>Plant Records</small></div></div>
-    <div class="stat"><span class="stat-icon">🛡️</span><div><b>99.9%</b><small>Disease Detection</small></div></div>
-    <div class="stat"><span class="stat-icon">◉</span><div><b>Real-Time</b><small>IoT Monitoring</small></div></div>
-    <div class="stat"><span class="stat-icon">🌐</span><div><b>Global Access</b><small>Any Device</small></div></div>
   </div>
 
-  <div class="cards">
-    <article class="card">
-      <div class="card-title"><span class="big-icon">🌿</span><div><h2>Plant Encyclopedia</h2><p>Explore the World of Plants</p></div></div>
-      <div class="plant-content">
-        <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=500" alt="Green plant leaves">
-        <div class="plant-info">
+  <div class="home-grid">
+    <div class="panel">
+      <h2>🌿 Featured Plant</h2>
+      <div class="featured-plant">
+        <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=500" alt="Green plant">
+        <div>
           <h3>Moringa oleifera</h3>
-          <small>Scientific Name</small>
-          <div class="tags"><span class="tag">Medicinal</span><span class="tag">Nutritious</span><span class="tag">Resilient</span></div>
-          <div class="tabs"><span>Overview</span><span>Uses</span><span>Benefits</span><span>Care</span></div>
-          <div class="plant-details">
-            🌱 Family: Moringaceae<br>
-            🌍 Origin: Tropical Regions<br>
-            📏 Height: 10–12 m<br>
-            🌤 Climate: Warm & Humid<br>
-            🌿 Soil: Well-drained
-          </div>
+          <p>A tropical tree known for its nutritious leaves and many uses.</p>
+          <button class="btn" onclick="openArticle('moringa')">Read Full Article</button>
         </div>
       </div>
-      <button class="card-button" onclick="showPage('encyclopedia')">View Details →</button>
-    </article>
-
-    <article class="card">
-      <div class="card-title"><span class="big-icon">🤖</span><div><h2>AI Plant Assistant</h2><p>Ask anything about plants!</p></div></div>
-      <div class="chat-area" id="homeChat">
-        <div class="chat-message user">How can I prevent tomato leaf blight?</div>
-        <div class="chat-message bot">Use disease-resistant varieties, ensure good drainage, avoid overwatering, and seek local agricultural advice about suitable treatments.</div>
-      </div>
-      <div class="chat-input">
-        <input id="homeQuestion" placeholder="Type your question...">
-        <button onclick="askAssistant('homeQuestion','homeChat')">➤</button>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-title"><span class="big-icon">🛡️</span><div><h2>Plant Disease Detection</h2><p>Detect & Treat Early</p></div></div>
-      <div class="disease-content">
-        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500" alt="Plant leaf">
-        <div class="result-box">
-          <h3>✓ Healthy</h3>
-          <p>Illustrative result</p>
-          <small>Not a verified diagnosis</small>
-          <div class="progress"><span></span></div>
-        </div>
-      </div>
-      <button class="card-button" onclick="showPage('diseases')">📷 Scan Another Image</button>
-    </article>
-  </div>  <div class="lower-cards">
-    <article class="card">
-      <div class="card-title">
-        <span class="big-icon">▶</span>
-        <div><h2>Videos & Tutorials</h2><p>Learn modern plant science</p></div>
-      </div>
-      <div class="video-grid">
-        <div class="video-item">
-          <div class="video-thumb">
-            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400" alt="Gardening tutorial">
-            <span class="play">▶</span><span class="duration">12:45</span>
-          </div>
-          <h4>Plant Care Basics</h4>
-        </div>
-        <div class="video-item">
-          <div class="video-thumb">
-            <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=400" alt="Plant leaves">
-            <span class="play">▶</span><span class="duration">15:20</span>
-          </div>
-          <h4>Understanding Plant Diseases</h4>
-        </div>
-        <div class="video-item">
-          <div class="video-thumb">
-            <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=400" alt="Greenhouse">
-            <span class="play">▶</span><span class="duration">14:30</span>
-          </div>
-          <h4>Smart Agriculture</h4>
-        </div>
-      </div>
-      <button class="card-button" onclick="showPage('videos')">Explore All Videos →</button>
-    </article>
-
-    <article class="card">
-      <div class="card-title">
-        <span class="big-icon">📡</span>
-        <div><h2>IoT Devices Integration</h2><p>Explore supported technology</p></div>
-      </div>
-      <div class="device-grid">
-        <div class="device-item"><div class="device-icon">▤</div><h4>Arduino</h4></div>
-        <div class="device-item"><div class="device-icon">🍓</div><h4>Raspberry Pi</h4></div>
-        <div class="device-item"><div class="device-icon">▣</div><h4>ESP32</h4></div>
-        <div class="device-item"><div class="device-icon">⌘</div><h4>NodeMCU</h4></div>
-      </div>
-      <p class="about-text">Discover how electronic devices can support environmental monitoring and smart plant-care demonstrations.</p>
-      <button class="card-button" onclick="showPage('devices')">Explore Devices →</button>
-    </article>
-
-    <article class="card">
-      <div class="card-title">
-        <span class="big-icon">🌍</span>
-        <div><h2>About This Project</h2><p>Innovation for a greener future</p></div>
-      </div>
-      <p class="about-text">
-        PHYTO-BILLY-2026 is an educational innovation project exploring plant
-        knowledge, plant-care technology and sustainable agriculture.
-        It aims to encourage healthier plants and a greener Rwanda.
-      </p>
-      <div class="creators">
-        <div class="creator">
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Project creator">
-          <p>Billy Katungu</p>
-        </div>
-        <div class="creator">
-          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="Project contributor">
-          <p>Cyusa Arnold</p>
-        </div>
-        <div class="award">🏅<br>Innovation for<br>a Better World</div>
-      </div>
-      <button class="card-button" onclick="showPage('about')">Read More →</button>
-    </article>
-  </div>
-
-  <footer class="footer">
-    <div>
-      <div class="footer-brand">🍃 PHYTO-NET</div>
-      <small>Smart Plants. Healthy Life.</small>
     </div>
-    <div class="signature">Smart Care for Healthier Plants,<br>Greener Rwanda.</div>
-    <small>© 2026 PHYTO-BILLY-2026. Educational project.</small>
-  </footer>
-</section>
 
-<!-- PLANT ENCYCLOPEDIA -->
-<section id="encyclopedia" class="page">
-  <h1>🌿 Global Plant Encyclopedia</h1>
-  <p>Explore plant information, scientific names, photographs, habitats and useful plant-care knowledge.</p>
-
-  <div class="page-box">
-    <h2>Search Plants</h2>
-    <input id="plantSearch" placeholder="Enter a plant name, e.g. Moringa">
-    <button class="btn" onclick="searchPlants()">Search Plants</button>
-    <div id="plantResults"></div>
+    <div class="panel">
+      <h2>📚 Explore Plant Knowledge</h2>
+      <p>Read detailed articles about plant structures, reproduction, nutrition, photosynthesis, plant diseases and agriculture.</p>
+      <div class="quick-links">
+        <button onclick="showPage('articles')">All Articles</button>
+        <button onclick="showPage('photosynthesis')">Photosynthesis</button>
+        <button onclick="showPage('diseases')">Plant Diseases</button>
+      </div>
+    </div>
   </div>
 
-  <div class="page-box">
-    <h2>Explore Global Plant Databases</h2>
-    <p>Use these external resources to discover plant records and scientific information.</p>
-    <p><a href="https://www.gbif.org/" target="_blank">🌍 GBIF — Global Biodiversity Information Facility</a></p>
-    <p><a href="https://powo.science.kew.org/" target="_blank">🌱 Kew Plants of the World Online</a></p>
-    <p><a href="https://www.fao.org/" target="_blank">🌾 Food and Agriculture Organization</a></p>
-    <p><a href="https://www.rab.gov.rw/" target="_blank">🇷🇼 Rwanda Agriculture and Animal Resources Development Board</a></p>
+  <div class="footer">
+    <strong>🍃 PHYTO-NET</strong>
+    <span>Smart Care for Healthier Plants, Greener Rwanda.</span>
+    <span>© 2026 PHYTO-BILLY-2026</span>
+  </div>
+</section><!-- PLANT ENCYCLOPEDIA -->
+
+<section id="plants" class="page">
+  <div class="page-heading">
+    <h1>🌿 Global Plant Encyclopedia</h1>
+    <p>Discover plants from Rwanda and around the world, including their scientific names, characteristics, habitats and uses.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Search the Plant Database</h2>
+    <input id="plantSearch" placeholder="Search a plant by common or scientific name..." style="width:100%">
+    <button class="btn" onclick="searchPlants()" style="margin-top:10px">Search</button>
+    <div id="plantResults" style="margin-top:18px"></div>
+  </div>
+
+  <div class="home-grid">
+    <div class="panel">
+      <h2>🌳 Moringa oleifera</h2>
+      <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=700"
+      style="width:100%;height:190px;object-fit:cover;border-radius:10px" alt="Moringa plant">
+      <p>A tropical tree with nutritious leaves, flowers and seeds.</p>
+      <button class="btn" onclick="openArticle('moringa')">Read Article</button>
+    </div>
+
+    <div class="panel">
+      <h2>🌽 Zea mays</h2>
+      <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=700"
+      style="width:100%;height:190px;object-fit:cover;border-radius:10px" alt="Maize">
+      <p>Maize is an important cereal crop grown in many countries.</p>
+      <button class="btn" onclick="openArticle('maize')">Read Article</button>
+    </div>
+
+    <div class="panel">
+      <h2>🍅 Solanum lycopersicum</h2>
+      <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=700"
+      style="width:100%;height:190px;object-fit:cover;border-radius:10px" alt="Tomatoes">
+      <p>The tomato is a widely cultivated plant producing edible fruits.</p>
+      <button class="btn" onclick="openArticle('tomato')">Read Article</button>
+    </div>
+
+    <div class="panel">
+      <h2>🍌 Musa</h2>
+      <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=700"
+      style="width:100%;height:190px;object-fit:cover;border-radius:10px" alt="Bananas">
+      <p>Banana plants are large herbaceous plants grown in tropical regions.</p>
+      <button class="btn" onclick="openArticle('banana')">Read Article</button>
+    </div>
+
+    <div class="panel">
+      <h2>🌻 Helianthus annuus</h2>
+      <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700"
+      style="width:100%;height:190px;object-fit:cover;border-radius:10px" alt="Sunflower">
+      <p>The sunflower is known for its large flower head and seeds.</p>
+      <button class="btn" onclick="openArticle('sunflower')">Read Article</button>
+    </div>
+
+    <div class="panel">
+      <h2>🌱 Phaseolus vulgaris</h2>
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700"
+      style="width:100%;height:190px;object-fit:cover;border-radius:10px" alt="Beans">
+      <p>Common beans are important food crops and sources of protein.</p>
+      <button class="btn" onclick="openArticle('beans')">Read Article</button>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h2>Explore Global Plant Records</h2>
+    <p>Search scientific records and plant photographs from international biodiversity databases.</p>
+    <p><a href="https://www.gbif.org/" target="_blank">GBIF Global Biodiversity Database →</a></p>
+    <p><a href="https://powo.science.kew.org/" target="_blank">Kew Plants of the World Online →</a></p>
   </div>
 </section>
 
-<!-- DISEASE DETECTION -->
+<!-- PLANT ARTICLES -->
+
+<section id="articles" class="page">
+  <div class="page-heading">
+    <h1>📖 Plant Knowledge Library</h1>
+    <p>Detailed educational articles about plant life, biology, agriculture and the natural world.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Search Articles</h2>
+    <input id="articleSearch" placeholder="Search article topics..." style="width:100%">
+    <button class="btn" onclick="filterArticles()" style="margin-top:10px">Find Article</button>
+  </div>
+
+  <div class="home-grid" id="articleList">
+    <div class="panel article-card" data-search="moringa tree leaves nutrition uses">
+      <h2>Moringa oleifera: The Miracle Tree</h2>
+      <p>Learn about its botanical characteristics, growth, leaves, seeds and agricultural importance.</p>
+      <button class="btn" onclick="openArticle('moringa')">Read Full Article →</button>
+    </div>
+
+    <div class="panel article-card" data-search="maize corn zea mays farming">
+      <h2>Maize: An Important Food Crop</h2>
+      <p>Explore maize structure, growth stages, pollination and importance in food production.</p>
+      <button class="btn" onclick="openArticle('maize')">Read Full Article →</button>
+    </div>
+
+    <div class="panel article-card" data-search="tomato plant fruit cultivation">
+      <h2>The Tomato Plant</h2>
+      <p>Discover tomato roots, stems, leaves, flowers, fruits and growing requirements.</p>
+      <button class="btn" onclick="openArticle('tomato')">Read Full Article →</button>
+    </div>
+
+    <div class="panel article-card" data-search="banana musa plant tropical">
+      <h2>Banana Plants</h2>
+      <p>Understand banana plant structure, propagation, growth and agricultural value.</p>
+      <button class="btn" onclick="openArticle('banana')">Read Full Article →</button>
+    </div>
+
+    <div class="panel article-card" data-search="sunflower flower seeds">
+      <h2>Sunflowers and Their Biology</h2>
+      <p>Learn about sunflower structure, flowering, pollination and seed production.</p>
+      <button class="btn" onclick="openArticle('sunflower')">Read Full Article →</button>
+    </div>
+
+    <div class="panel article-card" data-search="beans legumes phaseolus">
+      <h2>Common Beans</h2>
+      <p>Explore legumes, root nodules, nitrogen fixation and bean cultivation.</p>
+      <button class="btn" onclick="openArticle('beans')">Read Full Article →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE READER -->
+
+<section id="articleReader" class="page">
+  <button class="btn secondary" onclick="showPage('articles')">← Back to Articles</button>
+  <div class="article-layout" style="margin-top:15px">
+    <article class="article" id="articleContent">
+      <h1>Plant Article</h1>
+      <p>Select an article from the library.</p>
+    </article>
+
+    <aside class="article-side">
+      <div class="panel">
+        <h2>Article Navigation</h2>
+        <div id="articleNavigation"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Related Learning</h2>
+        <p><a href="#" onclick="openArticle('moringa');return false">Moringa</a></p>
+        <p><a href="#" onclick="openArticle('maize');return false">Maize</a></p>
+        <p><a href="#" onclick="showPage('photosynthesis')">Photosynthesis</a></p>
+        <p><a href="#" onclick="showPage('diseases')">Plant Diseases</a></p>
+      </div>
+
+      <div class="panel">
+        <h2>Plant Research</h2>
+        <p><a href="https://www.gbif.org/" target="_blank">GBIF Records</a></p>
+        <p><a href="https://powo.science.kew.org/" target="_blank">Kew Plant Database</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- PHOTOSYNTHESIS -->
+
+<section id="photosynthesis" class="page">
+  <div class="page-heading">
+    <h1>☀ Photosynthesis: How Plants Make Food</h1>
+    <p>Explore one of the most important biological processes on Earth.</p>
+  </div>
+
+  <div class="article-layout">
+    <article class="article">
+      <h1>Photosynthesis</h1>
+      <p class="article-subtitle">Plant Biology • Nutrition • Energy • Ecology</p>
+
+      <figure class="article-image">
+        <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=700" alt="Green leaves">
+        <figcaption>Green leaves absorb light energy.</figcaption>
+      </figure>
+
+      <p><strong>Photosynthesis</strong> is the biological process through which green plants use light energy to make glucose from carbon dioxide and water. Oxygen is released during the process.</p>
+
+      <h2 id="photo-definition">1. Meaning of Photosynthesis</h2>
+      <p>The word photosynthesis comes from two words: photo, meaning light, and synthesis, meaning putting together. It describes how plants use light energy to produce food.</p>
+
+      <h2 id="photo-requirements">2. Requirements for Photosynthesis</h2>
+      <ul>
+        <li><strong>Sunlight:</strong> Provides the energy needed for the process.</li>
+        <li><strong>Water:</strong> Absorbed mainly through plant roots.</li>
+        <li><strong>Carbon dioxide:</strong> Enters leaves through tiny openings called stomata.</li>
+        <li><strong>Chlorophyll:</strong> A green pigment that absorbs light energy.</li>
+      </ul>
+
+      <h2 id="photo-equation">3. The Photosynthesis Equation</h2>
+      <p>In simplified form, the balanced chemical equation is:</p>
+      <p style="background:#e0f3e6;padding:15px;text-align:center;font-weight:bold">
+        6CO₂ + 6H₂O + Light Energy → C₆H₁₂O₆ + 6O₂
+      </p>
+      <p>This represents carbon dioxide and water being used to produce glucose and oxygen.</p>
+
+      <h2 id="photo-chloroplast">4. The Role of Chloroplasts</h2>
+      <p>Photosynthesis takes place inside structures called chloroplasts. Chloroplasts contain chlorophyll, which absorbs light energy.</p>
+
+      <h2 id="photo-leaves">5. Why Leaves Are Important</h2>
+      <p>Leaves are adapted for photosynthesis. Their broad surfaces help capture sunlight, while stomata allow gas exchange. Their internal tissues contain many chloroplasts.</p>
+
+      <h2 id="photo-stages">6. Main Stages</h2>
+      <h3>Light-dependent reactions</h3>
+      <p>These reactions capture light energy and convert it into chemical energy. They take place in the thylakoid membranes of chloroplasts.</p>
+      <h3>Calvin cycle</h3>
+      <p>This series of reactions uses carbon dioxide and chemical energy to produce molecules that can be used to make sugars.</p>
+
+      <h2 id="photo-importance">7. Importance of Photosynthesis</h2>
+      <ul>
+        <li>Produces organic food that supports food chains.</li>
+        <li>Releases oxygen into the atmosphere.</li>
+        <li>Stores energy in chemical compounds.</li>
+        <li>Helps regulate atmospheric carbon dioxide.</li>
+        <li>Supports agriculture and ecosystems.</li>
+      </ul>
+
+      <h2 id="photo-factors">8. Factors Affecting Photosynthesis</h2>
+      <p>Light intensity, carbon dioxide concentration, temperature and water availability can influence the rate of photosynthesis.</p>
+
+      <h2 id="photo-summary">9. Summary</h2>
+      <p>Photosynthesis allows green plants to capture light energy and produce food. It is essential for plant growth, oxygen production and life on Earth.</p>
+    </article>
+
+    <aside class="article-side">
+      <div class="panel">
+        <h2>Contents</h2>
+        <div id="photoNavigation">
+          <p><a href="#photo-definition">Meaning</a></p>
+          <p><a href="#photo-requirements">Requirements</a></p>
+          <p><a href="#photo-equation">Equation</a></p>
+          <p><a href="#photo-chloroplast">Chloroplasts</a></p>
+          <p><a href="#photo-leaves">Leaves</a></p>
+          <p><a href="#photo-stages">Stages</a></p>
+          <p><a href="#photo-importance">Importance</a></p>
+          <p><a href="#photo-factors">Factors</a></p>
+          <p><a href="#photo-summary">Summary</a></p>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Watch and Learn</h2>
+        <p>Find photosynthesis lessons in the PHYTO-NET video library.</p>
+        <button class="btn" onclick="showPage('videos')">Open Video Library</button>
+      </div>
+    </aside>
+  </div>
+</section><!-- PLANT DISEASE KNOWLEDGE CENTRE -->
+
 <section id="diseases" class="page">
-  <h1>🛡️ Plant Disease Learning Centre</h1>
-  <p>Upload a plant photograph for general image classification and educational observation. This tool does not provide a confirmed disease diagnosis.</p>
+  <div class="page-heading">
+    <h1>🛡️ Plant Diseases and Plant Health</h1>
+    <p>Learn about common plant diseases, their symptoms, causes, prevention and responsible management.</p>
+  </div>
 
-  <div class="page-box">
-    <h2>Plant Image Classification</h2>
+  <div class="panel">
+    <h2>Search Plant Diseases</h2>
+    <input id="diseaseSearch" placeholder="Search: blight, rust, mildew, wilt..." style="width:100%">
+    <button class="btn" onclick="searchDiseases()" style="margin-top:10px">Search</button>
+    <div id="diseaseResults"></div>
+  </div>
+
+  <div class="home-grid">
+    <div class="panel">
+      <h2>🍅 Tomato Early Blight</h2>
+      <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=600"
+      alt="Tomatoes" style="width:100%;height:160px;object-fit:cover;border-radius:10px">
+      <p>Learn about early blight, its symptoms and ways to reduce conditions that encourage disease.</p>
+      <button class="btn" onclick="showDisease('earlyblight')">Read More</button>
+    </div>
+
+    <div class="panel">
+      <h2>🌽 Maize Rust</h2>
+      <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=600"
+      alt="Maize crop" style="width:100%;height:160px;object-fit:cover;border-radius:10px">
+      <p>Explore rust diseases that affect maize leaves and can reduce plant health.</p>
+      <button class="btn" onclick="showDisease('maizerust')">Read More</button>
+    </div>
+
+    <div class="panel">
+      <h2>🍃 Powdery Mildew</h2>
+      <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=600"
+      alt="Plant leaves" style="width:100%;height:160px;object-fit:cover;border-radius:10px">
+      <p>Understand the appearance and development of powdery mildew on plants.</p>
+      <button class="btn" onclick="showDisease('mildew')">Read More</button>
+    </div>
+
+    <div class="panel">
+      <h2>🌱 Root Rot</h2>
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600"
+      alt="Growing plant" style="width:100%;height:160px;object-fit:cover;border-radius:10px">
+      <p>Learn how poorly drained soil and certain pathogens can damage plant roots.</p>
+      <button class="btn" onclick="showDisease('rootrot')">Read More</button>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <h2>📷 Educational Image Classifier</h2>
+    <p>Upload an image to receive general image-classification predictions. This is not a validated plant disease detector.</p>
     <input type="file" id="leafImage" accept="image/*">
-    <img id="previewImage" alt="Selected plant image"
-      style="display:none;width:100%;max-width:400px;margin:15px 0;border-radius:12px">
+    <img id="previewImage" alt="Selected plant"
+      style="display:none;width:100%;max-width:400px;margin:15px 0;border-radius:10px">
+    <br>
     <button class="btn" onclick="classifyPlant()">Analyse Image</button>
-    <p id="imageStatus">Choose a plant image to begin.</p>
+    <p id="imageStatus" style="margin-top:12px">Select an image to begin.</p>
     <div id="imageResults"></div>
   </div>
 
-  <div class="page-box">
-    <h2>Important Educational Notice</h2>
-    <p>Image classification can make mistakes. Do not use its result alone to select pesticides, medicines or treatments. Ask a qualified agricultural adviser before applying any treatment.</p>
+  <div class="notice">
+    <strong>Important:</strong> An image classification result is not a confirmed diagnosis. Never apply pesticides, medicines or chemical treatments based only on an AI prediction. Seek advice from a qualified agricultural professional.
   </div>
 </section>
 
 <!-- AI ASSISTANT -->
-<section id="assistant" class="page">
-  <h1>🤖 PHYTO-NET Plant Assistant</h1>
-  <p>Ask questions about plant care, plant biology, agriculture and common plant problems.</p>
-  <div class="page-box">
-    <div id="fullChat" class="chat-area">
-      <div class="chat-message bot">Welcome to PHYTO-NET! Ask me an educational question about plants.</div>
+
+<section id="ai" class="page">
+  <div class="page-heading">
+    <h1>🤖 PHYTO-NET AI Plant Assistant</h1>
+    <p>Your educational assistant for plant science, agriculture, biology and environmental knowledge.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Ask PHYTO-NET</h2>
+    <div id="aiMessages" class="form-row">
+      <div class="notice">
+        Hello! I can help explain photosynthesis, plant structures, plant nutrition, agriculture and plant-care concepts.
+      </div>
     </div>
-    <div class="chat-input">
-      <input id="fullQuestion" placeholder="Ask about plants...">
-      <button onclick="askAssistant('fullQuestion','fullChat')">➤</button>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="aiQuestion" placeholder="Ask your plant question..." style="flex:1;min-width:180px">
+      <button class="btn" onclick="sendAIQuestion()">Send ➤</button>
     </div>
-    <p style="margin-top:12px;font-size:13px">This demonstration assistant uses prepared educational responses. It is not a connected AI diagnosis service.</p>
+
+    <div class="quick-links">
+      <button onclick="quickAI('Explain photosynthesis in detail.')">Photosynthesis</button>
+      <button onclick="quickAI('Explain plant respiration.')">Respiration</button>
+      <button onclick="quickAI('What are the functions of roots?')">Plant Roots</button>
+      <button onclick="quickAI('How do plants reproduce?')">Reproduction</button>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <h2>AI Capabilities</h2>
+    <p>PHYTO-NET can be connected to a language model through a secure server. The browser interface alone does not provide a real AI connection.</p>
+    <p id="aiConnectionStatus">AI service: Not connected yet.</p>
   </div>
 </section>
 
-<!-- VIDEOS -->
+<!-- VIDEO LIBRARY -->
+
 <section id="videos" class="page">
-  <h1>▶ Videos & Tutorials</h1>
-  <p>Educational videos about plants, agriculture, gardening and technology.</p>
-  <div class="page-box">
-    <h2>Recommended Learning</h2>
-    <p><a href="https://www.youtube.com/results?search_query=plant+biology+for+students" target="_blank">🌿 Plant Biology Lessons</a></p>
-    <p><a href="https://www.youtube.com/results?search_query=plant+disease+education" target="_blank">🍃 Understanding Plant Diseases</a></p>
-    <p><a href="https://www.youtube.com/results?search_query=smart+agriculture+IoT" target="_blank">📡 Smart Agriculture and IoT</a></p>
-    <p><a href="https://www.youtube.com/results?search_query=Arduino+beginner+tutorial" target="_blank">🔌 Arduino Beginner Tutorials</a></p>
+  <div class="page-heading">
+    <h1>🎬 PHYTO-NET Video Library</h1>
+    <p>Watch lessons directly on this website. Videos can be hosted with your own video files.</p>
   </div>
-</section>
 
-<!-- IOT DEVICES -->
+  <div class="panel">
+    <h2>🌿 Plant Biology Lessons</h2>
+    <div class="video-grid">
+
+      <div class="video-card">
+        <video controls preload="metadata" poster="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=700">
+          <source src="assets/videos/photosynthesis.mp4" type="video/mp4">
+        </video>
+        <h3>Photosynthesis</h3>
+        <p>How plants use sunlight to make food.</p>
+      </div>
+
+      <div class="video-card">
+        <video controls preload="metadata" poster="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700">
+          <source src="assets/videos/plant-structure.mp4" type="video/mp4">
+        </video>
+        <h3>Plant Structure</h3>
+        <p>Roots, stems, leaves, flowers and fruits.</p>
+      </div>
+
+      <div class="video-card">
+        <video controls preload="metadata" poster="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700">
+          <source src="assets/videos/plant-respiration.mp4" type="video/mp4">
+        </video>
+        <h3>Plant Respiration</h3>
+        <p>How plants release energy from food.</p>
+      </div>
+
+      <div class="video-card">
+        <video controls preload="metadata" poster="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=700">
+          <source src="assets/videos/maize-growth.mp4" type="video/mp4">
+        </video>
+        <h3>Maize Growth</h3>
+        <p>Understanding the growth of a crop plant.</p>
+      </div>
+
+      <div class="video-card">
+        <video controls preload="metadata" poster="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=700">
+          <source src="assets/videos/plant-diseases.mp4" type="video/mp4">
+        </video>
+        <h3>Plant Diseases</h3>
+        <p>Recognising common plant health problems.</p>
+      </div>
+
+      <div class="video-card">
+        <video controls preload="metadata" poster="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=700">
+          <source src="assets/videos/smart-agriculture.mp4" type="video/mp4">
+        </video>
+        <h3>Smart Agriculture</h3>
+        <p>Technology in modern agriculture.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <h2>➕ Add Your Own Video</h2>
+    <p>Choose an MP4 video from your computer to preview it on this page.</p>
+    <input type="file" id="customVideo" accept="video/mp4,video/webm">
+    <div id="customVideoPlayer" style="margin-top:15px"></div>
+  </div>
+
+  <div class="notice">
+    To publish videos permanently for every visitor, upload your video files to your website's <strong>assets/videos/</strong> folder and use the matching filenames above. A locally selected video is only a preview on your device.
+  </div>
+</section><!-- IOT DEVICES -->
+
 <section id="devices" class="page">
-  <h1>📡 IoT Devices Integration</h1>
-  <p>Learn about electronic platforms that can be used in plant-monitoring projects.</p>
-  <div class="page-box">
-    <h2>Supported Device Information</h2>
-    <p>🔌 Arduino UNO / UNO R3 — beginner-friendly microcontroller.</p>
-    <p>🍓 Raspberry Pi — small programmable computer.</p>
-    <p>▣ ESP32 — microcontroller with wireless capabilities.</p>
-    <p>⌘ NodeMCU — development board for connected projects.</p>
+  <div class="page-heading">
+    <h1>📡 IoT Devices Integration Centre</h1>
+    <p>Explore microcontrollers and learn how they can be used in smart agriculture and plant-monitoring systems.</p>
   </div>
-  <div class="page-box">
-    <h2>PHYTO-BILLY-2026 Prototype</h2>
-    <p>Controller: Arduino UNO R3.</p>
-    <p>Environment sensor: DHT11.</p>
-    <p>Display: 16×2 LCD with I2C.</p>
-    <p>Other components: breadboard, buzzer, pumps and independent valves.</p>
-    <p>Two separate reservoirs: irrigation water and teacher-approved treatment solution.</p>
-    <p>Each demonstration plant has its own water line and separate treatment line.</p>
-    <p><strong>Website status:</strong> PHYTO-NET is a separate educational website. It is not currently live-connected to the Arduino prototype.</p>
-  </div>
-</section><!-- RESEARCH -->
-<section id="research" class="page">
-  <h1>📚 Research Papers & Resources</h1>
-  <p>Explore scientific information and educational resources about plants and sustainable agriculture.</p>
 
-  <div class="page-box">
-    <h2>Research Resources</h2>
-    <p><a href="https://scholar.google.com/" target="_blank">Google Scholar — Scientific Research</a></p>
-    <p><a href="https://www.gbif.org/" target="_blank">GBIF — Global Plant Records</a></p>
-    <p><a href="https://powo.science.kew.org/" target="_blank">Kew — Plant Taxonomy</a></p>
-    <p><a href="https://www.fao.org/" target="_blank">FAO — Agriculture Research</a></p>
-    <p><a href="https://www.rab.gov.rw/" target="_blank">RAB — Rwanda Agricultural Research</a></p>
+  <div class="device-grid">
+
+    <div class="device-card">
+      <h2>🔵 Arduino UNO / UNO R3</h2>
+      <p>A beginner-friendly microcontroller board used to control electronic components and sensors.</p>
+      <ul>
+        <li>Digital and analogue inputs</li>
+        <li>Controls compatible electronic components</li>
+        <li>Useful for school automation projects</li>
+      </ul>
+      <button class="btn" onclick="openDevice('arduino')">Explore Arduino</button>
+    </div>
+
+    <div class="device-card">
+      <h2>🟢 ESP32</h2>
+      <p>A microcontroller family with built-in wireless connectivity on many models.</p>
+      <ul>
+        <li>Wi-Fi and Bluetooth on supported boards</li>
+        <li>Suitable for connected sensor projects</li>
+        <li>Useful for Internet of Things learning</li>
+      </ul>
+      <button class="btn" onclick="openDevice('esp32')">Explore ESP32</button>
+    </div>
+
+    <div class="device-card">
+      <h2>🟠 Raspberry Pi</h2>
+      <p>A small computer that can run a full operating system and support many programming projects.</p>
+      <ul>
+        <li>Can run Python programs</li>
+        <li>Supports cameras and compatible sensors</li>
+        <li>Useful for data collection and analysis</li>
+      </ul>
+      <button class="btn" onclick="openDevice('raspberry')">Explore Raspberry Pi</button>
+    </div>
+
+    <div class="device-card">
+      <h2>🟣 NodeMCU</h2>
+      <p>A development board commonly based on ESP8266, used for learning Wi-Fi-enabled projects.</p>
+      <ul>
+        <li>Wi-Fi connectivity</li>
+        <li>Compact development board</li>
+        <li>Suitable for basic IoT experiments</li>
+      </ul>
+      <button class="btn" onclick="openDevice('nodemcu')">Explore NodeMCU</button>
+    </div>
+
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h2>Device Connection Demonstration</h2>
+    <p>Select a device to view its connection information.</p>
+    <div id="deviceDetails" class="notice">
+      No device selected yet.
+    </div>
+    <p id="deviceStatus">Website status: Educational demonstration only. No hardware is currently connected.</p>
+  </div>
+
+  <div class="notice">
+    PHYTO-NET is currently a separate educational website. Selecting a device displays information and guides; it does not establish a live connection to your Arduino or ESP board.
   </div>
 </section>
 
-<!-- COMMUNITY -->
-<section id="community" class="page">
-  <h1>🌍 PHYTO-NET Community</h1>
-  <p>A learning space for people interested in plants, agriculture, science and innovation.</p>
+<!-- OUR PHYSICAL PROJECT -->
 
-  <div class="page-box">
-    <h2>Share an Educational Idea</h2>
-    <input id="communityName" placeholder="Your name">
-    <textarea id="communityPost" rows="4" placeholder="Share your plant-care idea..."></textarea>
-    <button class="btn" onclick="publishPost()">Publish Locally</button>
-    <div id="communityPosts"></div>
-    <p style="font-size:13px;margin-top:12px">Posts are stored only in this browser. They are not published to a public online community.</p>
+<section id="project" class="page">
+  <div class="page-heading">
+    <h1>🌱 PHYTO-BILLY-2026</h1>
+    <p>Phyto-Net Autonomous Cyber-Clinic — Smart Care for Healthier Plants, Greener Rwanda.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Our Innovation</h2>
+    <p>PHYTO-BILLY-2026 is a school innovation project exploring how simple electronics can support plant care through controlled irrigation and selective treatment demonstrations.</p>
+    <img
+      src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200"
+      alt="Plants growing in a greenhouse"
+      style="width:100%;max-height:350px;object-fit:cover;border-radius:12px;margin-top:15px">
+  </div>
+
+  <div class="home-grid">
+    <div class="panel">
+      <h2>💧 Separate Water Reservoir</h2>
+      <p>A blue reservoir holds irrigation water. Each demonstration plant has its own water delivery line and pump.</p>
+    </div>
+
+    <div class="panel">
+      <h2>🌿 Separate Treatment Reservoir</h2>
+      <p>A green reservoir represents the separate treatment-solution system. Each demonstration plant has its own treatment delivery line and pump.</p>
+    </div>
+
+    <div class="panel">
+      <h2>🪴 Three Demonstration Plants</h2>
+      <p><strong>Plant A:</strong> Healthy demonstration plant.</p>
+      <p><strong>Plant B:</strong> Plant with dry soil.</p>
+      <p><strong>Plant C:</strong> Unhealthy plant with dry soil.</p>
+    </div>
+
+    <div class="panel">
+      <h2>🧠 Electronic Controller</h2>
+      <p>The Arduino UNO R3 is the central controller. The planned demonstration also includes a DHT11, 16×2 LCD with I2C, breadboard and buzzer.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    The treatment system is a demonstration concept. Any real treatment must be selected and supervised by a qualified adult or agricultural professional. The website is not live-connected to the physical prototype.
   </div>
 </section>
 
-<!-- ABOUT -->
+<!-- ABOUT THE CREATORS -->
+
 <section id="about" class="page">
-  <h1>🌱 About PHYTO-NET</h1>
-  <div class="page-box">
-    <h2>PHYTO-BILLY-2026</h2>
-    <p><strong>Full concept:</strong> Phyto-Net Autonomous Cyber-Clinic.</p>
-    <p><strong>Website:</strong> PHYTO-NET.</p>
-    <p><strong>Tagline:</strong> Smart Care for Healthier Plants, Greener Rwanda.</p>
-    <p>PHYTO-NET is an educational plant knowledge platform designed to make plant information easier to explore. It brings together plant records, plant-care education, learning resources and information about agricultural technology.</p>
-    <p>The physical school prototype explores automatic irrigation and selective treatment using separate water and treatment systems for three demonstration plants.</p>
-    <p><strong>Created for:</strong> Hope Haven Christian School, Rwanda.</p>
+  <div class="page-heading">
+    <h1>🌍 About PHYTO-NET</h1>
+    <p>Discover the idea, purpose and people behind the project.</p>
   </div>
-</section>
 
-<!-- NOTIFICATIONS -->
-<section id="notifications" class="page">
-  <h1>🔔 Notifications</h1>
-  <div class="page-box">
-    <h2>Welcome to PHYTO-NET</h2>
-    <p>🌿 Explore plant knowledge and educational resources.</p>
-    <p>📚 Discover plant science and agricultural research.</p>
-    <p>📡 Learn about smart plant-monitoring technology.</p>
+  <div class="panel">
+    <h2>About the Project</h2>
+    <p>PHYTO-NET is a plant knowledge and agricultural education platform created alongside the PHYTO-BILLY-2026 innovation project.</p>
+    <p>Its purpose is to make plant information easier to explore, encourage scientific learning and introduce students to the relationship between biology, agriculture and technology.</p>
+    <h3 style="color:var(--green);margin-top:15px">Our Motto</h3>
+    <p><strong>Smart Care for Healthier Plants, Greener Rwanda.</strong></p>
   </div>
-</section>
 
-<!-- PROFILE -->
-<section id="profile" class="page">
-  <h1>👤 User Profile</h1>
-  <div class="page-box">
-    <img class="avatar" style="width:85px;height:85px"
-      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150" alt="Profile">
-    <h2 style="margin-top:12px">PHYTO-NET Visitor</h2>
-    <p>Welcome to the PHYTO-NET learning platform.</p>
-    <button class="btn" onclick="showPage('login')">Sign In</button>
+  <div class="panel" style="margin-top:15px">
+    <h2>👨‍💻 Project Creator</h2>
+    <div class="featured-plant">
+      <img
+        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500"
+        alt="Creator profile placeholder">
+      <div>
+        <h2>Beza Ben Billy</h2>
+        <p>Founder and creator of PHYTO-BILLY-2026 and the PHYTO-NET educational website.</p>
+        <p>Hope Haven Christian School, Rwanda.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <h2>🤝 Project Contributors</h2>
+    <p>Add the names and photographs of the other people who helped create the project here.</p>
+
+    <div class="home-grid">
+      <div>
+        <img src="assets/images/contributor-1.jpg"
+        alt="Contributor 1"
+        style="width:100%;height:180px;object-fit:cover;border-radius:10px">
+        <h3>Contributor 1</h3>
+        <p>Project contributor</p>
+      </div>
+
+      <div>
+        <img src="assets/images/contributor-2.jpg"
+        alt="Contributor 2"
+        style="width:100%;height:180px;object-fit:cover;border-radius:10px">
+        <h3>Contributor 2</h3>
+        <p>Project contributor</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:15px;text-align:center">
+    <h2>🏆 Innovation for a Better World</h2>
+    <p>Learning, creativity and technology working together for a greener future.</p>
   </div>
 </section>
 
 <!-- SETTINGS -->
+
 <section id="settings" class="page">
-  <h1>⚙ Settings</h1>
+  <div class="page-heading">
+    <h1>⚙️ Settings</h1>
+    <p>Personalise your PHYTO-NET experience.</p>
+  </div>
 
-  <div class="page-box">
+  <div class="panel">
     <h2>Appearance</h2>
-    <p>Choose your preferred website theme.</p>
     <button class="btn" onclick="setTheme('dark')">Dark Theme</button>
-    <button class="btn" onclick="setTheme('light')">Light Theme</button>
+    <button class="btn secondary" onclick="setTheme('light')">Light Theme</button>
   </div>
 
-  <div class="page-box">
-    <h2>Website Preferences</h2>
-    <label><input type="checkbox" id="animationsSetting" checked style="width:auto"> Enable animations</label>
-    <br><br>
-    <label><input type="checkbox" id="notificationsSetting" checked style="width:auto"> Enable local notifications</label>
-    <br><br>
-    <button class="btn" onclick="saveSettings()">Save Settings</button>
-    <p id="settingsMessage"></p>
+  <div class="panel" style="margin-top:15px">
+    <h2>Preferences</h2>
+    <div class="form-row">
+      <label>
+        <input type="checkbox" id="animationsSetting" checked>
+        Enable animations
+      </label>
+
+      <label>
+        <input type="checkbox" id="notificationsSetting" checked>
+        Enable notifications
+      </label>
+
+      <label for="languageSetting">Language</label>
+      <select id="languageSetting">
+        <option>English</option>
+        <option>Kinyarwanda</option>
+        <option>French</option>
+        <option>Kiswahili</option>
+      </select>
+
+      <button class="btn" onclick="saveSettings()">Save Preferences</button>
+      <p id="settingsMessage"></p>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+
+<section id="profile" class="page">
+  <div class="page-heading">
+    <h1>👤 Profile</h1>
+    <p>Your PHYTO-NET visitor profile.</p>
   </div>
 
-  <div class="page-box">
-    <h2>Language</h2>
-    <select id="languageSetting">
-      <option>English</option>
-      <option>Kinyarwanda</option>
-      <option>French</option>
-      <option>Kiswahili</option>
-    </select>
+  <div class="panel">
+    <h2 id="profileName">PHYTO-NET Visitor</h2>
+    <p id="profileEmail">You are browsing as a visitor.</p>
+    <button class="btn" onclick="showPage('login')">Sign In</button>
+    <button class="btn secondary" onclick="logout()">Log Out</button>
+  </div>
+</section>
+
+<!-- NOTIFICATIONS -->
+
+<section id="notifications" class="page">
+  <div class="page-heading">
+    <h1>🔔 Notifications</h1>
+    <p>Website messages and learning updates.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Welcome to PHYTO-NET!</h2>
+    <p>🌿 Explore the plant encyclopedia.</p>
+    <p>📖 Read detailed plant articles.</p>
+    <p>🎬 Watch lessons in the video library.</p>
+    <p>📡 Explore microcontrollers and smart agriculture.</p>
   </div>
 </section>
 
 <!-- SIGN IN -->
+
 <section id="login" class="page">
-  <h1>🔐 Sign In to PHYTO-NET</h1>
-  <div class="page-box">
-    <h2>Welcome Back</h2>
-    <p>This is a local demonstration sign-in form. It does not create an online account.</p>
-    <input id="loginName" placeholder="Enter your name">
-    <input id="loginEmail" type="email" placeholder="Enter your email">
-    <button class="btn" onclick="localLogin()">Continue</button>
-    <p id="loginMessage"></p>
+  <div class="page-heading">
+    <h1>🔐 Sign In</h1>
+    <p>Welcome to PHYTO-NET.</p>
+  </div>
+
+  <div class="panel" style="max-width:550px">
+    <h2>Visitor Sign In</h2>
+    <p>This is a local demonstration form, not a secure online account system.</p>
+
+    <div class="form-row">
+      <input id="loginName" placeholder="Your name">
+      <input id="loginEmail" type="email" placeholder="Your email">
+      <button class="btn" onclick="localLogin()">Continue</button>
+      <p id="loginMessage"></p>
+    </div>
   </div>
 </section>
 
 </main>
 </div>
 
-<!-- PLANT DETAILS MODAL -->
-<div class="modal" id="plantModal">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal()">×</button>
-    <h2 id="modalPlantName">Plant Information</h2>
-    <div id="modalPlantInfo"></div>
-  </div>
-</div>
+<footer class="footer">
+  <strong>🍃 PHYTO-NET</strong>
+  <span>PHYTO-BILLY-2026 | Beza Ben Billy</span>
+  <span>Smart Care for Healthier Plants, Greener Rwanda.</span>
+  <span>© 2026</span>
+</footer><script>
+/* =====================================
+   PHYTO-NET MAIN WEBSITE FUNCTIONS
+===================================== */
 
-<!-- JAVASCRIPT LIBRARIES -->
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+/* SIDEBAR */
 
-<script>
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('closed');
+}
+
 /* PAGE NAVIGATION */
 
-function showPage(pageId, button){
+function showPage(pageId,button){
   document.querySelectorAll('.page').forEach(page=>{
     page.classList.remove('active');
   });
 
-  const selected = document.getElementById(pageId);
-  if(selected) selected.classList.add('active');
+  const page=document.getElementById(pageId);
+
+  if(page) page.classList.add('active');
 
   document.querySelectorAll('.nav-link').forEach(link=>{
     link.classList.remove('active');
@@ -794,460 +1244,1027 @@ function showPage(pageId, button){
   if(button) button.classList.add('active');
 
   window.scrollTo({top:0,behavior:'smooth'});
-}
 
-/* THEME */
-
-function setTheme(theme){
-  if(theme === 'light'){
-    document.documentElement.style.setProperty('--bg','#eaf5ed');
-    document.documentElement.style.setProperty('--panel','#ffffff');
-    document.documentElement.style.setProperty('--panel2','#e1f2e6');
-    document.documentElement.style.setProperty('--text','#10251a');
-    document.documentElement.style.setProperty('--muted','#405b4a');
-
-    document.body.style.background='#eaf5ed';
-    document.body.style.color='#10251a';
-
-    document.querySelectorAll('.card,.page-box,.sidebar,.topbar')
-      .forEach(element=>{
-        element.style.background='#ffffff';
-        element.style.color='#10251a';
-      });
-  }else{
-    document.documentElement.style.setProperty('--bg','#00130e');
-    document.documentElement.style.setProperty('--panel','#001c14');
-    document.documentElement.style.setProperty('--panel2','#00251a');
-    document.documentElement.style.setProperty('--text','#f3fff8');
-    document.documentElement.style.setProperty('--muted','#b7cfc4');
-
-    document.body.style.background='#00130e';
-    document.body.style.color='#f3fff8';
-
-    document.querySelectorAll('.card,.page-box,.sidebar,.topbar')
-      .forEach(element=>{
-        element.style.background='';
-        element.style.color='';
-      });
+  if(window.innerWidth<=700){
+    document.getElementById('sidebar').classList.add('closed');
   }
-
-  localStorage.setItem('phytoTheme',theme);
 }
 
-function toggleTheme(){
-  const current=localStorage.getItem('phytoTheme') || 'dark';
-  setTheme(current==='dark'?'light':'dark');
-}
+/* SEARCH THE WEBSITE */
 
-/* SETTINGS */
-
-function saveSettings(){
-  const settings={
-    animations:document.getElementById('animationsSetting').checked,
-    notifications:document.getElementById('notificationsSetting').checked,
-    language:document.getElementById('languageSetting').value
-  };
-
-  localStorage.setItem('phytoSettings',JSON.stringify(settings));
-
-  document.getElementById('settingsMessage').textContent=
-    'Your preferences have been saved on this device.';
-}
-
-/* LOCAL SIGN IN DEMO */
-
-function localLogin(){
-  const name=document.getElementById('loginName').value.trim();
-  const email=document.getElementById('loginEmail').value.trim();
-  const message=document.getElementById('loginMessage');
-
-  if(!name || !email){
-    message.textContent='Please enter your name and email.';
-    return;
-  }
-
-  localStorage.setItem('phytoVisitor',name);
-  message.textContent='Welcome, '+name+'! You are using the local demonstration.';
-}
-
-/* MODAL */
-
-function closeModal(){
-  document.getElementById('plantModal').classList.remove('show');
-}
-</script><script>
-/* GLOBAL SEARCH */
-
-function searchSite(){
-  const query=document.getElementById('globalSearch').value.trim();
+function globalSearch(){
+  const query=document.getElementById('globalSearch').value.trim().toLowerCase();
 
   if(!query) return;
 
-  const plantInput=document.getElementById('plantSearch');
-  if(plantInput) plantInput.value=query;
-
-  showPage('encyclopedia');
-  searchPlants();
-}
-
-/* PLANT SEARCH USING GBIF */
-
-async function searchPlants(){
-  const query=document.getElementById('plantSearch').value.trim();
-  const results=document.getElementById('plantResults');
-
-  if(!query){
-    results.innerHTML='<p>Please enter a plant name.</p>';
+  if(query.includes('photosynthesis')){
+    showPage('photosynthesis');
     return;
   }
 
-  results.innerHTML='<p>Searching global plant records...</p>';
+  if(query.includes('disease') || query.includes('blight') ||
+     query.includes('rust') || query.includes('mildew')){
+    showPage('diseases');
+    document.getElementById('diseaseSearch').value=query;
+    searchDiseases();
+    return;
+  }
+
+  const articleKeys=Object.keys(plantArticles);
+
+  for(const key of articleKeys){
+    const article=plantArticles[key];
+
+    if((article.title+' '+article.keywords).toLowerCase().includes(query)){
+      openArticle(key);
+      return;
+    }
+  }
+
+  showPage('plants');
+  document.getElementById('plantSearch').value=query;
+  searchPlants();
+}
+
+/* =====================================
+   PLANT ARTICLE DATABASE
+===================================== */
+
+const plantArticles={
+
+moringa:{
+title:'Moringa oleifera: The Miracle Tree',
+subtitle:'Botany • Nutrition • Agriculture • Environment',
+image:'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=900',
+caption:'A green plant representing tropical vegetation.',
+keywords:'moringa miracle tree leaves seeds roots tropical nutrition',
+
+sections:[
+['Introduction',`
+<p><strong>Moringa oleifera</strong> is a fast-growing tree belonging to the family Moringaceae. It is native to parts of South Asia and is now cultivated in many tropical and subtropical regions.</p>
+<p>It is commonly called the drumstick tree or miracle tree. Its leaves, flowers, seeds and pods are used in different ways in communities where it grows.</p>
+<p>Moringa is interesting to botanists because of its distinctive leaves, flowers, fruit and ability to grow in warm environments.</p>
+`],
+
+['Scientific Classification',`
+<ul>
+<li><strong>Kingdom:</strong> Plantae</li>
+<li><strong>Family:</strong> Moringaceae</li>
+<li><strong>Genus:</strong> Moringa</li>
+<li><strong>Species:</strong> Moringa oleifera</li>
+</ul>
+<p>Scientific names help scientists identify organisms consistently around the world.</p>
+`],
+
+['Physical Characteristics',`
+<p>Moringa is a small to medium-sized tree. It has a relatively slender trunk and branches that may spread outward.</p>
+<p>Its leaves are compound. This means that one leaf is divided into several smaller leaflets attached to a shared stalk.</p>
+<p>The flowers are usually pale or creamy white. The fruits are long, narrow pods containing seeds.</p>
+`],
+
+['Roots and Stems',`
+<p>The root system helps the plant absorb water and dissolved mineral nutrients from the soil. It also anchors the tree firmly.</p>
+<p>The stem supports branches and leaves. It transports water and minerals from the roots and distributes manufactured food throughout the plant.</p>
+`],
+
+['Leaves and Photosynthesis',`
+<p>Moringa leaves contain chlorophyll, the green pigment involved in photosynthesis.</p>
+<p>During photosynthesis, the plant uses light energy to help convert water and carbon dioxide into sugars. Oxygen is released as part of the process.</p>
+<p>The sugars produced support growth, respiration and the development of other plant structures.</p>
+`],
+
+['Flowers and Reproduction',`
+<p>Moringa produces flowers that can participate in sexual reproduction. Pollination transfers pollen to the female reproductive part of a flower.</p>
+<p>After successful fertilisation, seeds develop inside the fruit pods. Under suitable conditions, these seeds can germinate and grow into new plants.</p>
+`],
+
+['Growing Conditions',`
+<p>Moringa generally grows well in warm climates. It prefers well-drained soil and adequate sunlight.</p>
+<p>Water needs vary with plant age, soil conditions and weather. Young plants need suitable moisture while established trees can tolerate some dry conditions.</p>
+<p>Waterlogged soil can damage roots, so good drainage is important.</p>
+`],
+
+['Uses and Importance',`
+<ul>
+<li>Leaves are used as food in various communities.</li>
+<li>Seeds have several traditional and practical uses.</li>
+<li>The tree can provide shade and contribute to green spaces.</li>
+<li>It is studied in agriculture, nutrition and environmental education.</li>
+</ul>
+<p>Food uses and health claims should be considered carefully. Moringa is not a substitute for medical treatment.</p>
+`],
+
+['Pests and Plant Health',`
+<p>Like other crops, moringa can be affected by insects, fungi and environmental stress.</p>
+<p>Regular observation can help growers notice unusual leaf colour, damaged stems or changes in growth.</p>
+<p>Accurate identification is important before choosing any plant treatment.</p>
+`],
+
+['Conclusion',`
+<p>Moringa oleifera is an important tropical tree with interesting botanical characteristics and agricultural uses. Studying it helps us understand plant structure, photosynthesis, reproduction and the relationship between plants and people.</p>
+`]
+]
+},
+
+maize:{
+title:'Maize: Zea mays',
+subtitle:'Crop Science • Botany • Food Security',
+image:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=900',
+caption:'Maize is an important cereal crop.',
+keywords:'maize corn zea mays cereal farming food',
+
+sections:[
+['Introduction',`
+<p><strong>Zea mays</strong>, commonly known as maize or corn, is an important cereal crop grown in many parts of the world.</p>
+<p>It belongs to the grass family, Poaceae. Maize is important for human food, animal feed and various industrial products.</p>
+`],
+['Classification',`
+<ul>
+<li>Kingdom: Plantae</li>
+<li>Family: Poaceae</li>
+<li>Genus: Zea</li>
+<li>Species: Zea mays</li>
+</ul>
+`],
+['Roots and Stem',`
+<p>Maize has a fibrous root system. Its roots absorb water and mineral nutrients and help anchor the plant.</p>
+<p>The stem is usually upright and contains nodes and internodes. Leaves grow from the nodes.</p>
+`],
+['Leaves',`
+<p>Maize leaves are long and narrow, with parallel veins. They capture sunlight for photosynthesis.</p>
+<p>Water and carbon dioxide are needed for photosynthesis, which produces sugars used in plant growth.</p>
+`],
+['Flowers and Pollination',`
+<p>Maize produces separate male and female flower structures on the same plant.</p>
+<p>The tassel at the top produces pollen. The female flowers develop into ears, with silks that receive pollen.</p>
+<p>Successful pollination and fertilisation allow kernels to develop.</p>
+`],
+['Growth Stages',`
+<ol>
+<li>Seed germination.</li>
+<li>Seedling development.</li>
+<li>Vegetative growth and leaf formation.</li>
+<li>Tassel and silk development.</li>
+<li>Pollination and fertilisation.</li>
+<li>Kernel development and maturity.</li>
+</ol>
+`],
+['Agricultural Importance',`
+<p>Maize is a major source of carbohydrates in many diets. It is also used in animal feeds and food-processing industries.</p>
+<p>In Rwanda, maize is among the crops grown by farmers and studied in agricultural education.</p>
+`],
+['Plant Health',`
+<p>Maize can be affected by insect pests, fungal diseases, weeds and nutrient deficiencies.</p>
+<p>Farmers can reduce some risks through appropriate crop management, field observation and advice from agricultural specialists.</p>
+`],
+['Conclusion',`
+<p>Maize is a valuable cereal crop. Its structure, pollination and growth stages make it an important subject in plant biology and agriculture.</p>
+`]
+]
+},
+
+tomato:{
+title:'The Tomato Plant: Solanum lycopersicum',
+subtitle:'Botany • Fruit Development • Crop Production',
+image:'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=900',
+caption:'Tomatoes are widely cultivated edible fruits.',
+keywords:'tomato solanum lycopersicum fruit vegetable farming',
+
+sections:[
+['Introduction',`
+<p>The tomato, <strong>Solanum lycopersicum</strong>, is a widely cultivated plant belonging to the family Solanaceae.</p>
+<p>It is grown for its edible fruits, which are used in many dishes around the world.</p>
+`],
+['Classification',`
+<ul>
+<li>Kingdom: Plantae</li>
+<li>Family: Solanaceae</li>
+<li>Genus: Solanum</li>
+<li>Species: Solanum lycopersicum</li>
+</ul>
+`],
+['Plant Structure',`
+<p>The tomato plant has roots, stems, leaves, flowers and fruits. Its roots absorb water and minerals, while the stem supports the plant and transports materials.</p>
+<p>The leaves are important for photosynthesis.</p>
+`],
+['Flowers and Fruits',`
+<p>Tomato flowers contain male and female reproductive structures. Pollination is followed by fertilisation and fruit development.</p>
+<p>The tomato fruit contains seeds that can grow into new plants under suitable conditions.</p>
+`],
+['Growing Requirements',`
+<p>Tomatoes generally need adequate sunlight, suitable temperatures, fertile soil and appropriate watering.</p>
+<p>Good drainage and airflow can help support healthy growth.</p>
+`],
+['Plant Diseases',`
+<p>Tomatoes can experience diseases such as early blight, late blight and bacterial diseases.</p>
+<p>Symptoms can include leaf spots, unusual discolouration, wilting and damaged fruits. Similar symptoms may also result from environmental problems, so diagnosis matters.</p>
+`],
+['Importance',`
+<p>Tomatoes provide food and are sources of several nutrients. Tomato cultivation also supports livelihoods and agricultural trade.</p>
+`],
+['Conclusion',`
+<p>The tomato plant is a useful example for studying flowering plants, fruit formation, pollination and crop production.</p>
+`]
+]
+},
+
+banana:{
+title:'Banana Plants: Genus Musa',
+subtitle:'Tropical Botany • Food Crops • Plant Growth',
+image:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=900',
+caption:'Bananas are important tropical food crops.',
+keywords:'banana musa tropical plant fruit',
+
+sections:[
+['Introduction',`
+<p>Bananas belong to the genus <strong>Musa</strong>. They are among the important food crops grown in tropical and subtropical regions.</p>
+<p>Banana plants are large herbaceous plants rather than typical woody trees.</p>
+`],
+['Classification',`
+<ul>
+<li>Kingdom: Plantae</li>
+<li>Order: Zingiberales</li>
+<li>Family: Musaceae</li>
+<li>Genus: Musa</li>
+</ul>
+`],
+['Plant Structure',`
+<p>The underground corm produces roots, leaves and new shoots. The visible trunk-like structure is mainly formed by tightly packed leaf bases called a pseudostem.</p>
+<p>Large leaves grow from the centre of the plant.</p>
+`],
+['Reproduction',`
+<p>Many cultivated banana varieties are propagated using suckers or other vegetative planting materials.</p>
+<p>Some banana varieties produce seeds, but many familiar cultivated varieties have very small or undeveloped seeds.</p>
+`],
+['Growing Conditions',`
+<p>Bananas generally grow well in warm, humid conditions with sufficient water and fertile, well-drained soil.</p>
+<p>Strong winds can damage their large leaves.</p>
+`],
+['Agricultural Importance',`
+<p>Bananas are used as food and can contribute to household income. Different varieties are used for cooking, eating fresh and processing.</p>
+`],
+['Conclusion',`
+<p>Banana plants are valuable tropical crops and provide an interesting example of herbaceous plant structure and vegetative propagation.</p>
+`]
+]
+},
+
+sunflower:{
+title:'Sunflower: Helianthus annuus',
+subtitle:'Flowering Plants • Pollination • Seeds',
+image:'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900',
+caption:'Sunflowers are recognised by their flower heads.',
+keywords:'sunflower helianthus annuus flower seeds',
+
+sections:[
+['Introduction',`
+<p>The sunflower, <strong>Helianthus annuus</strong>, is a flowering plant in the family Asteraceae.</p>
+<p>It is cultivated for its seeds, oil and ornamental value.</p>
+`],
+['Classification',`
+<ul>
+<li>Kingdom: Plantae</li>
+<li>Family: Asteraceae</li>
+<li>Genus: Helianthus</li>
+<li>Species: Helianthus annuus</li>
+</ul>
+`],
+['Structure of the Flower Head',`
+<p>What looks like one large sunflower flower is actually a flower head containing many small flowers called florets.</p>
+<p>The outer ray florets are usually bright and petal-like, while the central disc contains many smaller florets.</p>
+`],
+['Pollination',`
+<p>Insects such as bees can visit sunflower flower heads and transfer pollen between flowers.</p>
+<p>Successful pollination and fertilisation can lead to seed development.</p>
+`],
+['Uses',`
+<p>Sunflower seeds can be eaten or processed to produce oil. The plant is also grown in gardens and studied in biology.</p>
+`],
+['Conclusion',`
+<p>Sunflowers are useful for studying flower structure, pollination, seed formation and agricultural production.</p>
+`]
+]
+},
+
+beans:{
+title:'Common Beans: Phaseolus vulgaris',
+subtitle:'Legumes • Plant Nutrition • Food Security',
+image:'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900',
+caption:'Beans are important food crops.',
+keywords:'beans phaseolus vulgaris legumes nitrogen fixation',
+
+sections:[
+['Introduction',`
+<p>Common beans, <strong>Phaseolus vulgaris</strong>, are leguminous plants grown for their edible seeds and pods.</p>
+<p>They are important food crops and provide protein, fibre and other nutrients.</p>
+`],
+['Classification',`
+<ul>
+<li>Kingdom: Plantae</li>
+<li>Family: Fabaceae</li>
+<li>Genus: Phaseolus</li>
+<li>Species: Phaseolus vulgaris</li>
+</ul>
+`],
+['Plant Structure',`
+<p>Common beans have roots, stems, leaves, flowers and fruits called pods.</p>
+<p>Some varieties grow as bushes, while others climb using support.</p>
+`],
+['Root Nodules and Nitrogen',`
+<p>Some bean plants form root nodules containing beneficial bacteria. These bacteria can convert atmospheric nitrogen into forms that contribute to plant nutrition.</p>
+<p>This relationship is called biological nitrogen fixation.</p>
+`],
+['Flowers and Seeds',`
+<p>Bean flowers contain reproductive structures. After pollination and fertilisation, pods develop and contain seeds.</p>
+<p>Under suitable conditions, the seeds germinate to produce new plants.</p>
+`],
+['Importance',`
+<p>Beans are important in diets and farming systems. They can contribute to soil fertility through their relationship with nitrogen-fixing bacteria.</p>
+`],
+['Conclusion',`
+<p>Common beans are valuable crops for studying legumes, reproduction, nutrition and sustainable agriculture.</p>
+`]
+]
+}
+
+};
+
+/* =====================================
+   OPEN AND DISPLAY ARTICLES
+===================================== */
+
+function openArticle(key){
+  const data=plantArticles[key];
+
+  if(!data) return;
+
+  let contents=`
+    <h1>${data.title}</h1>
+    <p class="article-subtitle">${data.subtitle}</p>
+
+    <figure class="article-image">
+      <img src="${data.image}" alt="${data.title}">
+      <figcaption>${data.caption}</figcaption>
+    </figure>
+  `;
+
+  let navigation='';
+
+  data.sections.forEach((section,index)=>{
+    const id='article-section-'+index;
+
+    contents+=`
+      <h2 id="${id}">${index+1}. ${section[0]}</h2>
+      ${section[1]}
+    `;
+
+    navigation+=`
+      <p><a href="#${id}">${index+1}. ${section[0]}</a></p>
+    `;
+  });
+
+  document.getElementById('articleContent').innerHTML=contents;
+  document.getElementById('articleNavigation').innerHTML=navigation;
+
+  showPage('articleReader');
+  document.getElementById('articleReader').scrollIntoView();
+}
+
+/* ARTICLE SEARCH */
+
+function filterArticles(){
+  const query=document.getElementById('articleSearch').value.toLowerCase();
+
+  document.querySelectorAll('.article-card').forEach(card=>{
+    const text=(card.innerText+' '+card.dataset.search).toLowerCase();
+
+    card.style.display=text.includes(query)?'block':'none';
+  });
+}
+
+/* =====================================
+   GLOBAL PLANT DATABASE SEARCH
+===================================== */
+
+async function searchPlants(){
+  const query=document.getElementById('plantSearch').value.trim();
+  const output=document.getElementById('plantResults');
+
+  if(!query){
+    output.textContent='Enter a plant name.';
+    return;
+  }
+
+  output.textContent='Searching plant records...';
 
   try{
     const response=await fetch(
-      'https://api.gbif.org/v1/species/match?name='+encodeURIComponent(query)
+      'https://api.gbif.org/v1/species/match?name='+
+      encodeURIComponent(query)
     );
 
     const data=await response.json();
 
     if(!data.usageKey){
-      results.innerHTML='<p>No matching plant record found. Try another name.</p>';
+      output.textContent='No matching scientific record found.';
       return;
     }
 
-    const imageResponse=await fetch(
-      'https://api.gbif.org/v1/occurrence/search?taxonKey='+
-      data.usageKey+'&mediaType=StillImage&limit=6'
-    );
-
-    const imageData=await imageResponse.json();
-
-    let gallery='';
-
-    imageData.results.forEach(item=>{
-      const media=item.media && item.media[0];
-
-      if(media && media.identifier){
-        gallery+=`
-          <img src="${escapeHTML(media.identifier)}"
-          alt="Plant record photograph"
-          style="width:140px;height:120px;object-fit:cover;
-          border-radius:10px;margin:5px"
-          onerror="this.style.display='none'">
-        `;
-      }
-    });
-
-    results.innerHTML=`
-      <div class="page-box">
+    output.innerHTML=`
+      <div class="notice">
         <h2>${escapeHTML(data.scientificName || query)}</h2>
-        <p><strong>Scientific name:</strong>
-        ${escapeHTML(data.scientificName || 'Not available')}</p>
-        <p><strong>Common name:</strong>
-        ${escapeHTML(data.canonicalName || query)}</p>
-        <p><strong>Kingdom:</strong> ${escapeHTML(data.kingdom || 'Not available')}</p>
-        <p><strong>Family:</strong> ${escapeHTML(data.family || 'Not available')}</p>
-        <p><strong>Genus:</strong> ${escapeHTML(data.genus || 'Not available')}</p>
-        <p><strong>Taxonomic status:</strong>
-        ${escapeHTML(data.status || 'Not available')}</p>
-        <h3 style="margin-top:15px">Plant Photographs</h3>
-        <div style="display:flex;flex-wrap:wrap">${gallery || 'No photographs found for this record.'}</div>
-        <p style="margin-top:12px">
-        <a href="https://www.gbif.org/species/${data.usageKey}"
-        target="_blank">Open full GBIF record →</a></p>
+        <p>Scientific name: ${escapeHTML(data.scientificName || '')}</p>
+        <p>Family: ${escapeHTML(data.family || 'Not available')}</p>
+        <p>Genus: ${escapeHTML(data.genus || 'Not available')}</p>
+        <p>Kingdom: ${escapeHTML(data.kingdom || 'Not available')}</p>
+        <a href="https://www.gbif.org/species/${data.usageKey}" target="_blank">
+          View full GBIF record →
+        </a>
       </div>
     `;
 
-  }catch(error){
-    results.innerHTML=
-      '<p>Unable to load plant records. Check your internet connection and try again.</p>';
-  }
-}
+    const images=await fetch(
+      'https://api.gbif.org/v1/occurrence/search?taxonKey='+
+      data.usageKey+'&mediaType=StillImage&limit=8'
+    );
 
-/* SAFE TEXT DISPLAY */
+    const imageData=await images.json();
 
-function escapeHTML(value){
-  return String(value ?? '').replace(/[&<>"']/g,char=>{
-    return {
-      '&':'&amp;',
-      '<':'&lt;',
-      '>':'&gt;',
-      '"':'&quot;',
-      "'":'&#39;'
-    }[char];
-  });
-}
+    const gallery=document.createElement('div');
+    gallery.style.display='flex';
+    gallery.style.flexWrap='wrap';
+    gallery.style.gap='10px';
 
-/* EDUCATIONAL PLANT ASSISTANT */
+    imageData.results.forEach(record=>{
+      const media=record.media?.[0];
 
-function getPlantAnswer(question){
-  const q=question.toLowerCase();
-
-  if(q.includes('moringa')){
-    return 'Moringa oleifera is a tropical tree valued for its nutritious leaves and seeds. It grows best in warm conditions and well-drained soil.';
-  }
-
-  if(q.includes('water') || q.includes('irrigation')){
-    return 'Water requirements depend on the plant and soil. Check soil conditions, avoid waterlogging and provide suitable drainage.';
-  }
-
-  if(q.includes('yellow') || q.includes('leaf')){
-    return 'Yellow leaves can have several causes, including watering problems, nutrient deficiencies, pests or disease. Observe the whole plant before deciding what to do.';
-  }
-
-  if(q.includes('tomato')){
-    return 'Tomatoes need sunlight, suitable watering, good airflow and healthy soil. Monitor leaves and stems regularly for unusual changes.';
-  }
-
-  if(q.includes('maize')){
-    return 'Maize grows best with suitable soil nutrients, enough water and good weed management. Monitor plants regularly for pests and disease symptoms.';
-  }
-
-  if(q.includes('disease')){
-    return 'Plant diseases may be caused by fungi, bacteria, viruses or other factors. Observe symptoms and ask an agricultural adviser before selecting a treatment.';
-  }
-
-  if(q.includes('soil')){
-    return 'Healthy soil supports plant roots, water storage and nutrients. Soil structure, drainage and pH all influence plant growth.';
-  }
-
-  if(q.includes('rwanda')){
-    return 'Rwanda grows crops such as maize, beans, bananas, cassava and Irish potatoes. Suitable crop choices depend on local climate and conditions.';
-  }
-
-  return 'That is an interesting plant question! Try exploring GBIF and Kew plant resources. You can also ask about plant care, irrigation, soil, plant biology or common plant diseases.';
-}
-
-function askAssistant(inputId,chatId){
-  const input=document.getElementById(inputId);
-  const chat=document.getElementById(chatId);
-  const question=input.value.trim();
-
-  if(!question) return;
-
-  const userMessage=document.createElement('div');
-  userMessage.className='chat-message user';
-  userMessage.textContent=question;
-  chat.appendChild(userMessage);
-
-  const answer=document.createElement('div');
-  answer.className='chat-message bot';
-  answer.textContent=getPlantAnswer(question);
-  chat.appendChild(answer);
-
-  input.value='';
-  chat.scrollTop=chat.scrollHeight;
-}
-
-/* IMAGE PREVIEW */
-
-const imageInput=document.getElementById('leafImage');
-
-imageInput.addEventListener('change',function(){
-  const file=this.files[0];
-
-  if(!file) return;
-
-  if(!file.type.startsWith('image/')){
-    document.getElementById('imageStatus').textContent=
-      'Please select an image file.';
-    return;
-  }
-
-  const reader=new FileReader();
-
-  reader.onload=function(event){
-    const preview=document.getElementById('previewImage');
-    preview.src=event.target.result;
-    preview.style.display='block';
-
-    document.getElementById('imageStatus').textContent=
-      'Image selected. You can now analyse it.';
-  };
-
-  reader.readAsDataURL(file);
-});
-
-/* MOBILENET IMAGE CLASSIFICATION */
-
-let mobileNetModel=null;
-
-async function loadMobileNet(){
-  const status=document.getElementById('imageStatus');
-
-  try{
-    status.textContent='Loading image classification model...';
-
-    mobileNetModel=await mobilenet.load();
-
-    status.textContent='Model loaded. Select an image to analyse.';
-  }catch(error){
-    status.textContent='Model could not load. Check your internet connection.';
-  }
-}
-
-async function classifyPlant(){
-  const preview=document.getElementById('previewImage');
-  const status=document.getElementById('imageStatus');
-  const results=document.getElementById('imageResults');
-
-  if(!preview.src || preview.style.display==='none'){
-    status.textContent='Please select a plant image first.';
-    return;
-  }
-
-  if(!mobileNetModel){
-    status.textContent='Loading the image model. Please wait...';
-
-    try{
-      mobileNetModel=await mobilenet.load();
-    }catch(error){
-      status.textContent='Could not load the model. Check your internet connection.';
-      return;
-    }
-  }
-
-  try{
-    status.textContent='Analysing image...';
-
-    const predictions=await mobileNetModel.classify(preview);
-
-    results.innerHTML='<h3>Image Classification Results</h3>';
-
-    predictions.forEach(item=>{
-      const percentage=(item.probability*100).toFixed(2);
-
-      const result=document.createElement('p');
-      result.textContent=item.className+' — '+percentage+'%';
-      results.appendChild(result);
+      if(media?.identifier){
+        const image=document.createElement('img');
+        image.src=media.identifier;
+        image.alt='GBIF plant photograph';
+        image.style.width='140px';
+        image.style.height='130px';
+        image.style.objectFit='cover';
+        image.style.borderRadius='10px';
+        gallery.appendChild(image);
+      }
     });
 
-    const note=document.createElement('p');
-    note.style.marginTop='12px';
-    note.textContent=
-      'These are general image-classification predictions, not confirmed plant species or disease diagnoses.';
-    results.appendChild(note);
-
-    status.textContent='Image classification completed.';
+    output.appendChild(gallery);
 
   }catch(error){
-    status.textContent='Image analysis failed. Please try another image.';
+    output.textContent='Unable to connect to the plant database. Check your internet connection.';
   }
 }
 
-/* COMMUNITY POSTS */
+/* SAFE HTML TEXT */
 
-function publishPost(){
-  const name=document.getElementById('communityName').value.trim();
-  const message=document.getElementById('communityPost').value.trim();
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g,char=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+</script><script>
 
-  if(!name || !message){
-    alert('Please enter your name and message.');
-    return;
-  }
+/* =====================================
+   PHYTO-NET PART 6
+   Remaining website functions
+===================================== */
 
-  const posts=JSON.parse(
-    localStorage.getItem('phytoCommunityPosts') || '[]'
-  );
 
-  posts.unshift({
-    name:name,
-    message:message,
-    date:new Date().toLocaleDateString()
-  });
+/* ---------- 1. AI ASSISTANT ---------- */
 
-  localStorage.setItem('phytoCommunityPosts',JSON.stringify(posts));
+function sendAIQuestion() {
 
-  document.getElementById('communityName').value='';
-  document.getElementById('communityPost').value='';
+    const input = document.getElementById("aiInput");
+    const chat = document.getElementById("aiMessages");
 
-  displayCommunityPosts();
+    if (!input || !chat) return;
+
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    chat.innerHTML += `
+        <div class="user-message">
+            ${escapeHTML(question)}
+        </div>
+    `;
+
+    input.value = "";
+
+    const answer = getPlantEducationAnswer(question);
+
+    chat.innerHTML += `
+        <div class="ai-message">
+            <strong>PHYTO-NET Assistant</strong>
+            <p>${escapeHTML(answer)}</p>
+        </div>
+    `;
+
+    chat.scrollTop = chat.scrollHeight;
 }
 
-function displayCommunityPosts(){
-  const container=document.getElementById('communityPosts');
 
-  if(!container) return;
+function quickAI(question) {
 
-  const posts=JSON.parse(
-    localStorage.getItem('phytoCommunityPosts') || '[]'
-  );
+    const input = document.getElementById("aiInput");
 
-  container.innerHTML='';
+    if (!input) return;
 
-  posts.forEach(post=>{
-    const box=document.createElement('div');
-    box.className='page-box';
+    input.value = question;
 
-    const heading=document.createElement('h3');
-    heading.textContent=post.name;
-
-    const paragraph=document.createElement('p');
-    paragraph.textContent=post.message;
-
-    const date=document.createElement('small');
-    date.textContent=post.date;
-
-    box.append(heading,paragraph,date);
-    container.appendChild(box);
-  });
+    sendAIQuestion();
 }
 
-/* RESTORE SAVED PREFERENCES */
 
-function restoreSettings(){
-  const theme=localStorage.getItem('phytoTheme');
+function getPlantEducationAnswer(question) {
 
-  if(theme) setTheme(theme);
+    const q = question.toLowerCase();
 
-  const saved=JSON.parse(
-    localStorage.getItem('phytoSettings') || 'null'
-  );
+    if (q.includes("photosynthesis")) {
+        return "Photosynthesis is the process through which green plants use sunlight, water and carbon dioxide to make food. Oxygen is released during this process.";
+    }
 
-  if(saved){
-    document.getElementById('animationsSetting').checked=
-      saved.animations;
+    if (q.includes("respiration")) {
+        return "Plant respiration releases energy from food. Plants respire during both daytime and nighttime.";
+    }
 
-    document.getElementById('notificationsSetting').checked=
-      saved.notifications;
+    if (q.includes("moringa")) {
+        return "Moringa oleifera is a useful tropical tree. Its leaves are used as food in many communities. It grows best with suitable sunlight, water and soil conditions.";
+    }
 
-    document.getElementById('languageSetting').value=
-      saved.language;
-  }
+    if (q.includes("maize")) {
+        return "Maize is an important cereal crop. It needs suitable soil, water, sunlight and nutrients to grow well.";
+    }
 
-  const visitor=localStorage.getItem('phytoVisitor');
+    if (q.includes("tomato")) {
+        return "Tomato plants need sunlight, suitable watering, good soil drainage and regular observation for signs of disease.";
+    }
 
-  if(visitor){
-    document.querySelector('#profile h2').textContent=visitor;
-  }
+    if (q.includes("disease")) {
+        return "Plant diseases can be caused by fungi, bacteria, viruses and other factors. Identify the symptoms carefully and ask an agricultural expert before choosing treatment.";
+    }
 
-  displayCommunityPosts();
+    if (q.includes("water") || q.includes("irrigation")) {
+        return "Irrigation supplies water to crops. The correct amount depends on the plant, soil, weather and growth stage.";
+    }
+
+    if (q.includes("arduino")) {
+        return "Arduino is a programmable microcontroller platform. It can control electronic components such as displays, buzzers and suitable pump-control circuits.";
+    }
+
+    if (q.includes("esp32") || q.includes("esp")) {
+        return "ESP32 is a microcontroller platform with built-in Wi-Fi and Bluetooth capabilities. It can be used in future connected agriculture projects.";
+    }
+
+    return "I can help with plant biology, photosynthesis, plant care, agriculture, diseases and technology. Try asking a more specific question. This educational assistant currently uses prepared answers, not a live AI model.";
 }
 
-/* ENTER KEY SUPPORT */
 
-document.getElementById('globalSearch').addEventListener('keydown',event=>{
-  if(event.key==='Enter') searchSite();
+/* ---------- 2. DEVICE INFORMATION ---------- */
+
+const deviceInformation = {
+
+    arduino: {
+        name: "Arduino UNO",
+        description: "Arduino UNO is a beginner-friendly microcontroller board used to control electronic components.",
+        uses: [
+            "Reading sensor information",
+            "Controlling displays",
+            "Controlling suitable electronic circuits",
+            "Learning programming and automation"
+        ]
+    },
+
+    esp32: {
+        name: "ESP32",
+        description: "ESP32 is a microcontroller with built-in Wi-Fi and Bluetooth.",
+        uses: [
+            "Wireless communication",
+            "Internet of Things projects",
+            "Remote monitoring",
+            "Connected agriculture experiments"
+        ]
+    },
+
+    raspberry: {
+        name: "Raspberry Pi",
+        description: "Raspberry Pi is a small computer that can run an operating system and many programming tools.",
+        uses: [
+            "Computer vision learning",
+            "Data collection",
+            "Website hosting experiments",
+            "Agricultural research"
+        ]
+    },
+
+    nodemcu: {
+        name: "NodeMCU",
+        description: "NodeMCU is a development platform commonly based on the ESP8266 microcontroller.",
+        uses: [
+            "Wi-Fi experiments",
+            "IoT learning",
+            "Wireless sensor projects",
+            "Educational automation"
+        ]
+    }
+
+};
+
+
+function openDevice(device) {
+
+    const info = deviceInformation[device];
+
+    if (!info) return;
+
+    const message = `
+        <h2>${escapeHTML(info.name)}</h2>
+        <p>${escapeHTML(info.description)}</p>
+        <h3>Possible applications</h3>
+        <ul>
+            ${info.uses.map(use =>
+                `<li>${escapeHTML(use)}</li>`
+            ).join("")}
+        </ul>
+        <p><strong>Connection status:</strong> Educational information only. This device is not currently connected to PHYTO-NET.</p>
+    `;
+
+    const modal = document.getElementById("deviceModal");
+    const content = document.getElementById("deviceModalContent");
+
+    if (modal && content) {
+        content.innerHTML = message;
+        modal.classList.add("active");
+    } else {
+        alert(info.name + "\n" + info.description);
+    }
+}
+
+
+function closeDeviceModal() {
+
+    const modal = document.getElementById("deviceModal");
+
+    if (modal) {
+        modal.classList.remove("active");
+    }
+}
+
+
+/* ---------- 3. PLANT DISEASE INFORMATION ---------- */
+
+const diseaseInformation = {
+
+    blight: {
+        name: "Plant Blight",
+        symptoms: "Some leaves may develop brown or dark patches and begin to wilt.",
+        advice: "Observe the affected plant, avoid unnecessary leaf wetness and seek advice from an agricultural specialist."
+    },
+
+    powdery: {
+        name: "Powdery Mildew",
+        symptoms: "A white powder-like coating may appear on leaves.",
+        advice: "Improve airflow around plants and seek locally appropriate agricultural guidance."
+    },
+
+    rust: {
+        name: "Leaf Rust",
+        symptoms: "Orange, yellow or brown spots may appear on leaves.",
+        advice: "Observe affected leaves and consult an agricultural specialist for identification and suitable management."
+    },
+
+    wilt: {
+        name: "Plant Wilt",
+        symptoms: "Leaves and stems may droop even when the plant has access to water.",
+        advice: "Check growing conditions and seek expert help to identify the cause before applying treatment."
+    }
+
+};
+
+
+function showDisease(disease) {
+
+    const info = diseaseInformation[disease];
+
+    if (!info) return;
+
+    const output = document.getElementById("diseaseDetails");
+
+    if (!output) return;
+
+    output.innerHTML = `
+        <h2>${escapeHTML(info.name)}</h2>
+        <p><strong>Possible symptoms:</strong></p>
+        <p>${escapeHTML(info.symptoms)}</p>
+        <p><strong>Educational guidance:</strong></p>
+        <p>${escapeHTML(info.advice)}</p>
+        <p><em>Symptoms alone cannot confirm a plant disease.</em></p>
+    `;
+}
+
+
+function searchDiseases() {
+
+    const input = document.getElementById("diseaseSearch");
+
+    if (!input) return;
+
+    const query = input.value.toLowerCase();
+
+    document.querySelectorAll(".disease-card").forEach(card => {
+
+        const matches = card.textContent.toLowerCase().includes(query);
+
+        card.style.display = matches ? "" : "none";
+
+    });
+}
+
+
+/* ---------- 4. THEME SETTINGS ---------- */
+
+function setTheme(theme) {
+
+    document.body.classList.toggle("light-theme", theme === "light");
+
+    try {
+        localStorage.setItem("phytonet-theme", theme);
+    } catch (error) {
+        console.log("Theme preference could not be saved.");
+    }
+}
+
+
+function toggleTheme() {
+
+    const isLight = document.body.classList.contains("light-theme");
+
+    setTheme(isLight ? "dark" : "light");
+}
+
+
+function restoreSettings() {
+
+    try {
+
+        const savedTheme = localStorage.getItem("phytonet-theme");
+
+        if (savedTheme) {
+            setTheme(savedTheme);
+        }
+
+    } catch (error) {
+        console.log("Saved settings are unavailable.");
+    }
+}
+
+
+/* ---------- 5. SAVE USER SETTINGS ---------- */
+
+function saveSettings() {
+
+    const message = document.getElementById("settingsMessage");
+
+    if (message) {
+        message.textContent = "Your available display settings have been applied.";
+    }
+
+}
+
+
+/* ---------- 6. LOCAL DEMONSTRATION SIGN IN ---------- */
+
+function localLogin() {
+
+    const username = document.getElementById("loginUsername");
+    const message = document.getElementById("loginMessage");
+
+    if (!username || !message) return;
+
+    const name = username.value.trim();
+
+    if (!name) {
+        message.textContent = "Please enter a username.";
+        return;
+    }
+
+    message.textContent = "Welcome, " + name + ". This is a local demonstration sign-in only.";
+}
+
+
+function logout() {
+
+    const message = document.getElementById("loginMessage");
+
+    if (message) {
+        message.textContent = "You have left the local demonstration session.";
+    }
+
+}
+
+
+/* ---------- 7. PLANT IMAGE CLASSIFIER ---------- */
+
+async function classifyPlant(event) {
+
+    const fileInput = event.target;
+    const output = document.getElementById("classificationResult");
+
+    if (!fileInput.files || !fileInput.files[0] || !output) {
+        return;
+    }
+
+    const file = fileInput.files[0];
+
+    if (!file.type.startsWith("image/")) {
+        output.textContent = "Please select an image file.";
+        return;
+    }
+
+    output.textContent = "Preparing image...";
+
+    if (typeof mobilenet === "undefined") {
+
+        output.textContent =
+            "Image classification is not available yet. The MobileNet library must be added and loaded.";
+
+        return;
+    }
+
+    try {
+
+        output.textContent = "Loading image recognition model...";
+
+        const model = await mobilenet.load();
+
+        const image = document.createElement("img");
+
+        image.src = URL.createObjectURL(file);
+
+        await new Promise((resolve, reject) => {
+            image.onload = resolve;
+            image.onerror = reject;
+        });
+
+        const predictions = await model.classify(image);
+
+        output.innerHTML = `
+            <h3>Image classification results</h3>
+            ${predictions.map(item => `
+                <p>
+                    ${escapeHTML(item.className)}
+                    — ${(item.probability * 100).toFixed(1)}%
+                </p>
+            `).join("")}
+            <p>These are general image classifications, not confirmed plant disease diagnoses.</p>
+        `;
+
+        URL.revokeObjectURL(image.src);
+
+    } catch (error) {
+
+        output.textContent =
+            "The image could not be classified. Check your internet connection and try again.";
+
+    }
+
+}
+
+
+/* ---------- 8. VIDEO PREVIEW ---------- */
+
+function previewCustomVideo(event) {
+
+    const file = event.target.files[0];
+
+    const player = document.getElementById("customVideoPlayer");
+
+    if (!file || !player) return;
+
+    if (!file.type.startsWith("video/")) {
+        alert("Please select a video file.");
+        return;
+    }
+
+    if (player.dataset.previousUrl) {
+        URL.revokeObjectURL(player.dataset.previousUrl);
+    }
+
+    const videoURL = URL.createObjectURL(file);
+
+    player.src = videoURL;
+
+    player.dataset.previousUrl = videoURL;
+
+    player.load();
+
+}
+
+
+/* ---------- 9. GLOBAL SEARCH ---------- */
+
+function searchWebsite() {
+
+    const input = document.getElementById("globalSearch");
+
+    if (!input) return;
+
+    const query = input.value.trim().toLowerCase();
+
+    if (!query) return;
+
+    const pages = {
+
+        moringa: "encyclopedia",
+        maize: "encyclopedia",
+        tomato: "encyclopedia",
+        banana: "encyclopedia",
+        sunflower: "encyclopedia",
+        beans: "encyclopedia",
+
+        photosynthesis: "photosynthesis",
+        diseases: "diseases",
+        videos: "videos",
+        articles: "articles",
+        arduino: "devices",
+        esp32: "devices"
+
+    };
+
+    for (const keyword in pages) {
+
+        if (keyword.includes(query) || query.includes(keyword)) {
+
+            if (typeof showPage === "function") {
+                showPage(pages[keyword]);
+            }
+
+            return;
+        }
+
+    }
+
+    alert("No matching page found. Try another plant or topic.");
+
+}
+
+
+/* ---------- 10. KEYBOARD SUPPORT ---------- */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeDeviceModal();
+    }
+
+    if (event.key === "Enter") {
+
+        if (document.activeElement &&
+            document.activeElement.id === "aiInput") {
+
+            sendAIQuestion();
+
+        }
+
+        if (document.activeElement &&
+            document.activeElement.id === "globalSearch") {
+
+            searchWebsite();
+
+        }
+
+    }
+
 });
 
-document.getElementById('plantSearch').addEventListener('keydown',event=>{
-  if(event.key==='Enter') searchPlants();
+
+/* ---------- 11. INITIALIZE WEBSITE ---------- */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    restoreSettings();
+
+    const imageInput = document.getElementById("plantImageInput");
+
+    if (imageInput) {
+        imageInput.addEventListener("change", classifyPlant);
+    }
+
+    const videoInput = document.getElementById("customVideoInput");
+
+    if (videoInput) {
+        videoInput.addEventListener("change", previewCustomVideo);
+    }
+
 });
 
-document.getElementById('homeQuestion').addEventListener('keydown',event=>{
-  if(event.key==='Enter') askAssistant('homeQuestion','homeChat');
-});
 
-document.getElementById('fullQuestion').addEventListener('keydown',event=>{
-  if(event.key==='Enter') askAssistant('fullQuestion','fullChat');
-});
-
-/* START WEBSITE */
-
-document.addEventListener('DOMContentLoaded',()=>{
-  restoreSettings();
-  loadMobileNet();
-});
 </script>
 
 </body>
