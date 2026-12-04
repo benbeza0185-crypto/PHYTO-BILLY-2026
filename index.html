@@ -1,1 +1,388 @@
-;
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b0d">
+
+<title>PHYTO-NET | Global Plant Intelligence Platform</title>
+
+<meta name="description"
+content="PHYTO-NET is a global platform for plant knowledge, research and innovation.">
+
+<style>
+:root {
+  --forest: #071b0d;
+  --forest-light: #10351b;
+  --gold: #d9b653;
+  --gold-light: #f3d982;
+  --white: #ffffff;
+  --cream: #f6f0df;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--forest);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--forest);
+  color: var(--white);
+  font-family: Georgia, serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+/* =====================================
+   EXACT HOMEPAGE IMAGE
+===================================== */
+
+.homepage {
+  position: relative;
+  width: 100%;
+  max-width: 2000px;
+  margin: 0 auto;
+  aspect-ratio: 1672 / 941;
+  overflow: hidden;
+  background: var(--forest);
+}
+
+.homepage-artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+}
+
+/* =====================================
+   INVISIBLE CLICKABLE AREAS
+   These sit over the screenshot.
+===================================== */
+
+.hotspot {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+.hotspot:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+  background: rgba(217,182,83,.12);
+}
+
+/* Main navigation */
+
+.nav-home {
+  left: 26.9%;
+  top: 5.5%;
+  width: 5.4%;
+  height: 4.5%;
+}
+
+.nav-explore {
+  left: 33.0%;
+  top: 5.5%;
+  width: 5.0%;
+  height: 4.5%;
+}
+
+.nav-research {
+  left: 38.8%;
+  top: 5.5%;
+  width: 5.0%;
+  height: 4.5%;
+}
+
+.nav-ai {
+  left: 45.0%;
+  top: 5.5%;
+  width: 6.0%;
+  height: 4.5%;
+}
+
+.nav-innovation {
+  left: 52.0%;
+  top: 5.5%;
+  width: 6.0%;
+  height: 4.5%;
+}
+
+.nav-about {
+  left: 59.0%;
+  top: 5.5%;
+  width: 4.5%;
+  height: 4.5%;
+}
+
+.nav-contact {
+  left: 64.0%;
+  top: 5.5%;
+  width: 4.0%;
+  height: 4.5%;
+}
+
+/* Search and sign-in */
+
+.search-hotspot {
+  position: absolute;
+  z-index: 6;
+  left: 75.0%;
+  top: 5.9%;
+  width: 14.5%;
+  height: 4.0%;
+  border: 0;
+  outline: 0;
+  color: white;
+  background: transparent;
+  font-size: clamp(7px, 1vw, 15px);
+}
+
+.search-hotspot::placeholder {
+  color: transparent;
+}
+
+.signin-hotspot {
+  left: 90.5%;
+  top: 5.5%;
+  width: 6.0%;
+  height: 4.5%;
+}
+
+/* Hero buttons */
+
+.explore-button-hotspot {
+  left: 3.0%;
+  top: 47.8%;
+  width: 14.0%;
+  height: 5.4%;
+}
+
+.vision-button-hotspot {
+  left: 17.8%;
+  top: 47.8%;
+  width: 12.0%;
+  height: 5.4%;
+}
+
+/* Innovation Learn More */
+
+.learn-more-hotspot {
+  left: 22.6%;
+  top: 80.5%;
+  width: 8.0%;
+  height: 4.2%;
+}
+
+/* Bottom call-to-action */
+
+.green-planet-hotspot {
+  left: 78.8%;
+  top: 90.5%;
+  width: 18.5%;
+  height: 6.5%;
+}
+
+/* =====================================
+   FUTURE PAGE AREA
+   Later parts will add the real pages.
+===================================== */
+
+.site-pages {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--forest);
+}
+
+.site-page {
+  display: none;
+  min-height: 100vh;
+  padding: 45px 5%;
+}
+
+.site-page.active {
+  display: block;
+}
+
+.site-page h1 {
+  color: var(--gold-light);
+  font-size: clamp(30px, 5vw, 54px);
+  margin-bottom: 18px;
+}
+
+.site-page p {
+  max-width: 800px;
+  color: var(--cream);
+  line-height: 1.7;
+}
+
+/* =====================================
+   RESPONSIVE DISPLAY
+===================================== */
+
+@media (max-width: 600px) {
+  .homepage {
+    width: 100%;
+    aspect-ratio: 1672 / 941;
+  }
+
+  .search-hotspot {
+    font-size: 6px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     PHYTO-NET EXACT HOMEPAGE
+===================================== -->
+
+<main class="homepage" id="home">
+
+  <img
+    class="homepage-artwork"
+    src="phyto-net-homepage.png"
+    alt="PHYTO-NET global plant intelligence platform homepage"
+  >
+
+  <!-- Navigation hotspots -->
+
+  <a class="hotspot nav-home"
+     href="#home"
+     aria-label="Home"></a>
+
+  <a class="hotspot nav-explore"
+     href="#plant-explorer"
+     aria-label="Explore plants"></a>
+
+  <a class="hotspot nav-research"
+     href="#research"
+     aria-label="Research"></a>
+
+  <a class="hotspot nav-ai"
+     href="#ai-assistant"
+     aria-label="AI Assistant"></a>
+
+  <a class="hotspot nav-innovation"
+     href="#innovation"
+     aria-label="Innovation"></a>
+
+  <a class="hotspot nav-about"
+     href="#about"
+     aria-label="About PHYTO-NET"></a>
+
+  <a class="hotspot nav-contact"
+     href="#contact"
+     aria-label="Contact"></a>
+
+  <!-- Search field -->
+
+  <input
+    class="search-hotspot"
+    type="search"
+    id="globalSearch"
+    placeholder="Search plants, research..."
+    aria-label="Search PHYTO-NET"
+  >
+
+  <!-- Sign in -->
+
+  <a class="hotspot signin-hotspot"
+     href="#login"
+     aria-label="Sign in"></a>
+
+  <!-- Homepage buttons -->
+
+  <a class="hotspot explore-button-hotspot"
+     href="#dashboard"
+     aria-label="Explore the platform"></a>
+
+  <a class="hotspot vision-button-hotspot"
+     href="#videos"
+     aria-label="Watch our vision"></a>
+
+  <a class="hotspot learn-more-hotspot"
+     href="#innovation"
+     aria-label="Learn more about innovation"></a>
+
+  <a class="hotspot green-planet-hotspot"
+     href="#about"
+     aria-label="Together for a greener planet"></a>
+
+</main>
+
+<!-- =====================================
+     FUTURE WEBSITE PAGES
+     PART 2 WILL CONTINUE HERE
+===================================== -->
+
+<div class="site-pages" id="sitePages">
+
+  <!-- Future sections will be added here. -->
+
+</div>
+
+<script>
+/* =====================================
+   PHYTO-NET PART 1
+   BASIC PAGE NAVIGATION
+===================================== */
+
+function openPage(pageId) {
+  const target = document.getElementById(pageId);
+
+  if (!target) {
+    console.log("This page will be added in a later part:", pageId);
+    return;
+  }
+
+  document.querySelectorAll(".site-page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  target.classList.add("active");
+
+  window.scrollTo({
+    top: target.offsetTop,
+    behavior: "smooth"
+  });
+}
+
+/* Global search preparation */
+
+const globalSearch = document.getElementById("globalSearch");
+
+globalSearch.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    const searchTerm = globalSearch.value.trim();
+
+    if (searchTerm) {
+      console.log("PHYTO-NET search:", searchTerm);
+    }
+  }
+});
+</script>
+
+<!-- PART 2 CONTINUES HERE.
+     DO NOT CLOSE BODY OR HTML YET. -->
+  
