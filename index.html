@@ -386,3 +386,2051 @@ globalSearch.addEventListener("keydown", function(event) {
 <!-- PART 2 CONTINUES HERE.
      DO NOT CLOSE BODY OR HTML YET. -->
   
+/* ==========================================
+   PHYTO-NET PART 2 — PAGE DESIGN SYSTEM
+========================================== */
+
+.site-pages {
+  display: none;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(39,88,49,.24), transparent 40%),
+    var(--forest);
+}
+
+.site-page {
+  display: none;
+  min-height: 100vh;
+  padding: 42px 5% 70px;
+}
+
+.site-page.active {
+  display: block;
+}
+
+.page-topline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.page-title {
+  margin-bottom: 12px;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 5vw, 58px);
+  font-weight: 500;
+}
+
+.page-description {
+  max-width: 760px;
+  margin-bottom: 32px;
+  color: #c9d1c5;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.page-gold {
+  color: var(--gold-light);
+}
+
+/* Page navigation */
+
+.page-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 17px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  color: var(--gold-light);
+  background: rgba(0,0,0,.2);
+  cursor: pointer;
+}
+
+/* Dashboard welcome */
+
+.dashboard-welcome {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid rgba(217,182,83,.35);
+  border-radius: 18px;
+  background:
+    linear-gradient(110deg, rgba(10,43,20,.98), rgba(7,27,13,.83)),
+    var(--forest-light);
+}
+
+.dashboard-welcome h2 {
+  margin: 12px 0;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 4vw, 42px);
+}
+
+.dashboard-welcome p {
+  max-width: 650px;
+  color: #d0d8cb;
+  line-height: 1.7;
+}
+
+.dashboard-welcome .gold-button {
+  margin-top: 22px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.dashboard-stat {
+  padding: 22px;
+  border: 1px solid rgba(217,182,83,.23);
+  border-radius: 14px;
+  background: rgba(10,39,18,.72);
+}
+
+.dashboard-stat .stat-icon {
+  margin-bottom: 13px;
+  color: var(--gold-light);
+  font-size: 25px;
+}
+
+.dashboard-stat strong {
+  display: block;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.dashboard-stat span {
+  display: block;
+  margin-top: 5px;
+  color: #bfc9bd;
+  font-size: 13px;
+}
+
+.dashboard-section-title {
+  margin: 38px 0 17px;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quick-action {
+  min-height: 115px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(217,182,83,.24);
+  border-radius: 13px;
+  background: rgba(13,48,23,.68);
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.quick-action:hover {
+  border-color: var(--gold);
+  background: rgba(217,182,83,.09);
+  transform: translateY(-3px);
+}
+
+.quick-action .quick-icon {
+  color: var(--gold-light);
+  font-size: 25px;
+}
+
+.quick-action strong {
+  font-size: 15px;
+}
+
+/* Plant Explorer */
+
+.plant-search-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.plant-search-input {
+  flex: 1 1 260px;
+  min-height: 49px;
+  padding: 0 17px;
+  border: 1px solid rgba(217,182,83,.45);
+  border-radius: 30px;
+  outline: none;
+  background: rgba(0,0,0,.3);
+  color: white;
+}
+
+.plant-search-input:focus {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 3px rgba(217,182,83,.1);
+}
+
+.plant-search-input::placeholder {
+  color: #aeb9ac;
+}
+
+.plant-filter {
+  min-height: 49px;
+  padding: 0 17px;
+  border: 1px solid rgba(217,182,83,.4);
+  border-radius: 30px;
+  outline: none;
+  background: #0c2814;
+  color: var(--cream);
+}
+
+.plant-filter option {
+  background: #0c2814;
+  color: white;
+}
+
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.plant-card {
+  overflow: hidden;
+  border: 1px solid rgba(217,182,83,.25);
+  border-radius: 15px;
+  background: linear-gradient(150deg, #12351c, #081b0d 75%);
+  transition: .25s ease;
+}
+
+.plant-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(0,0,0,.22);
+}
+
+.plant-card-art {
+  min-height: 145px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 75%, rgba(121,163,85,.22), transparent 48%),
+    linear-gradient(135deg, #183e20, #0a2111);
+  color: var(--gold-light);
+  font-size: 72px;
+}
+
+.plant-card-body {
+  padding: 20px;
+}
+
+.plant-category {
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.plant-card h3 {
+  margin: 8px 0 3px;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.plant-scientific {
+  margin-bottom: 12px;
+  color: #aebda9;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.plant-card-body p {
+  min-height: 64px;
+  color: #c8d1c4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.plant-details-button {
+  margin-top: 15px;
+  padding: 9px 15px;
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+  background: transparent;
+  color: var(--gold-light);
+  cursor: pointer;
+}
+
+.plant-details-button:hover {
+  background: rgba(217,182,83,.12);
+}
+
+.no-plants {
+  display: none;
+  padding: 30px;
+  border: 1px dashed rgba(217,182,83,.4);
+  border-radius: 12px;
+  color: #d5d9cf;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+/* Plant information modal */
+
+.plant-modal {
+  position: fixed;
+  z-index: 500;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,.78);
+}
+
+.plant-modal.open {
+  display: flex;
+}
+
+.plant-modal-content {
+  width: min(560px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  background: #0b2512;
+}
+
+.plant-modal-content h2 {
+  margin-bottom: 12px;
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+
+.plant-modal-content p {
+  margin: 10px 0;
+  color: #d4ddcf;
+  line-height: 1.7;
+}
+
+.modal-close {
+  float: right;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+/* Empty and future pages */
+
+.future-note {
+  margin-top: 25px;
+  padding: 20px;
+  border-left: 3px solid var(--gold);
+  background: rgba(217,182,83,.07);
+  color: #d6ddcf;
+  line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+  .plant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .site-page {
+    padding: 30px 5% 55px;
+  }
+
+  .dashboard-grid,
+  .plant-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plant-card-art {
+    min-height: 125px;
+  }
+}
+
+<!-- ==========================================
+     PHYTO-NET PART 2 — DASHBOARD
+========================================== -->
+
+<section class="site-page" id="dashboard">
+
+  <div class="page-toolbar">
+    <div>
+      <div class="page-topline">PHYTO-NET / PERSONAL SPACE</div>
+      <h1 class="page-title">Your <span class="page-gold">Dashboard</span></h1>
+      <p class="page-description">
+        Your starting point for discovering plants, exploring knowledge
+        and following your activity across PHYTO-NET.
+      </p>
+    </div>
+
+    <a href="#home" class="back-home">← Homepage</a>
+  </div>
+
+  <div class="dashboard-welcome">
+    <div class="page-topline">WELCOME TO PHYTO-NET</div>
+    <h2>Explore the world of plants.</h2>
+    <p>
+      Discover plant knowledge, learn about plant health, explore scientific
+      resources and connect with innovation for a greener future.
+    </p>
+
+    <a href="#plant-explorer" class="gold-button">
+      Explore Plants →
+    </a>
+  </div>
+
+  <h2 class="dashboard-section-title">Your platform overview</h2>
+
+  <div class="dashboard-grid">
+
+    <div class="dashboard-stat">
+      <div class="stat-icon">❧</div>
+      <strong id="savedPlantCount">0</strong>
+      <span>Saved Plants</span>
+    </div>
+
+    <div class="dashboard-stat">
+      <div class="stat-icon">▤</div>
+      <strong id="researchNoteCount">0</strong>
+      <span>Research Notes</span>
+    </div>
+
+    <div class="dashboard-stat">
+      <div class="stat-icon">◷</div>
+      <strong id="activityCount">0</strong>
+      <span>Recorded Activities</span>
+    </div>
+
+  </div>
+
+  <h2 class="dashboard-section-title">Explore PHYTO-NET</h2>
+
+  <div class="quick-actions">
+
+    <a class="quick-action" href="#plant-explorer">
+      <span class="quick-icon">🌿</span>
+      <strong>Plant Explorer</strong>
+      <span>Discover plants</span>
+    </a>
+
+    <a class="quick-action" href="#research">
+      <span class="quick-icon">🔬</span>
+      <strong>Research Centre</strong>
+      <span>Explore knowledge</span>
+    </a>
+
+    <a class="quick-action" href="#videos">
+      <span class="quick-icon">▶</span>
+      <strong>Video Library</strong>
+      <span>Watch educational videos</span>
+    </a>
+
+    <a class="quick-action" href="#ai-assistant">
+      <span class="quick-icon">✦</span>
+      <strong>AI Assistant</strong>
+      <span>Ask plant questions</span>
+    </a>
+
+    <a class="quick-action" href="#diseases">
+      <span class="quick-icon">✚</span>
+      <strong>Plant Diseases</strong>
+      <span>Learn about plant health</span>
+    </a>
+
+    <a class="quick-action" href="#devices">
+      <span class="quick-icon">⌘</span>
+      <strong>Device Centre</strong>
+      <span>Explore hardware connections</span>
+    </a>
+
+    <a class="quick-action" href="#articles">
+      <span class="quick-icon">▤</span>
+      <strong>Articles</strong>
+      <span>Read plant science articles</span>
+    </a>
+
+    <a class="quick-action" href="#settings">
+      <span class="quick-icon">⚙</span>
+      <strong>Settings</strong>
+      <span>Manage your preferences</span>
+    </a>
+
+  </div>
+
+  <div class="future-note">
+    <strong>Account information:</strong>
+    These dashboard counters begin at zero. Personal accounts,
+    saved records and synchronisation will require a secure backend
+    in a later development stage.
+  </div>
+
+</section>
+
+
+<!-- ==========================================
+     PHYTO-NET PART 2 — PLANT EXPLORER
+========================================== -->
+
+<section class="site-page" id="plant-explorer">
+
+  <div class="page-toolbar">
+    <div>
+      <div class="page-topline">GLOBAL PLANT KNOWLEDGE</div>
+      <h1 class="page-title">Plant <span class="page-gold">Explorer</span></h1>
+      <p class="page-description">
+        Discover plants from Rwanda and around the world.
+        Search by common name or scientific name.
+      </p>
+    </div>
+
+    <a href="#home" class="back-home">← Homepage</a>
+  </div>
+
+  <div class="plant-search-panel">
+
+    <input
+      class="plant-search-input"
+      type="search"
+      id="plantSearchInput"
+      placeholder="Search a plant name, e.g. maize..."
+      aria-label="Search plants"
+    >
+
+    <select class="plant-filter" id="plantCategoryFilter"
+            aria-label="Filter plants by category">
+      <option value="all">All plant categories</option>
+      <option value="crop">Food crops</option>
+      <option value="fruit">Fruit plants</option>
+      <option value="medicinal">Medicinal plants</option>
+      <option value="tree">Trees</option>
+    </select>
+
+  </div>
+
+  <div class="page-topline">
+    <span id="plantResultCount">6 PLANT PROFILES</span>
+    <span class="gold-line"></span>
+  </div>
+
+  <div class="plant-grid" id="plantGrid">
+
+    <article class="plant-card"
+      data-name="maize corn zea mays"
+      data-category="crop">
+
+      <div class="plant-card-art">🌽</div>
+
+      <div class="plant-card-body">
+        <span class="plant-category">Food crop</span>
+        <h3>Maize</h3>
+        <div class="plant-scientific">Zea mays</div>
+        <p>
+          An important cereal crop grown for food, animal feed
+          and many agricultural uses.
+        </p>
+        <button class="plant-details-button"
+          onclick="showPlantDetails('maize')">
+          Explore plant →
+        </button>
+      </div>
+    </article>
+
+
+    <article class="plant-card"
+      data-name="common bean beans phaseolus vulgaris"
+      data-category="crop">
+
+      <div class="plant-card-art">🫘</div>
+
+      <div class="plant-card-body">
+        <span class="plant-category">Food crop</span>
+        <h3>Common Bean</h3>
+        <div class="plant-scientific">Phaseolus vulgaris</div>
+        <p>
+          A widely cultivated legume that provides plant protein
+          and contributes to soil fertility.
+        </p>
+        <button class="plant-details-button"
+          onclick="showPlantDetails('beans')">
+          Explore plant →
+        </button>
+      </div>
+    </article>
+
+
+    <article class="plant-card"
+      data-name="banana musa acuminata"
+      data-category="fruit">
+
+      <div class="plant-card-art">🍌</div>
+
+      <div class="plant-card-body">
+        <span class="plant-category">Fruit plant</span>
+        <h3>Banana</h3>
+        <div class="plant-scientific">Musa species</div>
+        <p>
+          A tropical plant cultivated for its nutritious fruits
+          and important role in food systems.
+        </p>
+        <button class="plant-details-button"
+          onclick="showPlantDetails('banana')">
+          Explore plant →
+        </button>
+      </div>
+    </article>
+
+
+    <article class="plant-card"
+      data-name="coffee coffea arabica"
+      data-category="crop">
+
+      <div class="plant-card-art">☕</div>
+
+      <div class="plant-card-body">
+        <span class="plant-category">Agricultural crop</span>
+        <h3>Arabica Coffee</h3>
+        <div class="plant-scientific">Coffea arabica</div>
+        <p>
+          An economically important coffee species cultivated
+          in Rwanda and many other countries.
+        </p>
+        <button class="plant-details-button"
+          onclick="showPlantDetails('coffee')">
+          Explore plant →
+        </button>
+      </div>
+    </article>
+
+
+    <article class="plant-card"
+      data-name="aloe vera aloe barbadensis miller"
+      data-category="medicinal">
+
+      <div class="plant-card-art">🌵</div>
+
+      <div class="plant-card-body">
+        <span class="plant-category">Medicinal plant</span>
+        <h3>Aloe Vera</h3>
+        <div class="plant-scientific">Aloe vera</div>
+        <p>
+          A succulent plant known for its thick leaves
+          and gel-containing inner tissue.
+        </p>
+        <button class="plant-details-button"
+          onclick="showPlantDetails('aloe')">
+          Explore plant →
+        </button>
+      </div>
+    </article>
+
+
+    <article class="plant-card"
+      data-name="eucalyptus eucalyptus globulus"
+      data-category="tree">
+
+      <div class="plant-card-art">🌳</div>
+
+      <div class="plant-card-body">
+        <span class="plant-category">Tree</span>
+        <h3>Eucalyptus</h3>
+        <div class="plant-scientific">Eucalyptus species</div>
+        <p>
+          A diverse group of trees widely known for their
+          aromatic leaves and timber uses.
+        </p>
+        <button class="plant-details-button"
+          onclick="showPlantDetails('eucalyptus')">
+          Explore plant →
+        </button>
+      </div>
+    </article>
+
+    <div class="no-plants" id="noPlantsMessage">
+      No matching plants were found. Try another plant name
+      or choose a different category.
+    </div>
+
+  </div>
+
+  <div class="future-note">
+    <strong>Plant database development:</strong>
+    These six profiles are starter examples, not the complete
+    global plant database. Later parts will prepare the platform
+    for verified external plant-data sources and plant photographs.
+  </div>
+
+</section>
+
+
+<!-- ==========================================
+     PLANT INFORMATION MODAL
+========================================== -->
+
+<div class="plant-modal" id="plantModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="plantModalTitle">
+
+  <div class="plant-modal-content">
+
+    <button class="modal-close"
+      onclick="closePlantDetails()"
+      aria-label="Close plant information">✕</button>
+
+    <div class="page-topline">PLANT PROFILE</div>
+
+    <h2 id="plantModalTitle">Plant name</h2>
+
+    <div class="plant-scientific" id="plantModalScientific"></div>
+
+    <p id="plantModalDescription"></p>
+
+    <p><strong class="page-gold">General information</strong></p>
+    <p id="plantModalInformation"></p>
+
+    <button class="outline-button"
+      onclick="closePlantDetails()">
+      Close profile
+    </button>
+
+  </div>
+</div>
+
+
+<!-- ==========================================
+     INITIAL RESEARCH PAGE
+========================================== -->
+
+<section class="site-page" id="research">
+
+  <div class="page-toolbar">
+    <div>
+      <div class="page-topline">SCIENCE AND DISCOVERY</div>
+      <h1 class="page-title">Research <span class="page-gold">Centre</span></h1>
+      <p class="page-description">
+        A future gateway to plant science, biodiversity knowledge,
+        agricultural research and scientific resources.
+      </p>
+    </div>
+    <a href="#home" class="back-home">← Homepage</a>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="dashboard-stat">
+      <div class="stat-icon">🌍</div>
+      <strong>GBIF</strong>
+      <span>Global biodiversity information</span>
+    </div>
+
+    <div class="dashboard-stat">
+      <div class="stat-icon">🌱</div>
+      <strong>Kew</strong>
+      <span>Plant taxonomy and botanical resources</span>
+    </div>
+
+    <div class="dashboard-stat">
+      <div class="stat-icon">📚</div>
+      <strong>FAO</strong>
+      <span>Food and agricultural knowledge</span>
+    </div>
+
+  </div>
+
+  <div class="future-note">
+    Research integrations will be added through appropriate public
+    sources and APIs. Displaying an organisation's name does not
+    mean PHYTO-NET is officially partnered with it.
+  </div>
+
+</section>
+
+
+<!-- ==========================================
+     INITIAL INNOVATION PAGE
+========================================== -->
+
+<section class="site-page" id="innovation">
+
+  <div class="page-toolbar">
+    <div>
+      <div class="page-topline">IDEAS INTO SOLUTIONS</div>
+      <h1 class="page-title">Plant <span class="page-gold">Innovation</span></h1>
+      <p class="page-description">
+        Explore ideas that connect plant science, technology,
+        environmental responsibility and practical innovation.
+      </p>
+    </div>
+    <a href="#home" class="back-home">← Homepage</a>
+  </div>
+
+  <div class="dashboard-welcome">
+    <div class="page-topline">PHYTO-BILLY-2026</div>
+    <h2>Smart Care for Healthier Plants, Greener Rwanda.</h2>
+    <p>
+      Discover the innovation journey behind PHYTO-NET and the
+      development of practical technology for plant care.
+    </p>
+  </div>
+
+</section>
+
+/* ==========================================
+   PHYTO-NET PART 2 — PAGE ROUTING
+========================================== */
+
+function renderPhytoRoute() {
+
+  const pageId = window.location.hash.replace("#", "");
+  const homepage = document.getElementById("home");
+  const pagesArea = document.getElementById("sitePages");
+
+  // Return to the exact homepage
+  if (!pageId || pageId === "home") {
+    homepage.style.display = "block";
+    pagesArea.style.display = "none";
+
+    document.querySelectorAll(".site-page").forEach(page => {
+      page.classList.remove("active");
+    });
+
+    return;
+  }
+
+  const selectedPage = document.getElementById(pageId);
+
+  // Open a page that has been created
+  if (selectedPage && selectedPage.classList.contains("site-page")) {
+
+    homepage.style.display = "none";
+    pagesArea.style.display = "block";
+
+    document.querySelectorAll(".site-page").forEach(page => {
+      page.classList.remove("active");
+    });
+
+    selectedPage.classList.add("active");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+    return;
+  }
+
+  // Friendly temporary destination for pages coming later
+  homepage.style.display = "none";
+  pagesArea.style.display = "block";
+
+  document.querySelectorAll(".site-page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  let notice = document.getElementById("futurePageNotice");
+
+  if (!notice) {
+    notice = document.createElement("section");
+    notice.id = "futurePageNotice";
+    notice.className = "site-page active";
+    notice.style.padding = "60px 5%";
+    pagesArea.appendChild(notice);
+  }
+
+  const pageName = pageId
+    .replaceAll("-", " ")
+    .replace(/\b\w/g, letter => letter.toUpperCase());
+
+  notice.innerHTML = `
+    <div class="page-topline">PHYTO-NET DEVELOPMENT</div>
+    <h1 class="page-title">
+      ${pageName}
+    </h1>
+    <p class="page-description">
+      This section is being developed as part of the PHYTO-NET platform.
+      Its complete features will be added in a later development part.
+    </p>
+    <a href="#home" class="back-home">← Return to homepage</a>
+  `;
+}
+
+// Listen for navigation changes
+window.addEventListener("hashchange", renderPhytoRoute);
+
+// Handle clicks on internal navigation links
+document.addEventListener("click", function(event) {
+
+  const link = event.target.closest('a[href^="#"]');
+
+  if (!link) return;
+
+  const destination = link.getAttribute("href");
+
+  if (!destination || destination === "#") return;
+
+  event.preventDefault();
+
+  const pageId = destination.substring(1);
+
+  if (window.location.hash !== destination) {
+    window.location.hash = pageId;
+  }
+
+  renderPhytoRoute();
+});
+
+// Display the correct page when the website opens
+renderPhytoRoute();
+
+
+/* ==========================================
+   PHYTO-NET PART 2 — PLANT SEARCH
+========================================== */
+
+function filterPlants() {
+
+  const searchInput = document.getElementById("plantSearchInput");
+  const categoryFilter = document.getElementById("plantCategoryFilter");
+  const plantCards = document.querySelectorAll(".plant-card");
+  const noPlantsMessage = document.getElementById("noPlantsMessage");
+  const resultCount = document.getElementById("plantResultCount");
+
+  if (!searchInput || !categoryFilter) return;
+
+  const searchTerm = searchInput.value.toLowerCase().trim();
+  const selectedCategory = categoryFilter.value;
+
+  let visibleCount = 0;
+
+  plantCards.forEach(card => {
+
+    const plantName = card.dataset.name.toLowerCase();
+    const plantCategory = card.dataset.category;
+
+    const matchesName = plantName.includes(searchTerm);
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      plantCategory === selectedCategory;
+
+    if (matchesName && matchesCategory) {
+      card.style.display = "block";
+      visibleCount++;
+    } else {
+      card.style.display = "none";
+    }
+
+  });
+
+  noPlantsMessage.style.display =
+    visibleCount === 0 ? "block" : "none";
+
+  resultCount.textContent =
+    visibleCount + (visibleCount === 1 ? " PLANT FOUND" : " PLANTS FOUND");
+}
+
+document.getElementById("plantSearchInput")
+  .addEventListener("input", filterPlants);
+
+document.getElementById("plantCategoryFilter")
+  .addEventListener("change", filterPlants);
+
+
+/* ==========================================
+   PHYTO-NET PART 2 — PLANT INFORMATION
+========================================== */
+
+const phytoPlantInformation = {
+
+  maize: {
+    name: "Maize",
+    scientific: "Zea mays",
+    description:
+      "Maize is a cereal crop cultivated in many parts of the world, including Rwanda.",
+    information:
+      "Maize needs suitable soil, water, sunlight and proper crop management. Common concerns include fall armyworm, maize streak disease and nutrient deficiencies. Diagnosis should be based on reliable agricultural guidance."
+  },
+
+  beans: {
+    name: "Common Bean",
+    scientific: "Phaseolus vulgaris",
+    description:
+      "Common beans are important food legumes grown for their edible seeds.",
+    information:
+      "Beans provide protein and can contribute to soil fertility through their relationship with nitrogen-fixing bacteria. Crop rotation and healthy seed selection can support production."
+  },
+
+  banana: {
+    name: "Banana",
+    scientific: "Musa species",
+    description:
+      "Bananas are tropical herbaceous plants cultivated for their fruits.",
+    information:
+      "Banana plants need suitable moisture, nutrients and good field management. Important plant-health concerns include banana bacterial wilt and fungal diseases."
+  },
+
+  coffee: {
+    name: "Arabica Coffee",
+    scientific: "Coffea arabica",
+    description:
+      "Arabica coffee is an economically important crop grown in Rwanda.",
+    information:
+      "Coffee production depends on suitable climate, soil conditions, shade management and good agricultural practices. Coffee leaf rust is one important disease to monitor."
+  },
+
+  aloe: {
+    name: "Aloe Vera",
+    scientific: "Aloe vera",
+    description:
+      "Aloe vera is a succulent plant with thick leaves containing gel.",
+    information:
+      "Aloe vera is adapted to relatively dry conditions and requires well-drained soil. Traditional uses should not be confused with proven medical treatments."
+  },
+
+  eucalyptus: {
+    name: "Eucalyptus",
+    scientific: "Eucalyptus species",
+    description:
+      "Eucalyptus is a large group of trees with many species.",
+    information:
+      "Different eucalyptus species are used for timber, shade and other purposes. Their suitability depends on local ecological conditions and responsible land management."
+  }
+
+};
+
+function showPlantDetails(plantId) {
+
+  const plant = phytoPlantInformation[plantId];
+
+  if (!plant) return;
+
+  document.getElementById("plantModalTitle").textContent =
+    plant.name;
+
+  document.getElementById("plantModalScientific").textContent =
+    plant.scientific;
+
+  document.getElementById("plantModalDescription").textContent =
+    plant.description;
+
+  document.getElementById("plantModalInformation").textContent =
+    plant.information;
+
+  document.getElementById("plantModal").classList.add("open");
+}
+
+function closePlantDetails() {
+  document.getElementById("plantModal").classList.remove("open");
+}
+
+// Close the plant profile when clicking outside it
+document.getElementById("plantModal").addEventListener("click", function(event) {
+  if (event.target === this) {
+    closePlantDetails();
+  }
+});
+
+
+/* ==========================================
+   PART 2 COMPLETE
+========================================== */
+
+/* ==========================================
+   PHYTO-NET PART 3 — PLANT HEALTH & DISEASES
+========================================== */
+
+.health-intro {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 22px;
+  align-items: stretch;
+  margin: 25px 0 32px;
+}
+
+.health-feature {
+  padding: 30px;
+  border: 1px solid rgba(217,182,83,.3);
+  border-radius: 16px;
+  background: linear-gradient(125deg, #12351c, #081b0d);
+}
+
+.health-feature h2 {
+  margin: 12px 0;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 3vw, 36px);
+}
+
+.health-feature p {
+  color: #cbd5c8;
+  line-height: 1.7;
+}
+
+.health-feature-visual {
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(217,182,83,.25);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(105,157,83,.3), transparent 60%),
+    linear-gradient(145deg, #173d22, #081b0d);
+  color: var(--gold-light);
+  font-size: 85px;
+}
+
+.health-guidelines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 17px;
+  margin-top: 20px;
+}
+
+.health-guideline {
+  padding: 22px;
+  border: 1px solid rgba(217,182,83,.22);
+  border-radius: 13px;
+  background: rgba(10,39,18,.72);
+}
+
+.health-guideline .guideline-icon {
+  margin-bottom: 12px;
+  color: var(--gold-light);
+  font-size: 27px;
+}
+
+.health-guideline h3 {
+  margin-bottom: 9px;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.health-guideline p {
+  color: #c3cec0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.health-section-heading {
+  margin: 36px 0 17px;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: 28px;
+}
+
+.health-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+}
+
+.health-check-item {
+  padding: 15px 17px;
+  border: 1px solid rgba(217,182,83,.2);
+  border-radius: 10px;
+  background: rgba(8,31,14,.7);
+  color: #dce4d7;
+  line-height: 1.6;
+}
+
+.health-check-item strong {
+  color: var(--gold-light);
+}
+
+/* Disease search and filters */
+
+.disease-search-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.disease-search-input {
+  flex: 1 1 260px;
+  min-height: 49px;
+  padding: 0 17px;
+  border: 1px solid rgba(217,182,83,.45);
+  border-radius: 30px;
+  outline: none;
+  background: rgba(0,0,0,.3);
+  color: white;
+}
+
+.disease-search-input:focus {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 3px rgba(217,182,83,.1);
+}
+
+.disease-search-input::placeholder {
+  color: #aeb9ac;
+}
+
+.disease-filter {
+  min-height: 49px;
+  padding: 0 17px;
+  border: 1px solid rgba(217,182,83,.4);
+  border-radius: 30px;
+  outline: none;
+  background: #0c2814;
+  color: var(--cream);
+}
+
+.disease-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 18px;
+}
+
+.disease-card {
+  padding: 22px;
+  border: 1px solid rgba(217,182,83,.25);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #12351c, #081b0d);
+  transition: .2s ease;
+}
+
+.disease-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.disease-card-icon {
+  margin-bottom: 15px;
+  color: var(--gold-light);
+  font-size: 31px;
+}
+
+.disease-type {
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.disease-card h3 {
+  margin: 9px 0;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.disease-card p {
+  min-height: 62px;
+  color: #c6d0c3;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.disease-open-button {
+  margin-top: 15px;
+  padding: 9px 15px;
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+  background: transparent;
+  color: var(--gold-light);
+  cursor: pointer;
+}
+
+.disease-open-button:hover {
+  background: rgba(217,182,83,.12);
+}
+
+.disease-no-results {
+  display: none;
+  grid-column: 1 / -1;
+  padding: 28px;
+  border: 1px dashed rgba(217,182,83,.4);
+  border-radius: 12px;
+  color: #d5d9cf;
+  text-align: center;
+}
+
+/* Disease detail panel */
+
+.disease-detail-panel {
+  display: none;
+  margin-top: 25px;
+  padding: 26px;
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  background: rgba(10,38,17,.95);
+}
+
+.disease-detail-panel.open {
+  display: block;
+}
+
+.disease-detail-panel h2 {
+  margin: 10px 0;
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.disease-detail-panel h3 {
+  margin: 22px 0 8px;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+
+.disease-detail-panel p,
+.disease-detail-panel li {
+  color: #d1dacd;
+  line-height: 1.75;
+}
+
+.disease-detail-panel ul {
+  padding-left: 22px;
+}
+
+.disease-detail-close {
+  float: right;
+  padding: 8px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+  background: transparent;
+  color: var(--gold-light);
+  cursor: pointer;
+}
+
+.education-disclaimer {
+  margin-top: 25px;
+  padding: 19px 21px;
+  border-left: 3px solid var(--gold);
+  border-radius: 5px;
+  background: rgba(217,182,83,.07);
+  color: #d5ddcf;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+  .health-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .health-guidelines {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .disease-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .health-guidelines,
+  .health-checklist,
+  .disease-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .health-feature {
+    padding: 22px;
+  }
+}
+
+<!-- ==========================================
+     PHYTO-NET PART 3 — PLANT HEALTH CENTRE
+========================================== -->
+
+<section class="site-page" id="plant-health">
+
+  <div class="page-toolbar">
+    <div>
+      <div class="page-topline">PLANT CARE AND WELL-BEING</div>
+      <h1 class="page-title">
+        Plant <span class="page-gold">Health Centre</span>
+      </h1>
+      <p class="page-description">
+        Learn how plants grow, recognise possible health problems
+        and understand responsible ways to care for them.
+      </p>
+    </div>
+
+    <a href="#home" class="back-home">← Homepage</a>
+  </div>
+
+  <div class="health-intro">
+
+    <div class="health-feature">
+      <div class="page-topline">HEALTHY PLANTS, HEALTHY ECOSYSTEMS</div>
+
+      <h2>Understanding plants begins with observing them.</h2>
+
+      <p>
+        Plant health depends on many connected factors, including
+        water, light, soil, nutrients, temperature and protection
+        from pests and diseases.
+      </p>
+
+      <a href="#diseases" class="gold-button">
+        Explore Plant Diseases →
+      </a>
+    </div>
+
+    <div class="health-feature-visual" aria-hidden="true">
+      🌱
+    </div>
+
+  </div>
+
+  <h2 class="health-section-heading">The foundations of plant health</h2>
+
+  <div class="health-guidelines">
+
+    <article class="health-guideline">
+      <div class="guideline-icon">💧</div>
+      <h3>Water Management</h3>
+      <p>
+        Understand a plant's water needs. Avoid assuming that
+        every plant requires the same watering schedule.
+      </p>
+    </article>
+
+    <article class="health-guideline">
+      <div class="guideline-icon">☀</div>
+      <h3>Light and Temperature</h3>
+      <p>
+        Different plants need different light conditions.
+        Observe whether a plant is suited to its environment.
+      </p>
+    </article>
+
+    <article class="health-guideline">
+      <div class="guideline-icon">🌍</div>
+      <h3>Healthy Soil</h3>
+      <p>
+        Soil structure, drainage, organic matter and nutrients
+        all influence plant development.
+      </p>
+    </article>
+
+    <article class="health-guideline">
+      <div class="guideline-icon">🌿</div>
+      <h3>Plant Nutrition</h3>
+      <p>
+        Plants need essential nutrients in suitable amounts.
+        Symptoms alone may not identify a nutrient deficiency.
+      </p>
+    </article>
+
+    <article class="health-guideline">
+      <div class="guideline-icon">🔍</div>
+      <h3>Regular Observation</h3>
+      <p>
+        Check leaves, stems, roots and growing conditions
+        regularly to notice unusual changes early.
+      </p>
+    </article>
+
+    <article class="health-guideline">
+      <div class="guideline-icon">🛡</div>
+      <h3>Prevention</h3>
+      <p>
+        Clean tools, healthy planting materials, suitable spacing
+        and good field hygiene can reduce some plant-health risks.
+      </p>
+    </article>
+
+  </div>
+
+  <h2 class="health-section-heading">A simple plant observation guide</h2>
+
+  <div class="health-checklist">
+
+    <div class="health-check-item">
+      <strong>01 — Leaves:</strong>
+      Look for unusual colour changes, spots, holes or wilting.
+    </div>
+
+    <div class="health-check-item">
+      <strong>02 — Stems:</strong>
+      Observe unusual damage, weakness or discolouration.
+    </div>
+
+    <div class="health-check-item">
+      <strong>03 — Soil:</strong>
+      Check whether the soil appears very dry, waterlogged
+      or poorly drained.
+    </div>
+
+    <div class="health-check-item">
+      <strong>04 — Environment:</strong>
+      Consider light, temperature, airflow and nearby plants.
+    </div>
+
+  </div>
+
+  <div class="education-disclaimer">
+    <strong>Educational note:</strong>
+    These observations help with early investigation but do not
+    confirm a diagnosis. Several different problems can produce
+    similar symptoms. Seek guidance from a qualified agricultural
+    adviser when a serious crop problem is suspected.
+  </div>
+
+</section>
+
+
+<!-- ==========================================
+     PHYTO-NET PART 3 — DISEASE CENTRE
+========================================== -->
+
+<section class="site-page" id="diseases">
+
+  <div class="page-toolbar">
+    <div>
+      <div class="page-topline">PLANT HEALTH KNOWLEDGE DATABASE</div>
+
+      <h1 class="page-title">
+        Plant <span class="page-gold">Diseases Centre</span>
+      </h1>
+
+      <p class="page-description">
+        Explore common plant diseases, learn about their causes
+        and recognise symptoms that may require further investigation.
+      </p>
+    </div>
+
+    <a href="#home" class="back-home">← Homepage</a>
+  </div>
+
+  <div class="health-feature">
+    <div class="page-topline">LEARN • IDENTIFY • PREVENT</div>
+
+    <h2>Understanding a disease is the first step towards responsible management.</h2>
+
+    <p>
+      Search the disease collection by disease name or plant name.
+      Open a profile to learn about its general symptoms,
+      prevention and responsible management.
+    </p>
+  </div>
+
+  <div class="disease-search-panel">
+
+    <input
+      class="disease-search-input"
+      id="diseaseSearchInput"
+      type="search"
+      placeholder="Search diseases or plants, e.g. maize..."
+      aria-label="Search plant diseases"
+    >
+
+    <select
+      class="disease-filter"
+      id="diseaseCategoryFilter"
+      aria-label="Filter disease category"
+    >
+      <option value="all">All disease types</option>
+      <option value="fungal">Fungal</option>
+      <option value="bacterial">Bacterial</option>
+      <option value="viral">Viral</option>
+    </select>
+
+  </div>
+
+  <div class="page-topline">
+    <span id="diseaseResultCount">6 DISEASE PROFILES</span>
+    <span class="gold-line"></span>
+  </div>
+
+  <div class="disease-grid" id="diseaseGrid">
+
+    <article class="disease-card"
+      data-name="maize rust maize corn"
+      data-category="fungal">
+
+      <div class="disease-card-icon">🌽</div>
+      <div class="disease-type">Fungal disease</div>
+
+      <h3>Maize Rust</h3>
+
+      <p>
+        A fungal disease of maize that can produce
+        characteristic rust-coloured spots on leaves.
+      </p>
+
+      <button class="disease-open-button"
+        onclick="showDiseaseDetails('maize-rust')">
+        View disease →
+      </button>
+    </article>
+
+
+    <article class="disease-card"
+      data-name="powdery mildew many plants"
+      data-category="fungal">
+
+      <div class="disease-card-icon">🍃</div>
+      <div class="disease-type">Fungal disease</div>
+
+      <h3>Powdery Mildew</h3>
+
+      <p>
+        A group of fungal diseases often recognised
+        by pale, powder-like growth on plant surfaces.
+      </p>
+
+      <button class="disease-open-button"
+        onclick="showDiseaseDetails('powdery-mildew')">
+        View disease →
+      </button>
+    </article>
+
+
+    <article class="disease-card"
+      data-name="banana bacterial wilt banana"
+      data-category="bacterial">
+
+      <div class="disease-card-icon">🍌</div>
+      <div class="disease-type">Bacterial disease</div>
+
+      <h3>Banana Bacterial Wilt</h3>
+
+      <p>
+        A serious bacterial disease that can affect
+        banana plants and reduce fruit production.
+      </p>
+
+      <button class="disease-open-button"
+        onclick="showDiseaseDetails('banana-wilt')">
+        View disease →
+      </button>
+    </article>
+
+
+    <article class="disease-card"
+      data-name="coffee leaf rust coffee"
+      data-category="fungal">
+
+      <div class="disease-card-icon">☕</div>
+      <div class="disease-type">Fungal disease</div>
+
+      <h3>Coffee Leaf Rust</h3>
+
+      <p>
+        A coffee disease associated with orange-coloured
+        powdery lesions on the underside of leaves.
+      </p>
+
+      <button class="disease-open-button"
+        onclick="showDiseaseDetails('coffee-rust')">
+        View disease →
+      </button>
+    </article>
+
+
+    <article class="disease-card"
+      data-name="tomato early blight tomato"
+      data-category="fungal">
+
+      <div class="disease-card-icon">🍅</div>
+      <div class="disease-type">Fungal disease</div>
+
+      <h3>Tomato Early Blight</h3>
+
+      <p>
+        A disease that can cause dark leaf spots,
+        sometimes with a target-like pattern.
+      </p>
+
+      <button class="disease-open-button"
+        onclick="showDiseaseDetails('early-blight')">
+        View disease →
+      </button>
+    </article>
+
+
+    <article class="disease-card"
+      data-name="cassava mosaic cassava"
+      data-category="viral">
+
+      <div class="disease-card-icon">🌿</div>
+      <div class="disease-type">Viral disease</div>
+
+      <h3>Cassava Mosaic Disease</h3>
+
+      <p>
+        A viral disease that may cause mosaic patterns,
+        leaf distortion and reduced plant growth.
+      </p>
+
+      <button class="disease-open-button"
+        onclick="showDiseaseDetails('cassava-mosaic')">
+        View disease →
+      </button>
+    </article>
+
+    <div class="disease-no-results" id="noDiseaseResults">
+      No matching disease profiles found.
+      Try a different search.
+    </div>
+
+  </div>
+
+
+  <!-- Disease details appear here -->
+
+  <div class="disease-detail-panel" id="diseaseDetailPanel">
+
+    <button class="disease-detail-close"
+      onclick="closeDiseaseDetails()">
+      Close ✕
+    </button>
+
+    <div class="page-topline">DISEASE INFORMATION</div>
+
+    <h2 id="diseaseDetailTitle">Disease name</h2>
+
+    <p id="diseaseDetailSummary"></p>
+
+    <h3>Common symptoms</h3>
+    <ul id="diseaseDetailSymptoms"></ul>
+
+    <h3>Prevention and responsible management</h3>
+    <ul id="diseaseDetailManagement"></ul>
+
+    <div class="education-disclaimer">
+      <strong>Important:</strong>
+      This profile is educational information, not a confirmed
+      diagnosis or a pesticide recommendation. Follow local
+      agricultural guidance and product labels. Do not apply
+      plant treatments without appropriate expert advice.
+    </div>
+
+  </div>
+
+  <div class="education-disclaimer">
+    <strong>About this collection:</strong>
+    These are introductory disease profiles. Their information
+    should be checked against trusted agricultural and scientific
+    sources before being used for crop-management decisions.
+  </div>
+
+</section>
+
+/* ==========================================
+   PHYTO-NET PART 3 — DISEASE INFORMATION
+========================================== */
+
+const phytoDiseaseDatabase = {
+
+  "maize-rust": {
+    name: "Maize Rust",
+    summary:
+      "Maize rust is a fungal disease affecting maize leaves. Different rust diseases can affect maize, including common rust and southern rust.",
+
+    symptoms: [
+      "Small raised spots or pustules on leaf surfaces.",
+      "Pustules may appear reddish-brown or orange-brown.",
+      "Severe infections can reduce healthy leaf area."
+    ],
+
+    management: [
+      "Use healthy seed and locally recommended maize varieties.",
+      "Monitor crops regularly for unusual leaf symptoms.",
+      "Maintain suitable crop spacing and field hygiene.",
+      "Ask an agricultural adviser to confirm the disease before choosing a treatment."
+    ]
+  },
+
+  "powdery-mildew": {
+    name: "Powdery Mildew",
+    summary:
+      "Powdery mildew refers to several fungal diseases that affect many different plant species.",
+
+    symptoms: [
+      "White or grey powder-like patches on leaves or stems.",
+      "Affected leaves may become distorted or yellow.",
+      "Severe infections can interfere with normal plant growth."
+    ],
+
+    management: [
+      "Choose plant varieties suited to the local growing conditions.",
+      "Provide appropriate spacing and airflow.",
+      "Remove heavily affected plant material where appropriate.",
+      "Identify the affected plant and disease before considering any treatment."
+    ]
+  },
+
+  "banana-wilt": {
+    name: "Banana Bacterial Wilt",
+    summary:
+      "Banana bacterial wilt is a serious bacterial disease that affects banana plants. It can spread through infected planting material and contaminated tools.",
+
+    symptoms: [
+      "Yellowing and wilting of leaves.",
+      "Unusual discolouration inside affected plant tissues.",
+      "Fruit may develop abnormal appearance or ripening."
+    ],
+
+    management: [
+      "Use healthy planting material from reliable sources.",
+      "Keep farm tools clean and follow local sanitation guidance.",
+      "Avoid moving potentially infected planting material.",
+      "Seek prompt advice from agricultural extension services if the disease is suspected."
+    ]
+  },
+
+  "coffee-rust": {
+    name: "Coffee Leaf Rust",
+    summary:
+      "Coffee leaf rust is a fungal disease caused by Hemileia vastatrix. It is an important disease of coffee plants.",
+
+    symptoms: [
+      "Pale yellow spots may appear on the upper leaf surface.",
+      "Orange or yellow-orange powdery growth may occur underneath leaves.",
+      "Affected leaves may fall prematurely."
+    ],
+
+    management: [
+      "Monitor coffee plants and report unusual symptoms early.",
+      "Maintain suitable field management and plant health.",
+      "Use recommended varieties where available.",
+      "Follow local coffee-growing guidance for disease management."
+    ]
+  },
+
+  "early-blight": {
+    name: "Tomato Early Blight",
+    summary:
+      "Tomato early blight is commonly associated with the fungus Alternaria solani and can affect leaves, stems and fruit.",
+
+    symptoms: [
+      "Dark spots may develop on older leaves.",
+      "Spots can show circular, target-like rings.",
+      "Affected leaves may yellow and fall."
+    ],
+
+    management: [
+      "Use healthy planting material.",
+      "Avoid unnecessary wetting of leaves during irrigation.",
+      "Remove affected plant debris appropriately.",
+      "Use crop rotation and good field hygiene."
+    ]
+  },
+
+  "cassava-mosaic": {
+    name: "Cassava Mosaic Disease",
+    summary:
+      "Cassava mosaic disease is caused by plant viruses and can be spread by whiteflies and infected planting materials.",
+
+    symptoms: [
+      "Light and dark green mosaic patterns on leaves.",
+      "Leaf distortion or reduced leaf size.",
+      "Stunted plant growth in affected plants."
+    ],
+
+    management: [
+      "Use certified or otherwise verified healthy planting materials.",
+      "Choose varieties recommended for the local area.",
+      "Monitor plants and seek expert confirmation.",
+      "Follow local agricultural advice on managing infected plants."
+    ]
+  }
+
+};
+
+
+/* ==========================================
+   DISEASE SEARCH AND FILTER
+========================================== */
+
+function filterDiseases() {
+
+  const searchInput =
+    document.getElementById("diseaseSearchInput");
+
+  const categoryFilter =
+    document.getElementById("diseaseCategoryFilter");
+
+  const cards =
+    document.querySelectorAll(".disease-card");
+
+  const noResults =
+    document.getElementById("noDiseaseResults");
+
+  const resultCount =
+    document.getElementById("diseaseResultCount");
+
+  if (!searchInput || !categoryFilter) return;
+
+  const searchTerm =
+    searchInput.value.toLowerCase().trim();
+
+  const selectedCategory =
+    categoryFilter.value;
+
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+
+    const searchableName =
+      card.dataset.name.toLowerCase();
+
+    const category =
+      card.dataset.category;
+
+    const matchesSearch =
+      searchableName.includes(searchTerm);
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      category === selectedCategory;
+
+    if (matchesSearch && matchesCategory) {
+      card.style.display = "block";
+      visibleCount++;
+    } else {
+      card.style.display = "none";
+    }
+
+  });
+
+  noResults.style.display =
+    visibleCount === 0 ? "block" : "none";
+
+  resultCount.textContent =
+    visibleCount +
+    (visibleCount === 1
+      ? " DISEASE PROFILE"
+      : " DISEASE PROFILES");
+}
+
+document
+  .getElementById("diseaseSearchInput")
+  .addEventListener("input", filterDiseases);
+
+document
+  .getElementById("diseaseCategoryFilter")
+  .addEventListener("change", filterDiseases);
+
+
+/* ==========================================
+   OPEN A DISEASE PROFILE
+========================================== */
+
+function showDiseaseDetails(diseaseId) {
+
+  const disease =
+    phytoDiseaseDatabase[diseaseId];
+
+  if (!disease) return;
+
+  document.getElementById("diseaseDetailTitle")
+    .textContent = disease.name;
+
+  document.getElementById("diseaseDetailSummary")
+    .textContent = disease.summary;
+
+  const symptomList =
+    document.getElementById("diseaseDetailSymptoms");
+
+  const managementList =
+    document.getElementById("diseaseDetailManagement");
+
+  symptomList.replaceChildren();
+  managementList.replaceChildren();
+
+  disease.symptoms.forEach(item => {
+
+    const listItem = document.createElement("li");
+
+    listItem.textContent = item;
+
+    symptomList.appendChild(listItem);
+
+  });
+
+  disease.management.forEach(item => {
+
+    const listItem = document.createElement("li");
+
+    listItem.textContent = item;
+
+    managementList.appendChild(listItem);
+
+  });
+
+  const panel =
+    document.getElementById("diseaseDetailPanel");
+
+  panel.classList.add("open");
+
+  panel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+/* ==========================================
+   CLOSE A DISEASE PROFILE
+========================================== */
+
+function closeDiseaseDetails() {
+
+  document
+    .getElementById("diseaseDetailPanel")
+    .classList.remove("open");
+
+}
+
+
+/* ==========================================
+   PART 3 COMPLETE
+========================================== */
+
