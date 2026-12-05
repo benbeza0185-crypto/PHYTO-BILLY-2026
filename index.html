@@ -620,13 +620,13 @@ body[data-theme="light"] #phyto-header .notification-panel p {
         <button class="header-icon-button" id="phyto-theme-button"
                 type="button" aria-label="Switch colour theme"
                 title="Switch theme">
-            ◐
+            💡
         </button>
 
         <button class="header-icon-button" id="phyto-notification-button"
                 type="button" aria-label="Open notifications"
                 aria-expanded="false" title="Notifications">
-            ♧
+          🔔
             <span class="notification-dot"></span>
         </button>
 
@@ -641,6 +641,1041 @@ body[data-theme="light"] #phyto-header .notification-panel p {
         <p>You are all caught up. New PHYTO-NET updates will appear here.</p>
     </div>
 </header>
+
+<style>
+/* PHYTO-NET PART 3 — LEFT SIDEBAR */
+
+#phyto-sidebar {
+    width: 255px;
+    min-width: 255px;
+    min-height: calc(100vh - 88px);
+    padding: 25px 17px;
+    background: #080b09;
+    border-right: 1px solid #252b27;
+    color: #eaf0e9;
+    font-family: Arial, sans-serif;
+    transition: transform .3s ease, width .3s ease;
+}
+
+#phyto-sidebar .sidebar-heading {
+    color: #829080;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    padding: 0 12px;
+    margin: 12px 0 13px;
+}
+
+#phyto-sidebar .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#phyto-sidebar .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 45px;
+    padding: 0 12px;
+    color: #b9c3ba;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: background .2s ease, color .2s ease;
+}
+
+#phyto-sidebar .sidebar-link:hover {
+    background: #151e17;
+    color: #ffffff;
+}
+
+#phyto-sidebar .sidebar-link.active {
+    background: #17271b;
+    color: #b5d49d;
+    border-color: #314a34;
+    font-weight: 700;
+}
+
+#phyto-sidebar .sidebar-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+#phyto-sidebar .sidebar-divider {
+    height: 1px;
+    background: #273029;
+    margin: 19px 5px;
+}
+
+#phyto-sidebar .sidebar-bottom {
+    margin-top: 35px;
+    padding: 15px 12px;
+    border: 1px solid #28342b;
+    border-radius: 9px;
+    background: #101711;
+}
+
+#phyto-sidebar .sidebar-bottom strong {
+    display: block;
+    color: #b8d49e;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+#phyto-sidebar .sidebar-bottom p {
+    color: #9ca99e;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Light theme */
+body[data-theme="light"] #phyto-sidebar {
+    background: #f7f9f6;
+    color: #17231a;
+    border-right-color: #dce3dc;
+}
+
+body[data-theme="light"] #phyto-sidebar .sidebar-heading {
+    color: #718071;
+}
+
+body[data-theme="light"] #phyto-sidebar .sidebar-link {
+    color: #4f5e51;
+}
+
+body[data-theme="light"] #phyto-sidebar .sidebar-link:hover {
+    background: #eaf0e8;
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-sidebar .sidebar-link.active {
+    background: #e4eddf;
+    color: #315c32;
+    border-color: #c4d6bb;
+}
+
+body[data-theme="light"] #phyto-sidebar .sidebar-divider {
+    background: #dce3dc;
+}
+
+body[data-theme="light"] #phyto-sidebar .sidebar-bottom {
+    background: #eef3eb;
+    border-color: #d5e0d1;
+}
+
+body[data-theme="light"] #phyto-sidebar .sidebar-bottom strong {
+    color: #416a3c;
+}
+
+body[data-theme="light"] #phyto-sidebar .sidebar-bottom p {
+    color: #637164;
+}
+
+/* Main area beside the sidebar */
+.phyto-main-layout {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: calc(100vh - 88px);
+}
+
+#phyto-main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+/* Smaller screens */
+@media (max-width: 760px) {
+    .phyto-main-layout {
+        position: relative;
+    }
+
+    #phyto-sidebar {
+        position: absolute;
+        z-index: 90;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 255px;
+        min-width: 255px;
+        min-height: 100%;
+        transform: translateX(-105%);
+        box-shadow: 12px 0 30px rgba(0,0,0,.25);
+    }
+
+    .page-container.menu-open #phyto-sidebar {
+        transform: translateX(0);
+    }
+
+    #phyto-main-content {
+        padding: 20px 15px;
+        width: 100%;
+    }
+}
+</style>
+
+<div class="phyto-main-layout">
+
+    <aside id="phyto-sidebar" aria-label="Main navigation">
+
+        <div class="sidebar-heading">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#home" class="sidebar-link active" data-page="home">
+                <span class="sidebar-icon">⌂</span>
+                <span>Home Dashboard</span>
+            </a>
+
+            <a href="#plant-explorer" class="sidebar-link" data-page="plant-explorer">
+                <span class="sidebar-icon">❋</span>
+                <span>Plant Explorer</span>
+            </a>
+
+            <a href="#research-studio" class="sidebar-link" data-page="research-studio">
+                <span class="sidebar-icon">⌕</span>
+                <span>Research Studio</span>
+            </a>
+
+            <a href="#plant-health" class="sidebar-link" data-page="plant-health">
+                <span class="sidebar-icon">✿</span>
+                <span>Plant Health</span>
+            </a>
+
+            <a href="#biodiversity" class="sidebar-link" data-page="biodiversity">
+                <span class="sidebar-icon">♧</span>
+                <span>Biodiversity</span>
+            </a>
+
+            <a href="#plant-ai" class="sidebar-link" data-page="plant-ai">
+                <span class="sidebar-icon">✧</span>
+                <span>Plant AI</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">KNOWLEDGE & LEARNING</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#articles" class="sidebar-link" data-page="articles">
+                <span class="sidebar-icon">▤</span>
+                <span>Articles & Publications</span>
+            </a>
+
+            <a href="#learning-videos" class="sidebar-link" data-page="learning-videos">
+                <span class="sidebar-icon">▷</span>
+                <span>Learning Videos</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">INNOVATION</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#innovation-centre" class="sidebar-link" data-page="innovation-centre">
+                <span class="sidebar-icon">⚙</span>
+                <span>Innovation Centre</span>
+            </a>
+
+            <a href="#device-connections" class="sidebar-link" data-page="device-connections">
+                <span class="sidebar-icon">⌘</span>
+                <span>Device Connections</span>
+            </a>
+
+            <a href="#phyto-billy-project" class="sidebar-link" data-page="phyto-billy-project">
+                <span class="sidebar-icon">♧</span>
+                <span>PHYTO-BILLY-2026</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-heading">PLATFORM</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#about" class="sidebar-link" data-page="about">
+                <span class="sidebar-icon">ⓘ</span>
+                <span>About PHYTO-NET</span>
+            </a>
+
+            <a href="#settings" class="sidebar-link" data-page="settings">
+                <span class="sidebar-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <strong>PHYTO-NET GLOBAL</strong>
+            <p>
+                Connecting botanical knowledge, scientific discovery
+                and a greener future.
+            </p>
+        </div>
+
+    </aside>
+
+    <main id="phyto-main-content">
+        <!-- Part 4: Homepage content will begin here. -->
+
+<style>
+/* PHYTO-NET PART 4 — REAL 3D EARTH */
+
+#phyto-home {
+    width: 100%;
+    min-height: 570px;
+    padding: 55px 3%;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    color: #f4f6f3;
+    background: radial-gradient(ellipse at 78% 48%,
+        rgba(30,90,57,.16), transparent 52%);
+    font-family: Arial, sans-serif;
+}
+
+#phyto-home .hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+#phyto-home .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 13px;
+    margin-bottom: 24px;
+    border: 1px solid #354c38;
+    border-radius: 30px;
+    background: rgba(29,57,34,.3);
+    color: #b5d49d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+#phyto-home .hero-label-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9dc47e;
+    box-shadow: 0 0 10px #9dc47e;
+}
+
+#phyto-home .hero-title {
+    margin: 0;
+    font-size: clamp(39px, 5.2vw, 70px);
+    line-height: 1.07;
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    color: #f7f8f6;
+}
+
+#phyto-home .hero-title span {
+    color: #a6c982;
+}
+
+#phyto-home .hero-description {
+    max-width: 570px;
+    margin: 24px 0 29px;
+    color: #b4beb5;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+#phyto-home .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+#phyto-home .hero-button {
+    min-height: 49px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+#phyto-home .hero-button:hover {
+    transform: translateY(-3px);
+}
+
+#phyto-home .hero-button-primary {
+    background: #8eaf73;
+    color: #10190f;
+    border: 1px solid #a4c68a;
+}
+
+#phyto-home .hero-button-secondary {
+    background: transparent;
+    color: #e8eee7;
+    border: 1px solid #566457;
+}
+
+#phyto-home .hero-note {
+    margin-top: 32px;
+    color: #89978b;
+    font-size: 11px;
+    letter-spacing: .4px;
+}
+
+/* REAL 3D EARTH AREA */
+
+#phyto-home .hero-visual {
+    min-width: 0;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#phyto-home .earth-stage {
+    width: min(440px, 100%);
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle,
+        rgba(24,103,160,.15), transparent 67%);
+}
+
+#phyto-home #phyto-earth-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+    outline: none;
+}
+
+#phyto-home .earth-orbit {
+    position: absolute;
+    width: 108%;
+    height: 43%;
+    border: 1px solid rgba(126,183,150,.42);
+    border-radius: 50%;
+    transform: rotate(-27deg);
+    pointer-events: none;
+    z-index: 3;
+}
+
+#phyto-home .earth-orbit-two {
+    width: 118%;
+    height: 57%;
+    border-color: rgba(71,151,190,.32);
+    transform: rotate(34deg);
+}
+
+#phyto-home .earth-caption {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    color: #a7b8a8;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+#phyto-earth-error {
+    display: none;
+    position: absolute;
+    z-index: 5;
+    padding: 12px;
+    max-width: 250px;
+    color: #d7e5d6;
+    background: #101713;
+    border: 1px solid #536a50;
+    border-radius: 8px;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* LIGHT THEME */
+
+body[data-theme="light"] #phyto-home {
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-home .hero-title {
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-home .hero-description {
+    color: #59675b;
+}
+
+body[data-theme="light"] #phyto-home .hero-note,
+body[data-theme="light"] #phyto-home .earth-caption {
+    color: #667568;
+}
+
+body[data-theme="light"] #phyto-home .hero-button-secondary {
+    color: #253629;
+    border-color: #aebcaf;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    #phyto-home {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 48px 5%;
+    }
+
+    #phyto-home .hero-content {
+        margin: auto;
+    }
+
+    #phyto-home .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #phyto-home .hero-buttons {
+        justify-content: center;
+    }
+
+    #phyto-home .hero-visual {
+        min-height: 380px;
+    }
+}
+
+@media (max-width: 500px) {
+    #phyto-home .hero-title {
+        letter-spacing: -1.5px;
+    }
+
+    #phyto-home .hero-description {
+        font-size: 13px;
+    }
+
+    #phyto-home .hero-visual {
+        min-height: 300px;
+    }
+
+    #phyto-home .earth-caption {
+        right: 5%;
+    }
+}
+</style>
+
+<section id="phyto-home">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            <span class="hero-label-dot"></span>
+            GLOBAL PLANT INTELLIGENCE NETWORK
+        </div>
+
+        <h1 class="hero-title">
+            Discover the World of
+            <span>Plants.</span><br>
+            Understand Life.
+        </h1>
+
+        <p class="hero-description">
+            Welcome to PHYTO-NET, a global plant intelligence and
+            scientific knowledge network advancing botanical discovery,
+            research, innovation and education. Explore plant life,
+            access valuable knowledge and contribute to a greener world.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#plant-explorer"
+               class="hero-button hero-button-primary">
+                Explore Plants →
+            </a>
+
+            <a href="#learning-videos"
+               class="hero-button hero-button-secondary">
+                ▷ Watch Videos
+            </a>
+
+        </div>
+
+        <div class="hero-note">
+            SCIENCE · DISCOVERY · INNOVATION · A GREENER FUTURE
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="earth-stage">
+
+            <div class="earth-orbit"></div>
+            <div class="earth-orbit earth-orbit-two"></div>
+
+            <canvas id="phyto-earth-canvas"
+                    aria-label="Realistic rotating three-dimensional Earth">
+            </canvas>
+
+            <div id="phyto-earth-error">
+                The 3D Earth could not load. Please check your internet
+                connection and browser graphics support.
+            </div>
+
+        </div>
+
+        <div class="earth-caption">
+            ONE PLANET · COUNTLESS PLANT STORIES
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Three.js library for the real 3D Earth -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<script>
+(function () {
+
+    const canvas = document.getElementById("phyto-earth-canvas");
+    const errorMessage = document.getElementById("phyto-earth-error");
+
+    if (!canvas || !window.THREE) {
+        if (errorMessage) errorMessage.style.display = "block";
+        return;
+    }
+
+    try {
+
+        const THREE = window.THREE;
+
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(
+            38, 1, 0.1, 100
+        );
+
+        camera.position.z = 3.35;
+
+        const renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: true
+        });
+
+        renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio, 2)
+        );
+
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        /* Lighting */
+
+        const ambientLight = new THREE.AmbientLight(
+            0xffffff, 1.15
+        );
+
+        scene.add(ambientLight);
+
+        const sunlight = new THREE.DirectionalLight(
+            0xffffff, 2.5
+        );
+
+        sunlight.position.set(-4, 2, 5);
+        scene.add(sunlight);
+
+        /* Earth group */
+
+        const earthGroup = new THREE.Group();
+        scene.add(earthGroup);
+
+        const sphereGeometry = new THREE.SphereGeometry(
+            1, 96, 96
+        );
+
+        const textureLoader = new THREE.TextureLoader();
+
+        const earthTexture =
+            "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/textures/planets/earth_atmos_2048.jpg";
+
+        const cloudTexture =
+            "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/textures/planets/earth_clouds_1024.png";
+
+        /* Load the real Earth surface image */
+
+        textureLoader.load(
+            earthTexture,
+
+            function (texture) {
+
+                texture.colorSpace = THREE.SRGBColorSpace;
+
+                const earthMaterial = new THREE.MeshPhongMaterial({
+                    map: texture,
+                    shininess: 12,
+                    specular: new THREE.Color(0x334455)
+                });
+
+                const earth = new THREE.Mesh(
+                    sphereGeometry,
+                    earthMaterial
+                );
+
+                earthGroup.add(earth);
+
+            },
+
+            undefined,
+
+            function () {
+                errorMessage.style.display = "block";
+            }
+        );
+
+        /* Add a transparent cloud layer */
+
+        textureLoader.load(
+            cloudTexture,
+
+            function (texture) {
+
+                texture.colorSpace = THREE.SRGBColorSpace;
+
+                const cloudMaterial = new THREE.MeshLambertMaterial({
+                    map: texture,
+                    transparent: true,
+                    opacity: 0.28,
+                    depthWrite: false
+                });
+
+                const clouds = new THREE.Mesh(
+                    new THREE.SphereGeometry(1.008, 96, 96),
+                    cloudMaterial
+                );
+
+                earthGroup.add(clouds);
+
+                clouds.userData.isCloudLayer = true;
+
+            }
+        );
+
+        /* Blue atmospheric glow */
+
+        const atmosphereMaterial = new THREE.MeshBasicMaterial({
+            color: 0x348bd0,
+            transparent: true,
+            opacity: 0.10,
+            side: THREE.BackSide
+        });
+
+        const atmosphere = new THREE.Mesh(
+            new THREE.SphereGeometry(1.045, 64, 64),
+            atmosphereMaterial
+        );
+
+        earthGroup.add(atmosphere);
+
+        /* Stars around the Earth */
+
+        const starGeometry = new THREE.BufferGeometry();
+        const starPositions = [];
+
+        for (let i = 0; i < 900; i++) {
+
+            const x = (Math.random() - 0.5) * 12;
+            const y = (Math.random() - 0.5) * 12;
+            const z = (Math.random() - 0.5) * 8;
+
+            starPositions.push(x, y, z);
+        }
+
+        starGeometry.setAttribute(
+            "position",
+            new THREE.Float32BufferAttribute(starPositions, 3)
+        );
+
+        const starMaterial = new THREE.PointsMaterial({
+            color: 0xffffff,
+            size: 0.012,
+            transparent: true,
+            opacity: 0.7
+        });
+
+        const stars = new THREE.Points(
+            starGeometry,
+            starMaterial
+        );
+
+        scene.add(stars);
+
+        /* Responsive sizing */
+
+        function resizeEarth() {
+
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+
+            if (!width || !height) return;
+
+            renderer.setSize(width, height, false);
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+
+        }
+
+        resizeEarth();
+
+        window.addEventListener("resize", resizeEarth);
+
+        /* Smooth continuous rotation */
+
+        function animateEarth() {
+
+            requestAnimationFrame(animateEarth);
+
+            earthGroup.rotation.y += 0.0018;
+
+            earthGroup.rotation.x = -0.08;
+
+            renderer.render(scene, camera);
+
+        }
+
+        animateEarth();
+
+    } catch (error) {
+
+        errorMessage.style.display = "block";
+        console.error("PHYTO-NET Earth error:", error);
+
+    }
+
+})();
+</script>
+
+<style>
+/* =========================================
+   PHYTO-NET — SECTION A, PART 5
+   GLOBAL HIGHLIGHTS
+========================================= */
+
+#phyto-highlights {
+    width: 100%;
+    padding: 12px 3% 55px;
+    font-family: Arial, sans-serif;
+    color: #f4f6f3;
+}
+
+#phyto-highlights .highlights-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+#phyto-highlights .highlights-heading h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+#phyto-highlights .highlights-heading p {
+    margin: 0;
+    color: #89978b;
+    font-size: 11px;
+}
+
+#phyto-highlights .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 13px;
+}
+
+#phyto-highlights .highlight-card {
+    min-height: 145px;
+    padding: 19px 15px;
+    border: 1px solid #29332c;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #111813, #0b100d);
+    transition: transform .25s ease,
+                border-color .25s ease,
+                background .25s ease;
+}
+
+#phyto-highlights .highlight-card:hover {
+    transform: translateY(-4px);
+    border-color: #718e64;
+    background: linear-gradient(145deg, #17241a, #0d140f);
+}
+
+#phyto-highlights .highlight-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    border: 1px solid #40563e;
+    border-radius: 9px;
+    background: #19271b;
+    color: #a9cb8c;
+    font-size: 18px;
+}
+
+#phyto-highlights .highlight-value {
+    margin: 0 0 7px;
+    color: #b5d49d;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+#phyto-highlights .highlight-label {
+    margin: 0;
+    color: #aab5ab;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Light theme */
+
+body[data-theme="light"] #phyto-highlights {
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-highlights .highlights-heading p {
+    color: #68776a;
+}
+
+body[data-theme="light"] #phyto-highlights .highlight-card {
+    background: linear-gradient(145deg, #ffffff, #f2f6f0);
+    border-color: #d9e2d7;
+}
+
+body[data-theme="light"] #phyto-highlights .highlight-card:hover {
+    border-color: #8eaa80;
+    background: #edf4e9;
+}
+
+body[data-theme="light"] #phyto-highlights .highlight-icon {
+    background: #e6efe1;
+    border-color: #c8dac0;
+    color: #426d3d;
+}
+
+body[data-theme="light"] #phyto-highlights .highlight-value {
+    color: #426d3d;
+}
+
+body[data-theme="light"] #phyto-highlights .highlight-label {
+    color: #637164;
+}
+
+/* Responsive cards */
+
+@media (max-width: 1100px) {
+    #phyto-highlights .highlights-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #phyto-highlights {
+        padding: 10px 4% 40px;
+    }
+
+    #phyto-highlights .highlights-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #phyto-highlights .highlights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #phyto-highlights .highlight-card {
+        min-height: 135px;
+        padding: 15px 12px;
+    }
+}
+</style>
+
+<section id="phyto-highlights">
+
+    <div class="highlights-heading">
+        <h2>Explore the PHYTO-NET Network</h2>
+        <p>Six pillars of global plant intelligence</p>
+    </div>
+
+    <div class="highlights-grid">
+
+        <article class="highlight-card">
+            <div class="highlight-icon">❋</div>
+            <h3 class="highlight-value">Global</h3>
+            <p class="highlight-label">Plant Encyclopedia</p>
+        </article>
+
+        <article class="highlight-card">
+            <div class="highlight-icon">⌕</div>
+            <h3 class="highlight-value">Scientific</h3>
+            <p class="highlight-label">Research & Discovery</p>
+        </article>
+
+        <article class="highlight-card">
+            <div class="highlight-icon">🧬</div>
+            <h3 class="highlight-value">Biodiversity</h3>
+            <p class="highlight-label">Plant Life & Ecosystems</p>
+        </article>
+
+        <article class="highlight-card">
+            <div class="highlight-icon">✧</div>
+            <h3 class="highlight-value">Intelligent</h3>
+            <p class="highlight-label">AI-Assisted Plant Knowledge</p>
+        </article>
+
+        <article class="highlight-card">
+            <div class="highlight-icon">▷</div>
+            <h3 class="highlight-value">Learning</h3>
+            <p class="highlight-label">Education & Knowledge Sharing</p>
+        </article>
+
+        <article class="highlight-card">
+            <div class="highlight-icon">⚙</div>
+            <h3 class="highlight-value">Innovation</h3>
+            <p class="highlight-label">Technology & Plant Solutions</p>
+        </article>
+
+    </div>
+
+</section>
 
 <script>
 (function () {
@@ -700,3 +1735,423 @@ body[data-theme="light"] #phyto-header .notification-panel p {
     });
 })();
 </script>
+<style>
+/* =========================================
+   PHYTO-NET — SECTION A, PART 6
+   FEATURED CONTENT
+========================================= */
+
+#phyto-featured {
+    width: 100%;
+    padding: 5px 3% 65px;
+    color: #f4f6f3;
+    font-family: Arial, sans-serif;
+}
+
+#phyto-featured .featured-heading {
+    margin-bottom: 22px;
+}
+
+#phyto-featured .featured-heading h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#phyto-featured .featured-heading p {
+    margin: 0;
+    color: #89978b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#phyto-featured .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#phyto-featured .featured-card {
+    overflow: hidden;
+    min-width: 0;
+    border: 1px solid #29352d;
+    border-radius: 12px;
+    background: #0d130f;
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+#phyto-featured .featured-card:hover {
+    transform: translateY(-5px);
+    border-color: #718e64;
+}
+
+#phyto-featured .featured-image {
+    width: 100%;
+    height: 175px;
+    display: block;
+    object-fit: cover;
+    background: #18231a;
+}
+
+#phyto-featured .featured-content {
+    padding: 19px;
+}
+
+#phyto-featured .featured-tag {
+    display: inline-block;
+    margin-bottom: 11px;
+    padding: 5px 9px;
+    border: 1px solid #40563e;
+    border-radius: 20px;
+    color: #b5d49d;
+    background: #19271b;
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+#phyto-featured .featured-content h3 {
+    margin: 0 0 10px;
+    color: #f1f4ef;
+    font-size: 16px;
+}
+
+#phyto-featured .featured-content p {
+    min-height: 55px;
+    margin: 0 0 17px;
+    color: #aab5ab;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#phyto-featured .featured-link {
+    display: inline-block;
+    padding: 9px 13px;
+    border: 1px solid #536f49;
+    border-radius: 7px;
+    color: #c1dda9;
+    background: #152018;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+#phyto-featured .featured-link:hover {
+    background: #263c29;
+}
+
+/* Light theme */
+
+body[data-theme="light"] #phyto-featured {
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-featured .featured-heading p {
+    color: #68776a;
+}
+
+body[data-theme="light"] #phyto-featured .featured-card {
+    background: #ffffff;
+    border-color: #d9e2d7;
+}
+
+body[data-theme="light"] #phyto-featured .featured-content h3 {
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-featured .featured-content p {
+    color: #637164;
+}
+
+body[data-theme="light"] #phyto-featured .featured-tag {
+    background: #e6efe1;
+    border-color: #c8dac0;
+    color: #426d3d;
+}
+
+body[data-theme="light"] #phyto-featured .featured-link {
+    background: #edf4e9;
+    color: #315c32;
+    border-color: #b9cdb0;
+}
+
+@media (max-width: 900px) {
+    #phyto-featured .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #phyto-featured {
+        padding: 5px 4% 45px;
+    }
+
+    #phyto-featured .featured-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #phyto-featured .featured-image {
+        height: 190px;
+    }
+}
+</style>
+
+<section id="phyto-featured">
+
+    <div class="featured-heading">
+        <h2>Discover What's Growing</h2>
+        <p>Explore selected botanical knowledge, scientific discoveries and educational resources.</p>
+    </div>
+
+    <div class="featured-grid">
+
+        <!-- Featured Plant -->
+        <article class="featured-card">
+            <img
+                class="featured-image"
+                src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=85"
+                alt="Green plant leaves"
+                loading="lazy"
+            >
+
+            <div class="featured-content">
+                <span class="featured-tag">PLANT SPOTLIGHT</span>
+                <h3>Explore the Plant Kingdom</h3>
+                <p>Discover plant characteristics, scientific names, habitats and their importance to life on Earth.</p>
+                <a class="featured-link" href="#phyto-plant-explorer">Explore Plants →</a>
+            </div>
+        </article>
+
+        <!-- Latest Research -->
+        <article class="featured-card">
+            <img
+                class="featured-image"
+                src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=85"
+                alt="Scientific research laboratory"
+                loading="lazy"
+            >
+
+            <div class="featured-content">
+                <span class="featured-tag">RESEARCH & SCIENCE</span>
+                <h3>Discover Botanical Research</h3>
+                <p>Explore scientific ideas, plant studies, biodiversity knowledge and discoveries that advance botanical science.</p>
+                <a class="featured-link" href="#phyto-research-studio">Visit Research Studio →</a>
+            </div>
+        </article>
+
+        <!-- Learning Videos -->
+        <article class="featured-card">
+            <img
+                class="featured-image"
+                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=85"
+                alt="Sunlight shining through a green forest"
+                loading="lazy"
+            >
+
+            <div class="featured-content">
+                <span class="featured-tag">LEARNING & EDUCATION</span>
+                <h3>Learn About Plant Life</h3>
+                <p>Build your botanical knowledge through educational lessons, explanations and plant science learning resources.</p>
+                <a class="featured-link" href="#phyto-learning-videos">Start Learning →</a>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+<style>
+/* =========================================
+   PHYTO-NET — SECTION A, PART 7
+   GLOBAL KNOWLEDGE NETWORK
+========================================= */
+
+#phyto-global-network {
+    width: 100%;
+    padding: 25px 3% 65px;
+    color: #f4f6f3;
+    font-family: Arial, sans-serif;
+}
+
+#phyto-global-network .network-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 38px;
+    border: 1px solid #304336;
+    border-radius: 15px;
+    background:
+        radial-gradient(ellipse at 90% 10%, rgba(77, 119, 75, .19), transparent 45%),
+        linear-gradient(135deg, #111b14, #080d0a);
+}
+
+#phyto-global-network .network-label {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: #b5d49d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#phyto-global-network h2 {
+    max-width: 650px;
+    margin: 0 0 15px;
+    color: #f4f6f3;
+    font-size: clamp(23px, 3vw, 34px);
+    line-height: 1.25;
+}
+
+#phyto-global-network .network-intro {
+    max-width: 720px;
+    margin: 0;
+    color: #aab5ab;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+#phyto-global-network .network-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 29px;
+}
+
+#phyto-global-network .network-item {
+    padding: 19px;
+    border: 1px solid #293b2e;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .025);
+}
+
+#phyto-global-network .network-item .network-symbol {
+    margin-bottom: 12px;
+    color: #b5d49d;
+    font-size: 22px;
+}
+
+#phyto-global-network .network-item h3 {
+    margin: 0 0 8px;
+    color: #edf3e9;
+    font-size: 14px;
+}
+
+#phyto-global-network .network-item p {
+    margin: 0;
+    color: #9eaa9e;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+#phyto-global-network .network-note {
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid #293b2e;
+    color: #b5c1b4;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* Light theme */
+
+body[data-theme="light"] #phyto-global-network {
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-global-network .network-panel {
+    background: linear-gradient(135deg, #f5f9f2, #eaf2e7);
+    border-color: #d4e1d0;
+}
+
+body[data-theme="light"] #phyto-global-network h2 {
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-global-network .network-intro,
+body[data-theme="light"] #phyto-global-network .network-item p,
+body[data-theme="light"] #phyto-global-network .network-note {
+    color: #596b5c;
+}
+
+body[data-theme="light"] #phyto-global-network .network-item {
+    background: rgba(255,255,255,.7);
+    border-color: #d5e1d1;
+}
+
+body[data-theme="light"] #phyto-global-network .network-item h3 {
+    color: #203a25;
+}
+
+body[data-theme="light"] #phyto-global-network .network-symbol,
+body[data-theme="light"] #phyto-global-network .network-label {
+    color: #426d3d;
+}
+
+body[data-theme="light"] #phyto-global-network .network-note {
+    border-color: #d5e1d1;
+}
+
+@media (max-width: 750px) {
+    #phyto-global-network .network-pillars {
+        grid-template-columns: 1fr;
+    }
+
+    #phyto-global-network .network-panel {
+        padding: 25px 20px;
+    }
+}
+</style>
+
+<section id="phyto-global-network">
+
+    <div class="network-panel">
+
+        <span class="network-label">A CONNECTED WORLD OF PLANT SCIENCE</span>
+
+        <h2>Connecting Botanical Knowledge Across the World</h2>
+
+        <p class="network-intro">
+            PHYTO-NET aims to become a global platform where botanical
+            knowledge, scientific research, education and innovation
+            come together. Our long-term goal is to make reliable plant
+            information easier to discover, study, share and reuse.
+        </p>
+
+        <div class="network-pillars">
+
+            <article class="network-item">
+                <div class="network-symbol">◎</div>
+                <h3>Open Knowledge</h3>
+                <p>
+                    Organize valuable plant information into clear,
+                    accessible and well-documented knowledge resources.
+                </p>
+            </article>
+
+            <article class="network-item">
+                <div class="network-symbol">⌘</div>
+                <h3>Research Collaboration</h3>
+                <p>
+                    Encourage researchers, students and institutions
+                    to exchange ideas and develop botanical knowledge.
+                </p>
+            </article>
+
+            <article class="network-item">
+                <div class="network-symbol">↗</div>
+                <h3>Global Data Sharing</h3>
+                <p>
+                    Build toward public datasets and documented
+                    interfaces that other platforms can discover and use.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="network-note">
+            PHYTO-NET's global data-sharing infrastructure is a development
+            goal. Public datasets, external access and research integrations
+            will be introduced as they are built and verified.
+        </div>
+
+    </div>
+
+</section>
