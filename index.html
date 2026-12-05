@@ -283,3 +283,420 @@ input:focus-visible {
 <body>
 
 <div class="page-container">
+
+<style>
+/* PHYTO-NET PART 2 — MAIN HEADER */
+#phyto-header {
+    width: 100%;
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 16px 3.5%;
+    background: #080b09;
+    border-bottom: 1px solid #252b27;
+    color: #f4f6f3;
+    position: relative;
+    z-index: 100;
+    font-family: Arial, sans-serif;
+}
+
+#phyto-header * {
+    box-sizing: border-box;
+}
+
+#phyto-header .header-left {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 245px;
+}
+
+#phyto-header .menu-button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #39443c;
+    border-radius: 9px;
+    background: transparent;
+    color: #f4f6f3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+#phyto-header .menu-button span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    background: #e9eee9;
+    border-radius: 3px;
+}
+
+#phyto-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: inherit;
+}
+
+#phyto-header .brand-logo {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+}
+
+#phyto-header .brand-name {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+#phyto-header .brand-tagline {
+    color: #a8b2aa;
+    font-size: 10px;
+    letter-spacing: .5px;
+    margin-top: 5px;
+}
+
+#phyto-header .header-search {
+    flex: 1;
+    max-width: 470px;
+    position: relative;
+}
+
+#phyto-header .header-search input {
+    width: 100%;
+    height: 46px;
+    padding: 0 18px 0 45px;
+    border: 1px solid #343d36;
+    border-radius: 9px;
+    outline: none;
+    background: #111713;
+    color: #f4f6f3;
+    font-size: 13px;
+}
+
+#phyto-header .header-search input:focus {
+    border-color: #8cae72;
+    box-shadow: 0 0 0 2px rgba(140,174,114,.12);
+}
+
+#phyto-header .search-symbol {
+    position: absolute;
+    left: 16px;
+    top: 13px;
+    color: #aab5ac;
+    font-size: 17px;
+}
+
+#phyto-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#phyto-header .header-icon-button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #39443c;
+    border-radius: 9px;
+    background: transparent;
+    color: #e9eee9;
+    font-size: 19px;
+    cursor: pointer;
+    position: relative;
+}
+
+#phyto-header .header-icon-button:hover,
+#phyto-header .menu-button:hover {
+    background: #172019;
+    border-color: #77966b;
+}
+
+#phyto-header .notification-dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #91b77a;
+}
+
+#phyto-header .sign-in-button {
+    min-height: 42px;
+    padding: 0 19px;
+    border: 1px solid #8da978;
+    border-radius: 8px;
+    background: #203326;
+    color: #f4f6f3;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#phyto-header .sign-in-button:hover {
+    background: #2b4533;
+}
+
+#phyto-header .notification-panel {
+    position: absolute;
+    right: 3.5%;
+    top: 76px;
+    width: 285px;
+    padding: 18px;
+    background: #111713;
+    border: 1px solid #39443c;
+    border-radius: 11px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.35);
+    color: #f4f6f3;
+    display: none;
+}
+
+#phyto-header .notification-panel.visible {
+    display: block;
+}
+
+#phyto-header .notification-panel h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+#phyto-header .notification-panel p {
+    margin: 0;
+    color: #aeb8af;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Light theme for the header */
+body[data-theme="light"] #phyto-header {
+    background: #f7f9f6;
+    color: #17231a;
+    border-bottom-color: #dce3dc;
+}
+
+body[data-theme="light"] #phyto-header .menu-button,
+body[data-theme="light"] #phyto-header .header-icon-button {
+    color: #17231a;
+    border-color: #cbd5cb;
+}
+
+body[data-theme="light"] #phyto-header .menu-button span {
+    background: #17231a;
+}
+
+body[data-theme="light"] #phyto-header .brand-tagline {
+    color: #657267;
+}
+
+body[data-theme="light"] #phyto-header .header-search input {
+    background: #ffffff;
+    color: #17231a;
+    border-color: #d2dbd2;
+}
+
+body[data-theme="light"] #phyto-header .search-symbol {
+    color: #657267;
+}
+
+body[data-theme="light"] #phyto-header .notification-panel {
+    background: #ffffff;
+    color: #17231a;
+    border-color: #d2dbd2;
+}
+
+body[data-theme="light"] #phyto-header .notification-panel p {
+    color: #657267;
+}
+
+@media (max-width: 900px) {
+    #phyto-header {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    #phyto-header .header-left {
+        min-width: 0;
+        flex: 1;
+    }
+
+    #phyto-header .header-search {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 520px) {
+    #phyto-header {
+        padding: 13px 4%;
+    }
+
+    #phyto-header .brand-name {
+        font-size: 17px;
+    }
+
+    #phyto-header .brand-tagline {
+        font-size: 9px;
+    }
+
+    #phyto-header .brand-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    #phyto-header .header-actions {
+        gap: 7px;
+    }
+
+    #phyto-header .header-icon-button,
+    #phyto-header .menu-button {
+        width: 38px;
+        height: 38px;
+    }
+
+    #phyto-header .sign-in-button {
+        padding: 0 11px;
+        min-height: 38px;
+        font-size: 12px;
+    }
+}
+</style>
+
+<header id="phyto-header">
+    <div class="header-left">
+
+        <button class="menu-button" id="phyto-menu-button"
+                type="button" aria-label="Open navigation menu"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a class="brand" href="#" aria-label="PHYTO-NET home">
+            <svg class="brand-logo" viewBox="0 0 100 100"
+                 xmlns="http://www.w3.org/2000/svg" role="img"
+                 aria-label="PHYTO-NET leaf logo">
+                <path d="M50 88 C49 63 53 36 78 12"
+                      fill="none" stroke="#9abb78" stroke-width="5"
+                      stroke-linecap="round"/>
+                <path d="M51 65 C19 68 8 46 13 23
+                         C39 20 57 34 51 65Z"
+                      fill="#6f9d58"/>
+                <path d="M52 49 C51 21 72 7 94 10
+                         C96 36 79 54 52 49Z"
+                      fill="#a8c987"/>
+                <path d="M24 31 L49 61 M86 17 L54 47"
+                      fill="none" stroke="#d9e8c8"
+                      stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+
+            <div>
+                <div class="brand-name">PHYTO-NET</div>
+                <div class="brand-tagline">
+                    Where Plants Inspire a Smarter, Greener World
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <form class="header-search" id="phyto-search-form">
+        <span class="search-symbol" aria-hidden="true">⌕</span>
+        <input type="search" id="phyto-search-input"
+               placeholder="Search plants, research, knowledge..."
+               aria-label="Search PHYTO-NET">
+    </form>
+
+    <div class="header-actions">
+
+        <button class="header-icon-button" id="phyto-theme-button"
+                type="button" aria-label="Switch colour theme"
+                title="Switch theme">
+            ◐
+        </button>
+
+        <button class="header-icon-button" id="phyto-notification-button"
+                type="button" aria-label="Open notifications"
+                aria-expanded="false" title="Notifications">
+            ♧
+            <span class="notification-dot"></span>
+        </button>
+
+        <button class="sign-in-button" id="phyto-signin-button"
+                type="button">
+            Sign In
+        </button>
+    </div>
+
+    <div class="notification-panel" id="phyto-notification-panel">
+        <h3>Notifications</h3>
+        <p>You are all caught up. New PHYTO-NET updates will appear here.</p>
+    </div>
+</header>
+
+<script>
+(function () {
+    const menuButton = document.getElementById("phyto-menu-button");
+    const themeButton = document.getElementById("phyto-theme-button");
+    const notificationButton =
+        document.getElementById("phyto-notification-button");
+    const notificationPanel =
+        document.getElementById("phyto-notification-panel");
+    const searchForm = document.getElementById("phyto-search-form");
+
+    menuButton.addEventListener("click", function () {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        document.querySelector(".page-container").classList.toggle("menu-open");
+    });
+
+    themeButton.addEventListener("click", function () {
+        const isLight =
+            document.body.getAttribute("data-theme") === "light";
+
+        document.body.setAttribute(
+            "data-theme",
+            isLight ? "dark" : "light"
+        );
+
+        themeButton.textContent = isLight ? "◐" : "☼";
+        themeButton.setAttribute(
+            "aria-label",
+            isLight ? "Switch to light theme" : "Switch to dark theme"
+        );
+    });
+
+    notificationButton.addEventListener("click", function () {
+        const isVisible =
+            notificationPanel.classList.toggle("visible");
+
+        notificationButton.setAttribute(
+            "aria-expanded",
+            String(isVisible)
+        );
+    });
+
+    searchForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        // Search functionality will be connected in a later part.
+    });
+
+    document.addEventListener("click", function (event) {
+        if (
+            !notificationPanel.contains(event.target) &&
+            !notificationButton.contains(event.target)
+        ) {
+            notificationPanel.classList.remove("visible");
+            notificationButton.setAttribute("aria-expanded", "false");
+        }
+    });
+})();
+</script>
