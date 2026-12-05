@@ -932,8 +932,12 @@ body[data-theme="light"] #phyto-sidebar .sidebar-bottom p {
     <main id="phyto-main-content">
         <!-- Part 4: Homepage content will begin here. -->
 
+
 <style>
-/* PHYTO-NET PART 4 — REAL 3D EARTH */
+/* =========================================
+   PHYTO-NET — PART 4
+   REALISTIC ROTATING 3D EARTH
+========================================= */
 
 #phyto-home {
     width: 100%;
@@ -945,8 +949,7 @@ body[data-theme="light"] #phyto-sidebar .sidebar-bottom p {
     gap: 20px;
     overflow: hidden;
     color: #f4f6f3;
-    background: radial-gradient(ellipse at 78% 48%,
-        rgba(30,90,57,.16), transparent 52%);
+    background: radial-gradient(ellipse at 78% 48%, rgba(30,90,57,.16), transparent 52%);
     font-family: Arial, sans-serif;
 }
 
@@ -1043,7 +1046,7 @@ body[data-theme="light"] #phyto-sidebar .sidebar-bottom p {
     letter-spacing: .4px;
 }
 
-/* REAL 3D EARTH AREA */
+/* EARTH DISPLAY */
 
 #phyto-home .hero-visual {
     min-width: 0;
@@ -1061,11 +1064,10 @@ body[data-theme="light"] #phyto-sidebar .sidebar-bottom p {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle,
-        rgba(24,103,160,.15), transparent 67%);
+    background: radial-gradient(circle, rgba(24,103,160,.15), transparent 67%);
 }
 
-#phyto-home #phyto-earth-canvas {
+#phyto-earth-canvas {
     display: block;
     width: 100%;
     height: 100%;
@@ -1090,6 +1092,7 @@ body[data-theme="light"] #phyto-sidebar .sidebar-bottom p {
     height: 57%;
     border-color: rgba(71,151,190,.32);
     transform: rotate(34deg);
+    z-index: 3;
 }
 
 #phyto-home .earth-caption {
@@ -1102,18 +1105,25 @@ body[data-theme="light"] #phyto-sidebar .sidebar-bottom p {
     text-transform: uppercase;
 }
 
-#phyto-earth-error {
+#phyto-earth-fallback {
     display: none;
     position: absolute;
-    z-index: 5;
-    padding: 12px;
-    max-width: 250px;
-    color: #d7e5d6;
-    background: #101713;
-    border: 1px solid #536a50;
-    border-radius: 8px;
-    font-size: 12px;
-    text-align: center;
+    width: 66%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    z-index: 2;
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,.5), transparent 13%),
+        radial-gradient(circle at 35% 35%, #4d9acb, #15517e 65%, #071e38);
+    box-shadow:
+        inset -25px -15px 35px rgba(0,0,0,.65),
+        0 0 35px rgba(52,139,208,.35);
+    animation: phytoFallbackSpin 18s linear infinite;
+}
+
+@keyframes phytoFallbackSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 /* LIGHT THEME */
@@ -1236,13 +1246,10 @@ body[data-theme="light"] #phyto-home .hero-button-secondary {
             <div class="earth-orbit earth-orbit-two"></div>
 
             <canvas id="phyto-earth-canvas"
-                    aria-label="Realistic rotating three-dimensional Earth">
+                    aria-label="Rotating three-dimensional Earth">
             </canvas>
 
-            <div id="phyto-earth-error">
-                The 3D Earth could not load. Please check your internet
-                connection and browser graphics support.
-            </div>
+            <div id="phyto-earth-fallback"></div>
 
         </div>
 
@@ -1254,23 +1261,20 @@ body[data-theme="light"] #phyto-home .hero-button-secondary {
 
 </section>
 
-<!-- Three.js library for the real 3D Earth -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-<script>
-(function () {
+<!-- MODERN THREE.JS MODULE -->
+<script type="module">
+(async function () {
 
     const canvas = document.getElementById("phyto-earth-canvas");
-    const errorMessage = document.getElementById("phyto-earth-error");
+    const fallback = document.getElementById("phyto-earth-fallback");
 
-    if (!canvas || !window.THREE) {
-        if (errorMessage) errorMessage.style.display = "block";
-        return;
-    }
+    if (!canvas) return;
 
     try {
 
-        const THREE = window.THREE;
+        const THREE = await import(
+            "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        );
 
         const scene = new THREE.Scene();
 
@@ -1287,79 +1291,70 @@ body[data-theme="light"] #phyto-home .hero-button-secondary {
         });
 
         renderer.setPixelRatio(
-            Math.min(window.devicePixelRatio, 2)
+            Math.min(window.devicePixelRatio || 1, 2)
         );
 
         renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-        /* Lighting */
-
         const ambientLight = new THREE.AmbientLight(
             0xffffff, 1.15
         );
-
         scene.add(ambientLight);
 
         const sunlight = new THREE.DirectionalLight(
             0xffffff, 2.5
         );
-
         sunlight.position.set(-4, 2, 5);
         scene.add(sunlight);
-
-        /* Earth group */
 
         const earthGroup = new THREE.Group();
         scene.add(earthGroup);
 
-        const sphereGeometry = new THREE.SphereGeometry(
+        const geometry = new THREE.SphereGeometry(
             1, 96, 96
         );
 
-        const textureLoader = new THREE.TextureLoader();
+        const loader = new THREE.TextureLoader();
 
-        const earthTexture =
+        const earthURL =
             "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/textures/planets/earth_atmos_2048.jpg";
 
-        const cloudTexture =
+        const cloudURL =
             "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/textures/planets/earth_clouds_1024.png";
 
-        /* Load the real Earth surface image */
+        /* Earth surface */
 
-        textureLoader.load(
-            earthTexture,
-
+        loader.load(
+            earthURL,
             function (texture) {
 
                 texture.colorSpace = THREE.SRGBColorSpace;
 
-                const earthMaterial = new THREE.MeshPhongMaterial({
+                const material = new THREE.MeshPhongMaterial({
                     map: texture,
                     shininess: 12,
                     specular: new THREE.Color(0x334455)
                 });
 
                 const earth = new THREE.Mesh(
-                    sphereGeometry,
-                    earthMaterial
+                    geometry,
+                    material
                 );
 
                 earthGroup.add(earth);
 
             },
-
             undefined,
-
-            function () {
-                errorMessage.style.display = "block";
+            function (error) {
+                console.error("PHYTO-NET Earth texture error:", error);
+                showFallback();
             }
         );
 
-        /* Add a transparent cloud layer */
+        /* Cloud layer */
 
-        textureLoader.load(
-            cloudTexture,
-
+        loader.load(
+            cloudURL,
             function (texture) {
 
                 texture.colorSpace = THREE.SRGBColorSpace;
@@ -1378,56 +1373,54 @@ body[data-theme="light"] #phyto-home .hero-button-secondary {
 
                 earthGroup.add(clouds);
 
-                clouds.userData.isCloudLayer = true;
-
+            },
+            undefined,
+            function (error) {
+                console.warn("PHYTO-NET cloud texture unavailable:", error);
             }
         );
 
-        /* Blue atmospheric glow */
-
-        const atmosphereMaterial = new THREE.MeshBasicMaterial({
-            color: 0x348bd0,
-            transparent: true,
-            opacity: 0.10,
-            side: THREE.BackSide
-        });
+        /* Blue atmosphere */
 
         const atmosphere = new THREE.Mesh(
             new THREE.SphereGeometry(1.045, 64, 64),
-            atmosphereMaterial
+            new THREE.MeshBasicMaterial({
+                color: 0x348bd0,
+                transparent: true,
+                opacity: 0.10,
+                side: THREE.BackSide
+            })
         );
 
         earthGroup.add(atmosphere);
 
-        /* Stars around the Earth */
+        /* Stars */
 
-        const starGeometry = new THREE.BufferGeometry();
-        const starPositions = [];
+        const positions = [];
 
         for (let i = 0; i < 900; i++) {
-
-            const x = (Math.random() - 0.5) * 12;
-            const y = (Math.random() - 0.5) * 12;
-            const z = (Math.random() - 0.5) * 8;
-
-            starPositions.push(x, y, z);
+            positions.push(
+                (Math.random() - 0.5) * 12,
+                (Math.random() - 0.5) * 12,
+                (Math.random() - 0.5) * 8
+            );
         }
+
+        const starGeometry = new THREE.BufferGeometry();
 
         starGeometry.setAttribute(
             "position",
-            new THREE.Float32BufferAttribute(starPositions, 3)
+            new THREE.Float32BufferAttribute(positions, 3)
         );
-
-        const starMaterial = new THREE.PointsMaterial({
-            color: 0xffffff,
-            size: 0.012,
-            transparent: true,
-            opacity: 0.7
-        });
 
         const stars = new THREE.Points(
             starGeometry,
-            starMaterial
+            new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 0.012,
+                transparent: true,
+                opacity: 0.7
+            })
         );
 
         scene.add(stars);
@@ -1452,14 +1445,13 @@ body[data-theme="light"] #phyto-home .hero-button-secondary {
 
         window.addEventListener("resize", resizeEarth);
 
-        /* Smooth continuous rotation */
+        /* Continuous rotation */
 
         function animateEarth() {
 
             requestAnimationFrame(animateEarth);
 
             earthGroup.rotation.y += 0.0018;
-
             earthGroup.rotation.x = -0.08;
 
             renderer.render(scene, camera);
@@ -1470,8 +1462,18 @@ body[data-theme="light"] #phyto-home .hero-button-secondary {
 
     } catch (error) {
 
-        errorMessage.style.display = "block";
-        console.error("PHYTO-NET Earth error:", error);
+        console.error("PHYTO-NET 3D Earth error:", error);
+        showFallback();
+
+    }
+
+    function showFallback() {
+
+        canvas.style.display = "none";
+
+        if (fallback) {
+            fallback.style.display = "block";
+        }
 
     }
 
