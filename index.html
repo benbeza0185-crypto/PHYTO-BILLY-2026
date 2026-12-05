@@ -1160,7 +1160,164 @@ img {
   }
 
 }
+/* PHYTO-NET PART 9: VIDEO CENTRE STYLING */
 
+#pn9-video-centre {
+    padding: 35px 25px;
+    color: #f4f0df;
+}
+
+.pn9-hero {
+    padding: 45px 35px;
+    border: 1px solid rgba(213,183,106,0.25);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #173d2b, #0b2118);
+    margin-bottom: 30px;
+}
+
+.pn9-eyebrow {
+    color: #d5b76a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.pn9-hero h1 {
+    color: #e2c77f;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 15px 0;
+}
+
+.pn9-hero p,
+.pn9-intro p {
+    color: #bdcbbf;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+.pn9-intro {
+    margin: 30px 0;
+}
+
+.pn9-intro h2,
+.pn9-video-content h2 {
+    color: #e2c77f;
+    font-size: 23px;
+}
+
+.pn9-search {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.pn9-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #526b58;
+    border-radius: 9px;
+    background: #10271e;
+    color: white;
+    outline: none;
+}
+
+.pn9-search button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #d5b76a;
+    color: #14251b;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pn9-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0 35px;
+}
+
+.pn9-categories button {
+    padding: 11px 16px;
+    border: 1px solid rgba(213,183,106,0.35);
+    border-radius: 25px;
+    background: #173527;
+    color: #e4d7ad;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pn9-categories button:hover {
+    background: #d5b76a;
+    color: #14251b;
+}
+
+#pn9VideoStatus {
+    color: #bdcbbf;
+    line-height: 1.7;
+}
+
+.pn9-video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.pn9-video-card {
+    overflow: hidden;
+    border: 1px solid rgba(213,183,106,0.2);
+    border-radius: 13px;
+    background: #132b20;
+}
+
+.pn9-video-card iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.pn9-video-card h3 {
+    padding: 14px 15px;
+    color: #e2c77f;
+    font-size: 16px;
+}
+
+.pn9-video-card p {
+    padding: 0 15px 15px;
+    color: #bdcbbf;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pn9-disclaimer {
+    margin-top: 35px;
+    padding: 17px;
+    border-left: 3px solid #d5b76a;
+    background: rgba(213,183,106,0.07);
+    color: #bdcbbf;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media(max-width:650px) {
+    .pn9-hero {
+        padding: 28px 20px;
+    }
+
+    .pn9-search {
+        flex-direction: column;
+    }
+
+    .pn9-search button {
+        width: 100%;
+    }
+}
+
+/* END PHYTO-NET PART 9 CSS */
 </style>
 </head>
 
