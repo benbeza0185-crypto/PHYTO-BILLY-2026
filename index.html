@@ -1255,7 +1255,7 @@ body[data-theme="light"] #phyto-home .hero-button-secondary {
 </section>
 
 <!-- Three.js library for the real 3D Earth -->
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
 
 <script>
 (function () {
@@ -2155,3 +2155,417 @@ body[data-theme="light"] #phyto-global-network .network-note {
     </div>
 
 </section>
+<style>
+/* =========================================
+   PHYTO-NET — SECTION A, PART 9
+   PHYTO-BILLY-2026 INNOVATION SPOTLIGHT
+========================================= */
+
+#phyto-innovation-spotlight {
+    width: 100%;
+    padding: 25px 3% 65px;
+    color: #f4f6f3;
+    font-family: Arial, sans-serif;
+}
+
+#phyto-innovation-spotlight .innovation-panel {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 35px;
+    padding: 38px;
+    overflow: hidden;
+    border: 1px solid #304336;
+    border-radius: 15px;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(91, 132, 76, .2), transparent 40%),
+        linear-gradient(135deg, #111b14, #080d0a);
+}
+
+#phyto-innovation-spotlight .innovation-label {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: #b5d49d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#phyto-innovation-spotlight h2 {
+    margin: 0 0 15px;
+    color: #f4f6f3;
+    font-size: clamp(24px, 3vw, 35px);
+    line-height: 1.25;
+}
+
+#phyto-innovation-spotlight .innovation-description {
+    margin: 0 0 20px;
+    color: #aab5ab;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+#phyto-innovation-spotlight .innovation-motto {
+    margin: 0 0 24px;
+    padding-left: 14px;
+    border-left: 3px solid #8eae75;
+    color: #c2d7b4;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+#phyto-innovation-spotlight .innovation-button {
+    display: inline-block;
+    padding: 11px 17px;
+    border: 1px solid #718e64;
+    border-radius: 7px;
+    color: #e5f0dc;
+    background: #203324;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+#phyto-innovation-spotlight .innovation-button:hover {
+    background: #304c33;
+}
+
+#phyto-innovation-spotlight .innovation-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 245px;
+    border: 1px solid #293b2e;
+    border-radius: 12px;
+    background:
+        radial-gradient(circle, rgba(88, 132, 74, .2), transparent 65%),
+        #0b120d;
+}
+
+#phyto-innovation-spotlight .innovation-symbol {
+    color: #b5d49d;
+    font-size: 105px;
+    text-shadow: 0 0 35px rgba(146, 190, 118, .25);
+}
+
+#phyto-innovation-spotlight .innovation-caption {
+    margin-top: 15px;
+    color: #9eaa9e;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+/* Light theme */
+
+body[data-theme="light"] #phyto-innovation-spotlight {
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-innovation-spotlight .innovation-panel {
+    background: linear-gradient(135deg, #f5f9f2, #eaf2e7);
+    border-color: #d4e1d0;
+}
+
+body[data-theme="light"] #phyto-innovation-spotlight h2 {
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-innovation-spotlight .innovation-description {
+    color: #596b5c;
+}
+
+body[data-theme="light"] #phyto-innovation-spotlight .innovation-motto,
+body[data-theme="light"] #phyto-innovation-spotlight .innovation-label {
+    color: #426d3d;
+}
+
+body[data-theme="light"] #phyto-innovation-spotlight .innovation-button {
+    color: #315c32;
+    background: #e6efe1;
+    border-color: #b9cdb0;
+}
+
+body[data-theme="light"] #phyto-innovation-spotlight .innovation-visual {
+    background: #edf4e9;
+    border-color: #d5e1d1;
+}
+
+body[data-theme="light"] #phyto-innovation-spotlight .innovation-symbol {
+    color: #426d3d;
+}
+
+body[data-theme="light"] #phyto-innovation-spotlight .innovation-caption {
+    color: #637164;
+}
+
+@media (max-width: 750px) {
+    #phyto-innovation-spotlight .innovation-panel {
+        grid-template-columns: 1fr;
+        padding: 25px 20px;
+    }
+
+    #phyto-innovation-spotlight .innovation-visual {
+        min-height: 190px;
+    }
+
+    #phyto-innovation-spotlight .innovation-symbol {
+        font-size: 80px;
+    }
+}
+</style>
+
+<section id="phyto-innovation-spotlight">
+
+    <div class="innovation-panel">
+
+        <div class="innovation-information">
+
+            <span class="innovation-label">
+                FEATURED INNOVATION · RWANDA
+            </span>
+
+            <h2>PHYTO-BILLY-2026</h2>
+
+            <p class="innovation-description">
+                An educational plant-care innovation project exploring
+                how electronics, automation and botanical knowledge
+                can work together to support healthier plants.
+            </p>
+
+            <p class="innovation-motto">
+                "Smart Care for Healthier Plants, Greener Rwanda."
+            </p>
+
+            <a
+                class="innovation-button"
+                href="#phyto-project-page"
+            >
+                Discover the Project →
+            </a>
+
+        </div>
+
+        <div>
+            <div class="innovation-visual">
+                <div class="innovation-symbol">♧</div>
+            </div>
+
+            <p class="innovation-caption">
+                SCIENCE · TECHNOLOGY · PLANT CARE
+            </p>
+        </div>
+
+    </div>
+
+</section>
+<style>
+/* =========================================
+   PHYTO-NET — SECTION A, PART 10
+   GLOBAL FOOTER
+========================================= */
+
+#phyto-footer {
+    width: 100%;
+    padding: 45px 4% 20px;
+    border-top: 1px solid #29352d;
+    color: #e9eee8;
+    background: #080c09;
+    font-family: Arial, sans-serif;
+}
+
+#phyto-footer .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 35px;
+}
+
+#phyto-footer .footer-brand {
+    margin: 0 0 12px;
+    color: #d9e9d0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#phyto-footer .footer-tagline {
+    margin: 0 0 15px;
+    color: #a9c49b;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+#phyto-footer .footer-description {
+    max-width: 310px;
+    margin: 0;
+    color: #89978b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+#phyto-footer h3 {
+    margin: 4px 0 17px;
+    color: #dce7d7;
+    font-size: 12px;
+    letter-spacing: .5px;
+}
+
+#phyto-footer .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#phyto-footer .footer-links a {
+    width: fit-content;
+    color: #929f93;
+    font-size: 11px;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+#phyto-footer .footer-links a:hover {
+    color: #b5d49d;
+}
+
+#phyto-footer .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 19px;
+    border-top: 1px solid #29352d;
+    color: #788579;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+#phyto-footer .footer-creator {
+    color: #b5d49d;
+    font-weight: 700;
+}
+
+/* Light theme */
+
+body[data-theme="light"] #phyto-footer {
+    background: #f3f7f1;
+    border-color: #d6e1d2;
+    color: #17231a;
+}
+
+body[data-theme="light"] #phyto-footer .footer-brand,
+body[data-theme="light"] #phyto-footer h3 {
+    color: #203a25;
+}
+
+body[data-theme="light"] #phyto-footer .footer-tagline,
+body[data-theme="light"] #phyto-footer .footer-creator {
+    color: #426d3d;
+}
+
+body[data-theme="light"] #phyto-footer .footer-description,
+body[data-theme="light"] #phyto-footer .footer-links a,
+body[data-theme="light"] #phyto-footer .footer-bottom {
+    color: #637164;
+}
+
+body[data-theme="light"] #phyto-footer .footer-links a:hover {
+    color: #315c32;
+}
+
+body[data-theme="light"] #phyto-footer .footer-bottom {
+    border-color: #d6e1d2;
+}
+
+@media (max-width: 850px) {
+    #phyto-footer .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    #phyto-footer .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    #phyto-footer .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+
+<footer id="phyto-footer">
+
+    <div class="footer-grid">
+
+        <div>
+            <div class="footer-brand">🌿 PHYTO-NET</div>
+
+            <p class="footer-tagline">
+                Where Plants Inspire a Smarter, Greener World.
+            </p>
+
+            <p class="footer-description">
+                A developing global plant intelligence and research
+                platform connecting botanical knowledge, scientific
+                discovery, education and innovation.
+            </p>
+        </div>
+
+        <div>
+            <h3>EXPLORE</h3>
+
+            <div class="footer-links">
+                <a href="#phyto-home">Home</a>
+                <a href="#phyto-plant-explorer">Plant Explorer</a>
+                <a href="#phyto-research-studio">Research Studio</a>
+                <a href="#phyto-biodiversity">Biodiversity</a>
+            </div>
+        </div>
+
+        <div>
+            <h3>KNOWLEDGE</h3>
+
+            <div class="footer-links">
+                <a href="#phyto-plant-health">Plant Health</a>
+                <a href="#phyto-articles">Articles</a>
+                <a href="#phyto-learning-videos">Learning Videos</a>
+                <a href="#phyto-plant-ai">Plant AI</a>
+            </div>
+        </div>
+
+        <div>
+            <h3>PHYTO-NET</h3>
+
+            <div class="footer-links">
+                <a href="#phyto-about">About the Platform</a>
+                <a href="#phyto-project-page">PHYTO-BILLY-2026</a>
+                <a href="#phyto-settings">Settings</a>
+                <a href="#phyto-contact">Contact</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 PHYTO-NET. All rights reserved.
+        </span>
+
+        <span class="footer-creator">
+            Created by: Beza Ben Billy
+        </span>
+
+        <span>
+            Together for a Greener Future 🌍
+        </span>
+
+    </div>
+
+</footer>
