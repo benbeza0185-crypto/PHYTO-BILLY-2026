@@ -733,377 +733,1098 @@ img {
   <!-- MAIN PAGE CONTENT WILL BE ADDED IN THE NEXT PART -->
   <main class="main-content">
 
+
+<!-- ==============================================
+     PHYTO-NET — PART 3
+     COMPLETE CINEMATIC HOMEPAGE
+================================================ -->
+
 <style>
-/* =========================================
-   PART 3 — CINEMATIC HERO
-========================================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
-.hero-section {
-  position: relative;
-  min-height: 690px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  padding: 75px 6%;
-  isolation: isolate;
-  background:
-    linear-gradient(90deg,
-      rgba(2,13,8,.98) 0%,
-      rgba(3,20,12,.91) 42%,
-      rgba(3,20,12,.35) 100%),
-    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=90")
-    center/cover no-repeat;
-}
+.phyto-home {
+    --ph-green: #8cff00;
+    --ph-lime: #b7ff25;
+    --ph-gold: #ffd52a;
+    --ph-white: #ffffff;
+    --ph-muted: #c6d2c4;
+    --ph-panel: rgba(3, 17, 12, .91);
+    --ph-border: rgba(160, 255, 90, .42);
 
-.hero-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 78% 43%,rgba(75,255,122,.19),transparent 35%),
-    linear-gradient(0deg,#03140d 0%,transparent 30%,rgba(0,0,0,.08) 100%);
-}
-
-.hero-section::after {
-  content: "";
-  position: absolute;
-  width: 430px;
-  height: 430px;
-  right: 5%;
-  top: 15%;
-  border: 1px solid rgba(101,255,121,.16);
-  border-radius: 50%;
-  box-shadow:
-    0 0 60px rgba(101,255,121,.08),
-    inset 0 0 60px rgba(101,255,121,.05);
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  width: min(680px, 100%);
-}
-
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  padding: 9px 15px;
-  border: 1px solid rgba(101,255,121,.28);
-  border-radius: 30px;
-  background: rgba(4,29,16,.65);
-  color: var(--green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  backdrop-filter: blur(10px);
-}
-
-.hero-eyebrow span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 12px var(--green);
-}
-
-.hero-title {
-  max-width: 690px;
-  margin-top: 30px;
-  color: #f5fff7;
-  font-family: "Playfair Display",serif;
-  font-size: clamp(42px,5.7vw,76px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -1.8px;
-}
-
-.hero-title span {
-  color: var(--green);
-  text-shadow: 0 0 35px rgba(101,255,121,.22);
-}
-
-.hero-description {
-  max-width: 540px;
-  margin-top: 23px;
-  color: #c2d7c8;
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 30px;
-}
-
-.hero-primary-button,
-.hero-secondary-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 13px 23px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .3s ease;
-}
-
-.hero-primary-button {
-  border: 1px solid var(--green);
-  background: var(--green);
-  color: #03140d;
-  box-shadow: 0 0 24px rgba(101,255,121,.18);
-}
-
-.hero-primary-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 35px rgba(101,255,121,.36);
-}
-
-.hero-secondary-button {
-  border: 1px solid rgba(224,255,231,.35);
-  background: rgba(255,255,255,.05);
-  color: var(--white);
-}
-
-.hero-secondary-button:hover {
-  border-color: var(--green);
-  color: var(--green);
-  background: rgba(101,255,121,.08);
-}
-
-.hero-trust-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px;
-  margin-top: 35px;
-  color: #9bb5a3;
-  font-size: 10px;
-  letter-spacing: .5px;
-}
-
-.hero-trust-line span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.hero-trust-line b {
-  color: var(--gold);
-  font-weight: 600;
-}
-
-.hero-visual {
-  position: absolute;
-  z-index: 1;
-  right: 5%;
-  top: 50%;
-  width: min(390px,34%);
-  aspect-ratio: 1;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-
-.hero-orbit {
-  position: absolute;
-  inset: 7%;
-  border: 1px solid rgba(101,255,121,.35);
-  border-radius: 50%;
-  box-shadow: 0 0 40px rgba(101,255,121,.1);
-  animation: heroOrbit 22s linear infinite;
-}
-
-.hero-orbit::before,
-.hero-orbit::after {
-  content: "";
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 16px var(--green);
-}
-
-.hero-orbit::before {
-  top: 12%;
-  left: 18%;
-}
-
-.hero-orbit::after {
-  bottom: 15%;
-  right: 14%;
-  background: var(--gold);
-  box-shadow: 0 0 16px var(--gold);
-}
-
-.hero-visual-core {
-  position: relative;
-  width: 70%;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(101,255,121,.32);
-  border-radius: 50%;
-  background: radial-gradient(circle,
-    rgba(45,160,78,.23),
-    rgba(4,27,15,.35) 65%,
-    transparent 70%);
-  box-shadow: 0 0 70px rgba(45,255,103,.12);
-}
-
-.hero-visual-core img {
-  width: 75%;
-  height: 75%;
-  object-fit: cover;
-  border-radius: 50%;
-  opacity: .86;
-  filter: saturate(1.15) brightness(.82);
-  border: 2px solid rgba(101,255,121,.32);
-  box-shadow: 0 0 35px rgba(101,255,121,.2);
-}
-
-.hero-floating-label {
-  position: absolute;
-  right: -7%;
-  bottom: 18%;
-  padding: 13px 17px;
-  border: 1px solid rgba(101,255,121,.3);
-  border-radius: 12px;
-  background: rgba(2,20,11,.88);
-  color: var(--white);
-  font-size: 10px;
-  line-height: 1.6;
-  box-shadow: 0 10px 35px rgba(0,0,0,.3);
-  backdrop-filter: blur(12px);
-}
-
-.hero-floating-label strong {
-  display: block;
-  color: var(--green);
-  font-size: 12px;
-}
-
-@keyframes heroOrbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@media(max-width:1000px) {
-  .hero-visual {
-    right: 1%;
-    width: 34%;
-    opacity: .55;
-  }
-
-  .hero-section {
-    padding-left: 5%;
-  }
-}
-
-@media(max-width:700px) {
-  .hero-section {
-    min-height: 680px;
-    padding: 65px 7% 75px;
-    background-position: 58% center;
-  }
-
-  .hero-section::after,
-  .hero-visual {
-    display: none;
-  }
-
-  .hero-content {
     width: 100%;
-  }
+    color: var(--ph-white);
+    font-family: 'DM Sans', sans-serif;
+    background: #020905;
+    overflow: hidden;
+}
 
-  .hero-title {
-    font-size: clamp(40px,11vw,60px);
-  }
+/* HERO */
 
-  .hero-description {
+.ph-hero {
+    position: relative;
+    min-height: 570px;
+    padding: 48px 3.5% 25px;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    background:
+        linear-gradient(90deg,
+            rgba(0, 7, 4, .97) 0%,
+            rgba(0, 10, 5, .91) 34%,
+            rgba(0, 10, 5, .35) 75%,
+            rgba(0, 8, 4, .22) 100%),
+        url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=90')
+        center/cover no-repeat;
+}
+
+.ph-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 66% 42%, rgba(0, 220, 255, .14), transparent 34%),
+        linear-gradient(0deg, #020905 0%, transparent 35%);
+}
+
+.ph-hero-content {
+    width: 54%;
+    max-width: 720px;
+    position: relative;
+    z-index: 5;
+}
+
+.ph-brand-word {
+    font-size: clamp(42px, 6vw, 82px);
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -4px;
+    line-height: .95;
+    text-shadow: 0 5px 25px #000;
+}
+
+.ph-brand-word span {
+    color: var(--ph-green);
+}
+
+.ph-brand-subtitle {
+    color: #fff4bd;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(19px, 2.4vw, 31px);
+    font-style: italic;
+    margin-top: 12px;
+}
+
+.ph-hero-slogan {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 3.3vw, 43px);
+    font-weight: 700;
+    margin-top: 2px;
+    line-height: 1.15;
+}
+
+.ph-hero-slogan span {
+    color: var(--ph-green);
+}
+
+.ph-hero-description {
+    color: #e0e9df;
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 520px;
+    margin-top: 15px;
+}
+
+.ph-main-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 20px;
+    padding: 12px 22px;
+    color: #111;
+    background: linear-gradient(120deg, #fff34c, #baff00);
+    border: 1px solid #fff34c;
+    border-radius: 30px;
+    text-decoration: none;
     font-size: 13px;
-  }
+    font-weight: 800;
+    box-shadow: 0 0 25px rgba(180, 255, 0, .3);
+    transition: .25s;
+}
 
-  .hero-trust-line {
+.ph-main-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px rgba(180, 255, 0, .55);
+}
+
+/* HERO VISUALS */
+
+.ph-hero-earth {
+    position: absolute;
+    z-index: 1;
+    width: min(36vw, 470px);
+    aspect-ratio: 1;
+    right: 15%;
+    top: 4%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(75, 210, 255, .7);
+    box-shadow:
+        0 0 25px #16aaff,
+        0 0 85px rgba(0, 140, 255, .45);
+}
+
+.ph-hero-earth img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ph-scientist-visual {
+    position: absolute;
+    z-index: 3;
+    right: 31%;
+    bottom: 0;
+    width: min(26vw, 340px);
+    height: 82%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.ph-scientist-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 160px 160px 0 0;
+    opacity: .93;
+    mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+}
+
+.ph-hologram {
+    position: absolute;
+    z-index: 4;
+    right: 23%;
+    bottom: 18%;
+    width: 155px;
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    color: #a6ff20;
+    text-shadow:
+        0 0 12px #9cff00,
+        0 0 35px #00ffcc;
+    filter: drop-shadow(0 0 15px #00ff8c);
+}
+
+.ph-hologram::before {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 70px;
+    border: 2px solid #00ffad;
+    border-radius: 50%;
+    transform: rotate(-17deg);
+    box-shadow: 0 0 20px #00ffad;
+}
+
+.ph-hero-quote {
+    position: absolute;
+    z-index: 5;
+    right: 2%;
+    top: 15%;
+    width: 180px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.5;
+    text-shadow: 0 2px 10px #000;
+}
+
+/* SEARCH PANEL */
+
+.ph-search-panel {
+    position: relative;
+    z-index: 8;
+    width: min(760px, 76%);
+    margin-top: 18px;
+    padding: 10px;
+    border: 1px solid rgba(170, 255, 200, .6);
+    border-radius: 18px;
+    background: rgba(0, 12, 8, .91);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 25px rgba(0, 200, 100, .18);
+}
+
+.ph-search-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+.ph-search-tab {
+    flex: 1;
+    min-width: 105px;
+    padding: 10px 8px;
+    color: #e7eee8;
+    background: transparent;
+    border: 0;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ph-search-tab.active {
+    color: #102000;
+    background: linear-gradient(120deg, #d8ff5c, #6dff00);
+    box-shadow: 0 0 16px rgba(120, 255, 0, .45);
+}
+
+.ph-search-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px;
+    border: 1px solid #51665a;
+    border-radius: 30px;
+    background: rgba(0, 0, 0, .6);
+}
+
+.ph-search-symbol {
+    padding-left: 12px;
+    font-size: 20px;
+    color: #ddd;
+}
+
+.ph-search-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 5px;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-size: 13px;
+}
+
+.ph-search-row input::placeholder {
+    color: #b7c0b9;
+}
+
+.ph-search-submit {
+    padding: 11px 23px;
+    border: 0;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #e7ff71, #76ff00);
+    color: #071500;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(125, 255, 0, .35);
+}
+
+.ph-search-submit:hover {
+    filter: brightness(1.12);
+}
+
+.ph-search-hint {
+    color: #9aa99e;
+    font-size: 10px;
+    padding: 7px 8px 0;
+}
+
+/* FEATURE SHORTCUTS */
+
+.ph-feature-grid {
+    position: relative;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+    padding: 0 2.5%;
+    margin-top: -1px;
+}
+
+.ph-feature-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 90px;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(145deg, rgba(9, 30, 18, .97), rgba(0, 5, 3, .97));
+    border: 1px solid rgba(160, 255, 90, .52);
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .4);
+    transition: .25s;
+}
+
+.ph-feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #c5ff28;
+    box-shadow: 0 0 23px rgba(140, 255, 0, .24);
+}
+
+.ph-feature-icon {
+    font-size: 31px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(140, 255, 0, .4));
+}
+
+.ph-feature-card strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.ph-feature-card small {
+    display: block;
+    color: #c3d0c4;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+/* DASHBOARD PANELS */
+
+.ph-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1.12fr 1.08fr;
+    gap: 13px;
+    padding: 18px 2.5% 24px;
+}
+
+.ph-dashboard-card {
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--ph-border);
+    border-radius: 19px;
+    background: linear-gradient(145deg, #102718, #020805 72%);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .4);
+}
+
+.ph-dashboard-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #aaff00, transparent);
+}
+
+.ph-card-heading {
+    padding: 15px 16px 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.ph-card-heading span {
+    color: var(--ph-gold);
+    font-size: 20px;
+}
+
+.ph-biodiversity-content {
+    display: grid;
+    grid-template-columns: 1.35fr .8fr;
+    gap: 10px;
+    padding: 5px 13px 14px;
+}
+
+.ph-map-image {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid rgba(130, 255, 70, .3);
+}
+
+.ph-stats {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 8px;
+}
+
+.ph-stat {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ph-stat-icon {
+    color: var(--ph-green);
+    font-size: 23px;
+}
+
+.ph-stat strong {
+    display: block;
+    font-size: 17px;
+}
+
+.ph-stat small {
+    color: #bdc9bd;
+    font-size: 9px;
+}
+
+.ph-card-link {
+    display: inline-block;
+    margin: 0 13px 14px;
+    padding: 7px 13px;
+    border: 1px solid #a5ff00;
+    border-radius: 20px;
+    color: #e4ff91;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* INNOVATION */
+
+.ph-innovation-card {
+    border-color: #e9c72b;
+    background: linear-gradient(145deg, #332d0c, #070a05 75%);
+    box-shadow: 0 0 20px rgba(255, 207, 0, .12);
+}
+
+.ph-innovation-card::before {
+    background: linear-gradient(90deg, transparent, #ffe33d, transparent);
+}
+
+.ph-innovation-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    align-items: center;
+    padding: 5px 14px 16px;
+}
+
+.ph-innovation-image {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 214, 40, .4);
+}
+
+.ph-innovation-copy h3 {
+    color: #ffdf3c;
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.ph-innovation-copy p {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #f0f0e5;
+    margin: 6px 0;
+}
+
+.ph-gold-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    color: #201900;
+    background: linear-gradient(120deg, #fff28b, #e8b800);
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* FEATURED PLANT */
+
+.ph-featured-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
-  }
+    padding: 5px 13px 15px;
+}
+
+.ph-featured-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 11px;
+    border: 1px solid rgba(150, 255, 70, .3);
+}
+
+.ph-featured-copy h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin: 3px 0;
+}
+
+.ph-featured-copy em {
+    color: #c1c1c1;
+    font-size: 11px;
+}
+
+.ph-plant-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 12px 0;
+}
+
+.ph-plant-tags span {
+    padding: 5px 8px;
+    border-radius: 15px;
+    color: #102000;
+    background: #aaff37;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.ph-featured-copy p {
+    color: #d3ddd3;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.ph-featured-copy a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #d8ff6d;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:1100px) {
+    .ph-feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ph-dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ph-featured-card {
+        grid-column: span 2;
+    }
+}
+
+@media(max-width:760px) {
+    .ph-hero {
+        min-height: 690px;
+        padding: 45px 6%;
+        align-items: flex-start;
+    }
+
+    .ph-hero-content {
+        width: 100%;
+    }
+
+    .ph-hero-earth {
+        width: 220px;
+        right: -30px;
+        top: auto;
+        bottom: 10px;
+        opacity: .45;
+    }
+
+    .ph-scientist-visual {
+        width: 180px;
+        height: 230px;
+        right: 8%;
+        opacity: .55;
+    }
+
+    .ph-hologram {
+        right: 4%;
+        bottom: 13%;
+        font-size: 65px;
+    }
+
+    .ph-hero-quote {
+        display: none;
+    }
+
+    .ph-search-panel {
+        width: 100%;
+    }
+
+    .ph-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 12px 4%;
+    }
+
+    .ph-dashboard-grid {
+        grid-template-columns: 1fr;
+        padding: 12px 4%;
+    }
+
+    .ph-featured-card {
+        grid-column: auto;
+    }
+}
+
+@media(max-width:420px) {
+    .ph-brand-word {
+        font-size: 43px;
+    }
+
+    .ph-search-tab {
+        min-width: 80px;
+        font-size: 10px;
+    }
+
+    .ph-feature-card {
+        min-height: 80px;
+        padding: 8px;
+    }
+
+    .ph-feature-icon {
+        font-size: 24px;
+    }
+
+    .ph-feature-card strong {
+        font-size: 10px;
+    }
 }
 </style>
 
-<!-- CINEMATIC HOMEPAGE HERO -->
-<section class="hero-section" id="home">
+<div class="phyto-home">
 
-  <div class="hero-content">
+    <!-- HERO -->
+    <section class="ph-hero" id="home">
 
-    <div class="hero-eyebrow">
-      <span></span>
-      A New Era of Botanical Intelligence
-    </div>
+        <div class="ph-hero-content">
 
-    <h1 class="hero-title">
-      Discover the
-      <span>Intelligence</span>
-      of the Plant Kingdom.
-    </h1>
+            <div class="ph-brand-word">
+                PHYTO<span>-NET</span>
+            </div>
 
-    <p class="hero-description">
-      Explore the extraordinary world of plants through botanical
-      science, global biodiversity, scientific research and
-      intelligent discovery. One connected knowledge network
-      for a greener future.
-    </p>
+            <div class="ph-brand-subtitle">
+                Discover. Research. Innovate.
+            </div>
 
-    <div class="hero-actions">
-      <a href="#explore" class="hero-primary-button">
-        Explore the Plant Kingdom <span>→</span>
-      </a>
+            <h1 class="ph-hero-slogan">
+                For a <span>Greener</span> Tomorrow.
+            </h1>
 
-      <a href="#research" class="hero-secondary-button">
-        Discover Research <span>↗</span>
-      </a>
-    </div>
+            <p class="ph-hero-description">
+                The global plant intelligence platform, uniting
+                botanical knowledge, scientific research,
+                biodiversity and innovation for a healthier planet.
+            </p>
 
-    <div class="hero-trust-line">
-      <span><b>01</b> Botanical Knowledge</span>
-      <span><b>02</b> Scientific Discovery</span>
-      <span><b>03</b> Global Innovation</span>
-    </div>
+            <a href="#plant-explorer" class="ph-main-cta">
+                Explore the Plant Kingdom <span>➜</span>
+            </a>
 
-  </div>
+            <!-- SEARCH -->
+            <div class="ph-search-panel">
 
-  <!-- HOLOGRAPHIC-STYLE VISUAL -->
-  <div class="hero-visual">
+                <div class="ph-search-tabs">
+                    <button class="ph-search-tab active"
+                            type="button" data-mode="plant">
+                        🍃 Search Plants
+                    </button>
 
-    <div class="hero-orbit"></div>
+                    <button class="ph-search-tab"
+                            type="button" data-mode="question">
+                        ▤ Ask a Question
+                    </button>
 
-    <div class="hero-visual-core">
-      <img
-        src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=800&q=85"
-        alt="Earth-inspired natural environment"
-      >
-    </div>
+                    <button class="ph-search-tab"
+                            type="button" data-mode="image">
+                        ▧ Upload an Image
+                    </button>
+                </div>
 
-    <div class="hero-floating-label">
-      <strong>PHYTO-NET</strong>
-      Connecting plant knowledge
-      across the world
-    </div>
+                <div class="ph-search-row">
+                    <span class="ph-search-symbol">⌕</span>
 
-  </div>
+                    <input id="phHomeSearch"
+                           type="text"
+                           placeholder="Search for any plant... (e.g. Tomato, Aloe vera, Rose)">
 
-</section>
+                    <button class="ph-search-submit"
+                            id="phHomeSearchButton"
+                            type="button">
+                        Search ➜
+                    </button>
+                </div>
 
-<style>
+                <div class="ph-search-hint" id="phSearchHint">
+                    Search using a common name or scientific name.
+                </div>
+
+                <input id="phHomeImageInput"
+                       type="file"
+                       accept="image/*"
+                       hidden>
+
+            </div>
+
+        </div>
+
+        <!-- EARTH VISUAL -->
+        <div class="ph-hero-earth">
+            <img
+                src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1000&q=90"
+                alt="Planet Earth viewed from space"
+                onerror="this.style.display='none'">
+        </div>
+
+        <!-- SCIENCE VISUAL -->
+        <div class="ph-scientist-visual">
+            <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85"
+                alt="Illustrative human science portrait"
+                onerror="this.style.display='none'">
+        </div>
+
+        <!-- HOLOGRAPHIC PLANT -->
+        <div class="ph-hologram" aria-hidden="true">
+            🌱
+        </div>
+
+        <div class="ph-hero-quote">
+            Plants for People.<br>
+            Science for a Better World.
+            <br><br>
+            — PHYTO-NET
+        </div>
+
+    </section>
+
+    <!-- SIX MAIN FEATURES -->
+    <section class="ph-feature-grid">
+
+        <a href="#plant-explorer" class="ph-feature-card">
+            <span class="ph-feature-icon">🍃</span>
+            <span>
+                <strong>Plant Encyclopedia</strong>
+                <small>Explore plant species and scientific knowledge</small>
+            </span>
+        </a>
+
+        <a href="#research-image-library" class="ph-feature-card">
+            <span class="ph-feature-icon">⚗️</span>
+            <span>
+                <strong>Research Hub</strong>
+                <small>Discover scientific studies and findings</small>
+            </span>
+        </a>
+
+        <a href="#biodiversity" class="ph-feature-card">
+            <span class="ph-feature-icon">🌐</span>
+            <span>
+                <strong>Biodiversity Explorer</strong>
+                <small>Explore plant life across the globe</small>
+            </span>
+        </a>
+
+        <a href="#phyto-project" class="ph-feature-card">
+            <span class="ph-feature-icon">💡</span>
+            <span>
+                <strong>Innovation Center</strong>
+                <small>Discover ideas and new solutions</small>
+            </span>
+        </a>
+
+        <a href="#plant-explorer" class="ph-feature-card">
+            <span class="ph-feature-icon">✚</span>
+            <span>
+                <strong>Plant Doctor</strong>
+                <small>Learn about plant health and diseases</small>
+            </span>
+        </a>
+
+        <a href="#learning" class="ph-feature-card">
+            <span class="ph-feature-icon">🎓</span>
+            <span>
+                <strong>Learning Center</strong>
+                <small>Study, learn and grow your knowledge</small>
+            </span>
+        </a>
+
+    </section>
+
+    <!-- THREE MAIN DASHBOARD PANELS -->
+    <section class="ph-dashboard-grid">
+
+        <!-- BIODIVERSITY -->
+        <article class="ph-dashboard-card" id="biodiversity">
+
+            <div class="ph-card-heading">
+                <span>▥</span>
+                Global Plant Biodiversity
+            </div>
+
+            <div class="ph-biodiversity-content">
+
+                <img class="ph-map-image"
+                     src="https://images.unsplash.com/photo-1524666041070-9b876833c5f3?auto=format&fit=crop&w=800&q=85"
+                     alt="World map visualization"
+                     onerror="this.style.display='none'">
+
+                <div class="ph-stats">
+
+                    <div class="ph-stat">
+                        <span class="ph-stat-icon">🍃</span>
+                        <span>
+                            <strong>Global</strong>
+                            <small>Plant diversity</small>
+                        </span>
+                    </div>
+
+                    <div class="ph-stat">
+                        <span class="ph-stat-icon">◎</span>
+                        <span>
+                            <strong>Worldwide</strong>
+                            <small>Plant distribution</small>
+                        </span>
+                    </div>
+
+                    <div class="ph-stat">
+                        <span class="ph-stat-icon">▤</span>
+                        <span>
+                            <strong>Research</strong>
+                            <small>Scientific records</small>
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a href="#plant-explorer" class="ph-card-link">
+                Explore the World →
+            </a>
+
+        </article>
+
+        <!-- PHYTO-BILLY INNOVATION -->
+        <article class="ph-dashboard-card ph-innovation-card"
+                 id="phyto-project">
+
+            <div class="ph-card-heading">
+                <span>★</span>
+                Innovation Spotlight
+            </div>
+
+            <div class="ph-innovation-content">
+
+                <img class="ph-innovation-image"
+                     src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=85"
+                     alt="Green natural environment"
+                     onerror="this.style.display='none'">
+
+                <div class="ph-innovation-copy">
+
+                    <h3>PHYTO-BILLY-2026 🏆</h3>
+
+                    <p>
+                        <strong>Smart Care for Healthier Plants,
+                        Greener Rwanda.</strong>
+                    </p>
+
+                    <p>
+                        An autonomous plant-care innovation
+                        exploring intelligent irrigation and
+                        selective plant treatment.
+                    </p>
+
+                    <a href="#about" class="ph-gold-link">
+                        View Project →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- FEATURED PLANT -->
+        <article class="ph-dashboard-card ph-featured-card">
+
+            <div class="ph-card-heading">
+                <span>▥</span>
+                Featured Plant of the Day
+            </div>
+
+            <div class="ph-featured-content">
+
+                <img class="ph-featured-image"
+                     src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=800&q=85"
+                     alt="Green botanical plant"
+                     onerror="this.style.display='none'">
+
+                <div class="ph-featured-copy">
+
+                    <h3>Passion Flower</h3>
+
+                    <em>Passiflora caerulea</em>
+
+                    <div class="ph-plant-tags">
+                        <span>Botanical</span>
+                        <span>Flowering</span>
+                        <span>Research</span>
+                    </div>
+
+                    <p>
+                        Discover its botanical characteristics,
+                        natural distribution, ecology and
+                        scientific importance.
+                    </p>
+
+                    <a href="#plant-explorer">
+                        Explore plant information →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</div>
+
+<script>
+(function () {
+
+    const home = document.querySelector(".phyto-home");
+    if (!home || home.dataset.initialized) return;
+    home.dataset.initialized = "true";
+
+    const tabs = home.querySelectorAll(".ph-search-tab");
+    const input = home.querySelector("#phHomeSearch");
+    const hint = home.querySelector("#phSearchHint");
+    const searchButton = home.querySelector("#phHomeSearchButton");
+    const imageInput = home.querySelector("#phHomeImageInput");
+
+    let selectedMode = "plant";
+
+    const modes = {
+        plant: {
+            placeholder: "Search for any plant... (e.g. Tomato, Aloe vera, Rose)",
+            hint: "Search using a common name or scientific name.",
+            button: "Search"
+        },
+        question: {
+            placeholder: "Ask a botanical research question...",
+            hint: "Explore plant science, ecology, biodiversity and agriculture.",
+            button: "Ask"
+        },
+        image: {
+            placeholder: "Choose a plant image to explore...",
+            hint: "Image selection is available. Automated identification requires a connected recognition model.",
+            button: "Choose Image"
+        }
+    };
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+            selectedMode = tab.dataset.mode;
+
+            tabs.forEach(function (item) {
+                item.classList.toggle("active", item === tab);
+            });
+
+            input.placeholder = modes[selectedMode].placeholder;
+            hint.textContent = modes[selectedMode].hint;
+            searchButton.textContent = modes[selectedMode].button;
+        });
+    });
+
+    searchButton.addEventListener("click", function () {
+
+        if (selectedMode === "image") {
+            imageInput.click();
+            return;
+        }
+
+        const query = input.value.trim();
+
+        if (!query) {
+            hint.textContent = "Please enter a plant name or question first.";
+            input.focus();
+            return;
+        }
+
+        if (selectedMode === "plant") {
+            const destination = document.querySelector(
+                "#plant-explorer"
+            );
+
+            if (destination) {
+                const targetInput = destination.querySelector(
+                    'input[type="search"], input[type="text"]'
+                );
+
+                if (targetInput) {
+                    targetInput.value = query;
+                    targetInput.dispatchEvent(
+                        new Event("input", { bubbles: true })
+                    );
+                }
+
+                destination.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            } else {
+                hint.textContent =
+                    "The Plant Explorer section is not available yet.";
+            }
+
+        } else if (selectedMode === "question") {
+            const destination = document.querySelector(
+                "#research-image-library"
+            );
+
+            if (destination) {
+                destination.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+                const researchInput = destination.querySelector(
+                    'input[type="search"]'
+                );
+
+                if (researchInput) {
+                    researchInput.value = query;
+                }
+            } else {
+                hint.textContent =
+                    "The Research section is not available yet.";
+            }
+        }
+    });
+
+    imageInput.addEventListener("change", function () {
+        if (imageInput.files && imageInput.files[0]) {
+            hint.textContent =
+                "Image selected: " + imageInput.files[0].name +
+                ". Automated plant recognition is not connected yet.";
+        }
+    });
+
+})();
+</script>
+
+<!-- PART 3 ENDS HERE.
+     DO NOT CLOSE THE OUTER MAIN, BODY OR HTML YET. -->
+  <style>
 /* =========================================================
    PHYTO-NET PART 4 — GLOBAL BOTANICAL INTELLIGENCE CENTRE
 ========================================================= */
