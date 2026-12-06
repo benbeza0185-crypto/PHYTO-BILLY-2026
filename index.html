@@ -1,109 +1,1085 @@
-                                 random.randint(8, 13),
-                                 random.uniform(0.45, 0.85))
 
-# Taller specimen palms at the rear corners.
-make_palm((-7.1, 3.4, 0.35), 3.8, 1.5)
-make_palm((7.1, 3.4, 0.35), 3.6, 1.4)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b2418">
+<title>PHYTO-NET | Global Plant Knowledge Network</title>
+<meta name="description" content="Explore plant biodiversity, botanical research, plant health and innovation with PHYTO-NET.">
 
-# Small ivory flower clusters as subtle accents.
-for _ in range(32):
-    x = random.choice([-5.4, 5.4]) + random.uniform(-2.0, 2.0)
-    y = random.choice([-3.2, 1.2]) + random.uniform(-1.1, 1.1)
-    z = random.uniform(1.0, 2.1)
-    uv_sphere("Small ivory flower", (x, y, z), (0.07, 0.07, 0.07),
-              flower_mat, 10, 6)
+<style>
+:root {
+  --forest:#0b2418;
+  --forest2:#103c2b;
+  --forest3:#174b35;
+  --green:#286b49;
+  --gold:#c6a45b;
+  --gold-light:#e3cc8c;
+  --cream:#f5f3e9;
+  --white:#ffffff;
+  --muted:#aab9ad;
+  --panel:#122f21;
+  --border:rgba(220,198,135,.22);
+  --shadow:0 18px 55px rgba(0,0,0,.28);
+}
 
-# -------------------- REFLECTIVE WATER FEATURE --------------------
-# Shallow pool outside the front of the greenhouse.
-cube_obj("Water basin stone rim", (0, -8.0, 0.02), (9.0, 3.2, 0.32),
-         stone_mat, 0.18)
-cube_obj("Reflective water surface", (0, -8.0, 0.205), (8.55, 2.75, 0.035),
-         water_mat, 0.08)
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--forest);
+  color:var(--cream);
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  line-height:1.6;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.hidden{display:none!important}
 
-# Decorative stepping stones beside the pool.
-for i in range(7):
-    x = -4.6 + i * 1.5
-    y = -5.95 + math.sin(i * 0.8) * 0.18
-    stone = uv_sphere("Garden stepping stone", (x, y, 0.17),
-                      (0.48, 0.32, 0.10), stone_mat, 16, 8)
+/* HEADER */
+.topbar{
+  position:sticky;top:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 4.5%;
+  background:rgba(8,29,19,.94);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:43px;height:43px;border:1px solid var(--gold);
+  border-radius:50%;display:grid;place-items:center;
+  color:var(--gold-light);font-size:22px;
+}
+.brand-name{font-family:Georgia,serif;font-size:22px;letter-spacing:2px}
+.brand-sub{font-size:9px;letter-spacing:2px;color:var(--gold)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{
+  border:1px solid var(--border);background:transparent;color:var(--cream);
+  width:42px;height:42px;border-radius:10px;font-size:20px;
+}
+.signin-btn,.gold-btn{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#172519;border:0;border-radius:7px;padding:11px 20px;
+  font-weight:700;
+}
+.menu-btn{font-size:24px}
 
-# -------------------- LIGHTING AND WORLD --------------------
-world = bpy.data.worlds.new("PHYTO-NET natural sky") if not bpy.data.worlds else bpy.data.worlds[0]
-scene.world = world
-world.use_nodes = True
-background = world.node_tree.nodes.get("Background")
-background.inputs["Color"].default_value = (0.20, 0.29, 0.34, 1)
-background.inputs["Strength"].default_value = 0.38
+/* SIDE MENU */
+.side-menu{
+  position:fixed;z-index:1200;left:0;top:0;bottom:0;width:290px;
+  padding:28px 20px;background:#091d13;
+  border-right:1px solid var(--border);
+  transform:translateX(-105%);transition:.3s ease;
+  overflow-y:auto;box-shadow:var(--shadow);
+}
+.side-menu.open{transform:translateX(0)}
+.menu-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.menu-links{display:grid;gap:6px}
+.menu-links button{
+  text-align:left;padding:12px 14px;color:#e8eee8;
+  background:transparent;border:0;border-radius:7px;
+}
+.menu-links button:hover,.menu-links button.active{
+  background:var(--forest3);color:var(--gold-light);
+}
+.menu-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);
+  z-index:1100;display:none;
+}
+.menu-overlay.show{display:block}
 
-# Sunlight entering from the upper left.
-bpy.ops.object.light_add(type='SUN', location=(-8, -7, 12))
-sun = bpy.context.object
-sun.name = "Warm morning sunlight"
-sun.data.energy = 2.0
-sun.rotation_euler = (math.radians(25), math.radians(-28), math.radians(-28))
-sun.data.angle = math.radians(18)
+/* GENERAL LAYOUT */
+main{min-height:75vh}
+.page{display:none;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.container{width:min(1180px,91%);margin:auto}
+.section{padding:76px 0}
+.section-heading{margin-bottom:30px}
+.eyebrow{
+  color:var(--gold-light);font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:500}
+.section-heading h2{font-size:clamp(30px,4vw,43px);margin:8px 0}
+.section-heading p{color:var(--muted);max-width:680px}
+.gold-line{width:58px;height:2px;background:var(--gold);margin:14px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.grid{display:grid;gap:20px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel{
+  background:linear-gradient(145deg,rgba(25,68,46,.92),rgba(12,39,26,.96));
+  border:1px solid var(--border);border-radius:13px;padding:23px;
+  box-shadow:0 10px 35px rgba(0,0,0,.12);
+}
+.panel h3{font-size:22px;margin-bottom:8px}
+.panel p{color:var(--muted);font-size:14px}
+.panel-icon{font-size:28px;margin-bottom:14px;color:var(--gold-light)}
+.action-btn{
+  display:inline-block;background:transparent;border:1px solid var(--gold);
+  color:var(--gold-light);border-radius:6px;padding:10px 16px;
+  margin-top:15px;
+}
+.action-btn:hover{background:var(--gold);color:var(--forest)}
+.field{
+  width:100%;background:#0a2116;color:white;
+  border:1px solid var(--border);border-radius:7px;
+  padding:13px 14px;outline:none;
+}
+.field:focus{border-color:var(--gold)}
+.form-stack{display:grid;gap:13px}
 
-# Soft interior fill.
-bpy.ops.object.light_add(type='AREA', location=(0, 0, 6.3))
-area = bpy.context.object
-area.name = "Soft greenhouse skylight"
-area.data.energy = 1100
-area.data.shape = 'DISK'
-area.data.size = 9
-area.rotation_euler = (0, 0, 0)
+/* HOMEPAGE HERO */
+.hero{
+  min-height:650px;position:relative;display:flex;align-items:center;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(5,25,15,.93) 0%,rgba(5,25,15,.72) 46%,rgba(5,25,15,.12) 100%),
+    url("phyto-net-homepage.png") center/cover no-repeat;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(6,25,16,.5),transparent 35%);
+}
+.hero-content{
+  position:relative;z-index:2;width:min(1180px,91%);margin:auto;
+  padding:90px 0;max-width:1180px;
+}
+.hero-copy{max-width:650px}
+.hero-kicker{
+  color:var(--gold-light);letter-spacing:4px;font-size:12px;
+  font-weight:700;text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(45px,7vw,78px);line-height:1.04;
+  margin:22px 0;color:#fff;
+}
+.hero h1 span{color:var(--gold-light)}
+.hero-copy p{font-size:17px;color:#e0e9df;max-width:570px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.outline-btn{
+  padding:11px 20px;border:1px solid rgba(255,255,255,.7);
+  color:white;border-radius:7px;background:rgba(0,0,0,.12);
+}
+.hero-foot{
+  margin-top:55px;display:flex;gap:35px;flex-wrap:wrap;
+  color:#e2e9df;font-size:12px;letter-spacing:1px;
+}
+.hero-foot strong{display:block;color:var(--gold-light);font-size:19px}
 
-# Warm entrance fill.
-bpy.ops.object.light_add(type='AREA', location=(0, -7, 5))
-fill = bpy.context.object
-fill.name = "Warm entrance fill"
-fill.data.energy = 450
-fill.data.shape = 'RECTANGLE'
-fill.data.size = 6
-fill.data.size_y = 3
-fill.rotation_euler = (math.radians(20), 0, 0)
+/* INTRO STRIP */
+.intro-strip{
+  background:#102f20;border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);padding:24px 0;
+}
+.strip-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.strip-item{color:#dce6dc;font-size:13px}
+.strip-item span{color:var(--gold-light);margin-right:8px}
 
-# -------------------- CAMERA --------------------
-bpy.ops.object.camera_add(location=(15.5, -23.5, 10.5))
-camera = bpy.context.object
-camera.name = "PHYTO-NET hero camera"
-target = Vector((0, -0.1, 2.5))
-direction = target - camera.location
-camera.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
-camera.data.lens = 34
-camera.data.dof.use_dof = True
-camera.data.dof.focus_object = None
-camera.data.dof.focus_distance = (Vector(camera.location) - target).length
-camera.data.dof.aperture_fstop = 8
-scene.camera = camera
+/* FEATURE CARDS */
+.feature-card{min-height:220px;position:relative;overflow:hidden}
+.feature-card::before{
+  content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+  right:-55px;bottom:-65px;border:1px solid rgba(215,190,120,.2);
+}
+.feature-card>*{position:relative}
 
-# -------------------- RENDER SETTINGS --------------------
-scene.render.engine = 'CYCLES'
-scene.cycles.samples = SAMPLES
-scene.cycles.use_denoising = True
-scene.render.resolution_x = RENDER_RESOLUTION[0]
-scene.render.resolution_y = RENDER_RESOLUTION[1]
-scene.render.resolution_percentage = 100
-scene.render.image_settings.file_format = 'PNG'
-scene.render.image_settings.color_mode = 'RGBA'
-scene.render.filepath = OUTPUT_FILE
+/* PAGE HEADERS */
+.page-banner{
+  padding:75px 0 55px;
+  background:linear-gradient(120deg,#123c29,#0a2418);
+  border-bottom:1px solid var(--border);
+}
+.page-banner h1{font-size:clamp(36px,5vw,55px);margin:8px 0}
+.page-banner p{max-width:720px;color:var(--muted)}
 
-# Filmic/AgX gives a broad, natural highlight range.
-scene.view_settings.view_transform = 'AgX'
-scene.view_settings.look = 'AgX - Medium High Contrast'
-scene.render.image_settings.color_depth = '8'
+/* SEARCH RESULTS */
+.search-row{display:flex;gap:10px;margin:20px 0}
+.search-row .field{flex:1}
+.result-list{display:grid;gap:12px}
+.result-item{
+  padding:17px;border:1px solid var(--border);
+  background:rgba(255,255,255,.025);border-radius:9px;
+}
+.result-item h3{font-size:19px}
+.result-item p{color:var(--muted);font-size:13px}
 
-# Enable transparent glass where supported and keep shadows natural.
-scene.render.film_transparent = False
+/* ARTICLE / VIDEO */
+.article-card{overflow:hidden;padding:0}
+.article-visual{
+  height:160px;background:linear-gradient(135deg,#285b3b,#10291c);
+  display:grid;place-items:center;font-size:48px;color:var(--gold-light);
+}
+.article-body{padding:20px}
+.article-body small{color:var(--gold-light)}
+.article-body h3{margin:8px 0}
 
-# Select camera for a useful initial viewport.
-bpy.ops.object.select_all(action='DESELECT')
-camera.select_set(True)
-bpy.context.view_layer.objects.active = camera
+/* DASHBOARD */
+.stat-number{font-family:Georgia,serif;font-size:34px;color:var(--gold-light)}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:1px}
+.status-dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#8bc69a;margin-right:7px;
+}
 
-print("PHYTO-NET scene built. Starting Cycles render...")
-print("Output image:", OUTPUT_FILE)
+/* ABOUT */
+.profile-placeholder{
+  width:150px;height:150px;border-radius:50%;
+  border:2px solid var(--gold);background:#1b4a31;
+  display:grid;place-items:center;font-size:55px;margin-bottom:20px;
+}
 
-# Render the image. The project can also be saved manually as a .blend file.
-bpy.ops.render.render(write_still=True)
+/* FOOTER */
+footer{
+  background:#07180f;border-top:1px solid var(--border);
+  padding:48px 0 20px;margin-top:50px;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer h3{font-size:20px;color:var(--gold-light);margin-bottom:13px}
+footer p,footer a{font-size:13px;color:var(--muted)}
+.footer-links{display:grid;gap:8px}
+.copyright{
+  border-top:1px solid var(--border);margin-top:30px;padding-top:18px;
+  text-align:center;color:#829388;font-size:12px;
+}
 
-print("Render complete:", OUTPUT_FILE)
+/* LIGHT THEME */
+body.light{
+  --forest:#eef2e9;--forest2:#e3ebdf;--forest3:#d7e4d5;
+  --cream:#173322;--panel:#fff;--muted:#536b5b;
+}
+body.light .topbar,body.light .side-menu,body.light footer{background:#e1eadf}
+body.light .menu-links button{color:#173322}
+body.light .panel{background:#fff}
+body.light .field{background:#fff;color:#173322}
+body.light .intro-strip{background:#dce8d9}
+body.light .strip-item{color:#173322}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{min-height:590px}
+}
+@media(max-width:600px){
+  .brand-name{font-size:18px}
+  .brand-sub{font-size:8px}
+  .signin-btn{padding:9px 12px;font-size:12px}
+  .hero{min-height:620px;background-position:60% center}
+  .hero h1{font-size:47px}
+  .hero-copy p{font-size:15px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .section{padding:52px 0}
+  .footer-grid{grid-template-columns:1fr}
+  .search-row{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button class="icon-btn menu-btn" id="menuOpen" aria-label="Open menu">☰</button>
+    <div class="brand-mark">❧</div>
+    <div>
+      <div class="brand-name">PHYTO-NET</div>
+      <div class="brand-sub">GLOBAL PLANT KNOWLEDGE NETWORK</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" id="themeToggle" aria-label="Change theme">☼</button>
+    <button class="signin-btn" data-page="signin">Sign In</button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+<aside class="side-menu" id="sideMenu">
+  <div class="menu-head">
+    <div class="brand-name">PHYTO-NET</div>
+    <button class="icon-btn" id="menuClose">×</button>
+  </div>
+  <nav class="menu-links" id="mainNavigation">
+    <button class="active" data-page="home">⌂ &nbsp; Home</button>
+    <button data-page="explorer">❧ &nbsp; Plant Explorer</button>
+    <button data-page="health">✚ &nbsp; Plant Health</button>
+    <button data-page="diseases">⚕ &nbsp; Plant Diseases</button>
+    <button data-page="monitor">◉ &nbsp; Live Monitor</button>
+    <button data-page="research">▤ &nbsp; Research & Articles</button>
+    <button data-page="videos">▷ &nbsp; Study Videos</button>
+    <button data-page="devices">⌘ &nbsp; Devices Connection</button>
+    <button data-page="assistant">✧ &nbsp; AI Assistant</button>
+    <button data-page="about">ⓘ &nbsp; About PHYTO-NET</button>
+    <button data-page="settings">⚙ &nbsp; Settings</button>
+    <button data-page="signin">⇥ &nbsp; Sign In</button>
+  </nav>
+</aside>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-copy">
+        <div class="hero-kicker">PHYTO-BILLY-2026 · RWANDA</div>
+        <h1>Discover the<br><span>World of Plants.</span></h1>
+        <p>
+          A global botanical knowledge network connecting plant
+          biodiversity, scientific discovery, plant health and
+          environmental innovation.
+        </p>
+        <div class="hero-buttons">
+          <button class="gold-btn" data-page="explorer">Explore Plants</button>
+          <button class="outline-btn" data-page="research">Enter Research Hub</button>
+        </div>
+        <div class="hero-foot">
+          <div><strong>Global</strong> Botanical knowledge</div>
+          <div><strong>Science</strong> Research and learning</div>
+          <div><strong>Innovation</strong> Greener future</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-strip">
+    <div class="container strip-inner">
+      <div class="strip-item"><span>✦</span> Explore plant biodiversity</div>
+      <div class="strip-item"><span>✦</span> Learn botanical science</div>
+      <div class="strip-item"><span>✦</span> Discover plant health</div>
+      <div class="strip-item"><span>✦</span> Support green innovation</div>
+    </div>
+  </div>
+
+  <section class="section container">
+    <div class="section-heading">
+      <div class="eyebrow">Explore the network</div>
+      <h2>A world of botanical discovery</h2>
+      <div class="gold-line"></div>
+      <p>Explore the knowledge, research and tools that help us understand the plant kingdom.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="panel feature-card">
+        <div class="panel-icon">❧</div>
+        <h3>Plant Explorer</h3>
+        <p>Explore plant names, scientific classification, habitats and botanical characteristics.</p>
+        <button class="action-btn" data-page="explorer">Explore plants →</button>
+      </article>
+      <article class="panel feature-card">
+        <div class="panel-icon">✚</div>
+        <h3>Plant Health</h3>
+        <p>Learn about plant symptoms, environmental stress and responsible plant care.</p>
+        <button class="action-btn" data-page="health">Explore health →</button>
+      </article>
+      <article class="panel feature-card">
+        <div class="panel-icon">⌕</div>
+        <h3>Research Hub</h3>
+        <p>Discover botanical topics, educational articles and research resources.</p>
+        <button class="action-btn" data-page="research">Visit research →</button>
+      </article>
+      <article class="panel feature-card">
+        <div class="panel-icon">◉</div>
+        <h3>Live Monitor</h3>
+        <p>Explore a demonstration dashboard for environmental monitoring projects.</p>
+        <button class="action-btn" data-page="monitor">Open monitor →</button>
+      </article>
+      <article class="panel feature-card">
+        <div class="panel-icon">⌘</div>
+        <h3>Technology Lab</h3>
+        <p>Discover educational connections between plants, sensors and computing devices.</p>
+        <button class="action-btn" data-page="devices">Explore devices →</button>
+      </article>
+      <article class="panel feature-card">
+        <div class="panel-icon">✧</div>
+        <h3>AI Assistant</h3>
+        <p>Ask educational questions about plants, biodiversity and botanical science.</p>
+        <button class="action-btn" data-page="assistant">Ask a question →</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" style="background:#102f20">
+    <div class="container grid grid-2">
+      <div>
+        <div class="eyebrow">Our mission</div>
+        <h2 style="font-size:38px;margin:10px 0">Knowledge for a greener world.</h2>
+        <div class="gold-line"></div>
+        <p class="muted">PHYTO-NET aims to make botanical knowledge easier to explore, understand and share. It brings education, research and innovation together in one growing platform.</p>
+        <button class="action-btn" data-page="about">Discover our project →</button>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">Our motto</div>
+        <h2 style="font-size:30px;color:var(--gold-light);margin-top:12px">Smart Care for Healthier Plants, Greener Rwanda.</h2>
+        <p style="margin-top:14px">A student innovation vision with a global botanical outlook.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- PLANT EXPLORER -->
+<section class="page" id="explorer">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">Botanical encyclopedia</div>
+    <h1>Plant Explorer</h1>
+    <p>Search for plant names and explore botanical knowledge. Search results in this first version are educational sample entries.</p>
+  </div></div>
+  <section class="section container">
+    <div class="search-row">
+      <input class="field" id="plantSearch" placeholder="Search a plant, e.g. maize, coffee, aloe vera...">
+      <button class="gold-btn" id="plantSearchBtn">Search</button>
+    </div>
+    <div class="result-list" id="plantResults">
+      <article class="result-item"><h3>Zea mays — Maize</h3><p>A widely cultivated cereal crop in the grass family, Poaceae.</p></article>
+      <article class="result-item"><h3>Coffea arabica — Arabica coffee</h3><p>An evergreen shrub cultivated for its coffee beans.</p></article>
+      <article class="result-item"><h3>Aloe vera</h3><p>A succulent plant known for its fleshy leaves.</p></article>
+    </div>
+    <p class="small muted" style="margin-top:18px">For verified taxonomy and occurrence records, connect this interface to authoritative botanical data services.</p>
+  </section>
+</section>
+
+<!-- PLANT HEALTH -->
+<section class="page" id="health">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">Plant care education</div>
+    <h1>Plant Health</h1>
+    <p>Learn to observe plant condition, environmental factors and common signs of stress.</p>
+  </div></div>
+  <section class="section container">
+    <div class="grid grid-2">
+      <div class="panel">
+        <div class="panel-icon">✚</div><h3>Plant observation guide</h3>
+        <p>Record leaf colour, growth, soil condition, watering history and recent environmental changes.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-icon">☀</div><h3>Environmental conditions</h3>
+        <p>Light, water, temperature, nutrients and air movement can all influence plant health.</p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <h3>Describe what you observe</h3>
+      <textarea class="field" id="healthObservation" rows="4" placeholder="Describe the plant and the changes you have noticed..."></textarea>
+      <button class="action-btn" id="healthSave">Save observation on this page</button>
+      <p id="healthFeedback" class="small muted" style="margin-top:10px"></p>
+    </div>
+    <p class="small muted" style="margin-top:18px">Educational information only. This page does not provide a confirmed diagnosis.</p>
+  </section>
+</section>
+
+<!-- DISEASES -->
+<section class="page" id="diseases">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">Plant protection knowledge</div>
+    <h1>Plant Diseases</h1>
+    <p>Understand common disease groups, symptoms, causes and prevention principles.</p>
+  </div></div>
+  <section class="section container">
+    <div class="grid grid-3">
+      <article class="panel"><div class="panel-icon">◉</div><h3>Fungal diseases</h3><p>Learn about fungal infections, leaf spots, rusts and powdery mildew.</p></article>
+      <article class="panel"><div class="panel-icon">✧</div><h3>Bacterial diseases</h3><p>Explore bacterial disease concepts and common plant symptoms.</p></article>
+      <article class="panel"><div class="panel-icon">◇</div><h3>Viral diseases</h3><p>Understand plant viruses, transmission concepts and prevention.</p></article>
+      <article class="panel"><div class="panel-icon">☼</div><h3>Environmental stress</h3><p>Learn how drought, heat and excess water affect plants.</p></article>
+      <article class="panel"><div class="panel-icon">❧</div><h3>Nutrient disorders</h3><p>Explore how nutrient availability influences plant growth.</p></article>
+      <article class="panel"><div class="panel-icon">⌕</div><h3>Prevention</h3><p>Study sanitation, observation, healthy growing conditions and expert advice.</p></article>
+    </div>
+  </section>
+</section>
+
+<!-- LIVE MONITOR -->
+<section class="page" id="monitor">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">Environmental technology</div>
+    <h1>Live Monitor</h1>
+    <p>A demonstration interface for displaying environmental readings from a future connected device.</p>
+  </div></div>
+  <section class="section container">
+    <div class="panel" style="margin-bottom:20px">
+      <span class="status-dot"></span><strong>Demonstration mode</strong>
+      <p style="margin-top:8px">These are example values, not live readings from an Arduino or sensor.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="panel"><div class="stat-label">TEMPERATURE</div><div class="stat-number">25°C</div><p>Example reading</p></div>
+      <div class="panel"><div class="stat-label">AIR HUMIDITY</div><div class="stat-number">68%</div><p>Example reading</p></div>
+      <div class="panel"><div class="stat-label">DEVICE STATUS</div><div class="stat-number" style="font-size:25px">Demo</div><p>Not connected</p></div>
+    </div>
+  </section>
+</section>
+
+<!-- RESEARCH -->
+<section class="page" id="research">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">Knowledge and discovery</div>
+    <h1>Research & Articles</h1>
+    <p>Explore botanical science, biodiversity, ecology and plant innovation.</p>
+  </div></div>
+  <section class="section container">
+    <div class="grid grid-3">
+      <article class="panel article-card"><div class="article-visual">🌱</div><div class="article-body"><small>BOTANY</small><h3>Understanding plant structure</h3><p>Explore roots, stems, leaves and the functions of plant organs.</p></div></article>
+      <article class="panel article-card"><div class="article-visual">🌍</div><div class="article-body"><small>BIODIVERSITY</small><h3>Why plant diversity matters</h3><p>Discover the ecological importance of plant diversity.</p></div></article>
+      <article class="panel article-card"><div class="article-visual">🔬</div><div class="article-body"><small>RESEARCH</small><h3>Plants and scientific discovery</h3><p>Explore how scientific research improves our understanding of plants.</p></div></article>
+    </div>
+  </section>
+</section>
+
+<!-- VIDEOS -->
+<section class="page" id="videos">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">Botanical learning centre</div>
+    <h1>Study Videos</h1>
+    <p>A place for lessons and educational videos about plants and environmental science.</p>
+  </div></div>
+  <section class="section container">
+    <div class="panel">
+      <h3>Video library</h3>
+      <p>Add your own video files to the website's assets/videos folder and link them here.</p>
+      <video controls width="100%" style="margin-top:18px;border-radius:9px;background:#06150d">
+        <source src="assets/videos/plant-science-introduction.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+      <p class="small muted" style="margin-top:10px">Sample video location: assets/videos/plant-science-introduction.mp4</p>
+    </div>
+  </section>
+</section>
+
+<!-- DEVICES -->
+<section class="page" id="devices">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">PHYTO technology lab</div>
+    <h1>Devices Connection</h1>
+    <p>Explore platforms used in educational environmental monitoring projects.</p>
+  </div></div>
+  <section class="section container">
+    <div class="grid grid-3">
+      <article class="panel"><div class="panel-icon">⌘</div><h3>Arduino UNO</h3><p>Microcontroller platform for beginner electronics and sensor projects.</p></article>
+      <article class="panel"><div class="panel-icon">◉</div><h3>ESP32</h3><p>Microcontroller with wireless capabilities for connected projects.</p></article>
+      <article class="panel"><div class="panel-icon">▣</div><h3>Raspberry Pi</h3><p>Small computer for programming, data processing and experimentation.</p></article>
+      <article class="panel"><div class="panel-icon">⌁</div><h3>NodeMCU</h3><p>Development board used in Internet of Things learning projects.</p></article>
+      <article class="panel"><div class="panel-icon">◫</div><h3>Sensors</h3><p>Learn about temperature, humidity and environmental sensors.</p></article>
+      <article class="panel"><div class="panel-icon">↗</div><h3>Data systems</h3><p>Explore how sensor readings can be recorded and displayed.</p></article>
+    </div>
+    <p class="small muted" style="margin-top:20px">These are educational device descriptions. No physical device is connected by this demonstration page.</p>
+  </section>
+</section>
+
+<!-- AI ASSISTANT -->
+<section class="page" id="assistant">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">Botanical learning assistant</div>
+    <h1>AI Assistant</h1>
+    <p>Ask a question about plants and receive a simple educational response from this local demonstration.</p>
+  </div></div>
+  <section class="section container">
+    <div class="panel">
+      <div id="chatMessages" class="result-list" aria-live="polite">
+        <div class="result-item"><strong>PHYTO Assistant</strong><p>Hello! Ask me an introductory question about plants.</p></div>
+      </div>
+      <div class="search-row" style="margin-bottom:0">
+        <input class="field" id="chatInput" placeholder="Ask about photosynthesis, maize, roots...">
+        <button class="gold-btn" id="chatSend">Send</button>
+      </div>
+      <p class="small muted" style="margin-top:12px">This is a local demo assistant, not a connected AI service.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">Our story</div>
+    <h1>About PHYTO-NET</h1>
+    <p>A botanical knowledge and innovation platform created with a vision for Rwanda and the world.</p>
+  </div></div>
+  <section class="section container">
+    <div class="grid grid-2">
+      <div class="panel">
+        <div class="profile-placeholder">🌿</div>
+        <div class="eyebrow">Project creator</div>
+        <h2 style="font-size:30px">Beza Ben Billy</h2>
+        <p>Student innovator and creator of the PHYTO-BILLY-2026 project.</p>
+      </div>
+      <div class="panel">
+        <div class="profile-placeholder">🌱</div>
+        <div class="eyebrow">Project contributor</div>
+        <h2 style="font-size:30px">Cyusa Arnold</h2>
+        <p>Project partner and contributor.</p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <div class="eyebrow">Project identity</div>
+      <h2 style="font-size:30px;margin:10px 0">PHYTO-BILLY-2026</h2>
+      <p>Smart Care for Healthier Plants, Greener Rwanda.</p>
+      <p style="margin-top:12px">PHYTO-NET is designed as a global plant knowledge platform connecting botanical education, research, plant health and student innovation.</p>
+    </div>
+  </section>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">Personal preferences</div>
+    <h1>Settings</h1>
+    <p>Adjust the appearance and language preference of this demonstration website.</p>
+  </div></div>
+  <section class="section container">
+    <div class="panel form-stack">
+      <label for="languageSelect">Language</label>
+      <select class="field" id="languageSelect">
+        <option value="English">English</option>
+        <option value="Kinyarwanda">Kinyarwanda</option>
+        <option value="French">French</option>
+        <option value="Kiswahili">Kiswahili</option>
+      </select>
+      <p class="small muted">Language selection is a preference control; full page translations need to be added.</p>
+      <button class="action-btn" id="saveSettings">Save preference</button>
+      <p id="settingsFeedback" class="small muted"></p>
+      <div class="gold-line"></div>
+      <h3>Appearance</h3>
+      <button class="action-btn" id="settingsTheme">Switch light / dark theme</button>
+    </div>
+  </section>
+</section>
+
+<!-- SIGN IN -->
+<section class="page" id="signin">
+  <div class="page-banner"><div class="container">
+    <div class="eyebrow">Member access</div>
+    <h1>Sign In</h1>
+    <p>Member account interface preview.</p>
+  </div></div>
+  <section class="section container">
+    <div class="panel" style="max-width:520px;margin:auto">
+      <h2 style="font-size:30px;margin-bottom:20px">Welcome to PHYTO-NET</h2>
+      <form class="form-stack" id="signinForm">
+        <label>Email address</label>
+        <input class="field" type="email" placeholder="Enter your email" required>
+        <label>Password</label>
+        <input class="field" type="password" placeholder="Enter your password" required>
+        <button class="gold-btn" type="submit">Sign In</button>
+        <p class="small muted" id="signinFeedback">Account authentication is not connected in this demo.</p>
+      </form>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-name">PHYTO-NET</div>
+        <p style="margin-top:12px;max-width:360px">A global plant knowledge network for botanical discovery, research, education and innovation.</p>
+        <p style="color:var(--gold-light);margin-top:14px">Smart Care for Healthier Plants, Greener Rwanda.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <div class="footer-links">
+          <a href="#explorer" data-page="explorer">Plant Explorer</a>
+          <a href="#health" data-page="health">Plant Health</a>
+          <a href="#diseases" data-page="diseases">Diseases</a>
+          <a href="#research" data-page="research">Research</a>
+        </div>
+      </div>
+      <div>
+        <h3>Discover</h3>
+        <div class="footer-links">
+          <a href="#videos" data-page="videos">Study Videos</a>
+          <a href="#devices" data-page="devices">Technology Lab</a>
+          <a href="#about" data-page="about">About</a>
+          <a href="#settings" data-page="settings">Settings</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 PHYTO-NET · PHYTO-BILLY-2026 · Rwanda</div>
+  </div>
+</footer>
+
+<!-- PART 2 GOES BELOW THIS LINE -->
+
+// ============================================================
+// PHYTO-NET | JAVASCRIPT
+// PART 2 OF 2
+// ============================================================
+
+// ------------------------------------------------------------
+// 1. PAGE NAVIGATION
+// ------------------------------------------------------------
+
+const pages = document.querySelectorAll(".page");
+const navigationButtons = document.querySelectorAll("[data-page]");
+const menu = document.getElementById("sideMenu");
+const overlay = document.getElementById("menuOverlay");
+
+function showPage(pageName) {
+    const target = document.getElementById(pageName);
+
+    if (!target) return;
+
+    pages.forEach(page => page.classList.remove("active"));
+    target.classList.add("active");
+
+    document.querySelectorAll("#mainNavigation button")
+        .forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.page === pageName
+            );
+        });
+
+    menu.classList.remove("open");
+    overlay.classList.remove("show");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    history.replaceState(null, "", "#" + pageName);
+}
+
+navigationButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+    });
+});
+
+// Support opening a page from a URL hash
+const initialPage = location.hash.replace("#", "");
+
+if (initialPage && document.getElementById(initialPage)) {
+    showPage(initialPage);
+}
+
+// ------------------------------------------------------------
+// 2. MOBILE MENU
+// ------------------------------------------------------------
+
+document.getElementById("menuOpen").addEventListener("click", () => {
+    menu.classList.add("open");
+    overlay.classList.add("show");
+});
+
+document.getElementById("menuClose").addEventListener("click", () => {
+    menu.classList.remove("open");
+    overlay.classList.remove("show");
+});
+
+overlay.addEventListener("click", () => {
+    menu.classList.remove("open");
+    overlay.classList.remove("show");
+});
+
+// ------------------------------------------------------------
+// 3. DARK AND LIGHT THEME
+// ------------------------------------------------------------
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    const lightMode = document.body.classList.contains("light");
+
+    localStorage.setItem(
+        "phyto-theme",
+        lightMode ? "light" : "dark"
+    );
+}
+
+document.getElementById("themeToggle")
+    .addEventListener("click", toggleTheme);
+
+document.getElementById("settingsTheme")
+    .addEventListener("click", toggleTheme);
+
+// Restore saved appearance
+if (localStorage.getItem("phyto-theme") === "light") {
+    document.body.classList.add("light");
+}
+
+// ------------------------------------------------------------
+// 4. PLANT EXPLORER
+// ------------------------------------------------------------
+
+const plantDatabase = [
+    {
+        name: "Maize",
+        scientific: "Zea mays",
+        family: "Poaceae",
+        description: "A cereal crop widely cultivated for food, animal feed and industrial uses."
+    },
+    {
+        name: "Arabica Coffee",
+        scientific: "Coffea arabica",
+        family: "Rubiaceae",
+        description: "An evergreen shrub cultivated for its coffee beans."
+    },
+    {
+        name: "Aloe Vera",
+        scientific: "Aloe vera",
+        family: "Asphodelaceae",
+        description: "A succulent plant with thick, fleshy leaves."
+    },
+    {
+        name: "Mango",
+        scientific: "Mangifera indica",
+        family: "Anacardiaceae",
+        description: "A tropical fruit tree cultivated in many warm regions."
+    },
+    {
+        name: "Banana",
+        scientific: "Musa",
+        family: "Musaceae",
+        description: "A group of large herbaceous flowering plants grown for their fruit."
+    },
+    {
+        name: "Avocado",
+        scientific: "Persea americana",
+        family: "Lauraceae",
+        description: "A tropical and subtropical tree cultivated for its fruit."
+    },
+    {
+        name: "Rice",
+        scientific: "Oryza sativa",
+        family: "Poaceae",
+        description: "A major cereal crop and staple food in many countries."
+    },
+    {
+        name: "Sunflower",
+        scientific: "Helianthus annuus",
+        family: "Asteraceae",
+        description: "An annual flowering plant cultivated for seeds and oil."
+    }
+];
+
+function searchPlants() {
+    const input = document.getElementById("plantSearch");
+    const results = document.getElementById("plantResults");
+
+    const query = input.value.trim().toLowerCase();
+
+    if (!query) {
+        results.innerHTML =
+            "<p class='muted'>Enter a plant name to search.</p>";
+        return;
+    }
+
+    const matches = plantDatabase.filter(plant =>
+        plant.name.toLowerCase().includes(query) ||
+        plant.scientific.toLowerCase().includes(query) ||
+        plant.family.toLowerCase().includes(query)
+    );
+
+    if (matches.length === 0) {
+        results.innerHTML =
+            "<p class='muted'>No sample result found. Try another plant name.</p>";
+        return;
+    }
+
+    results.innerHTML = matches.map(plant => `
+        <article class="result-item">
+            <div class="eyebrow">${plant.family}</div>
+            <h3>${plant.name}</h3>
+            <p><i>${plant.scientific}</i></p>
+            <p>${plant.description}</p>
+        </article>
+    `).join("");
+}
+
+document.getElementById("plantSearchBtn")
+    .addEventListener("click", searchPlants);
+
+document.getElementById("plantSearch")
+    .addEventListener("keydown", event => {
+        if (event.key === "Enter") searchPlants();
+    });
+
+// ------------------------------------------------------------
+// 5. PLANT HEALTH OBSERVATIONS
+// ------------------------------------------------------------
+
+document.getElementById("healthSave")
+    .addEventListener("click", () => {
+
+        const observation =
+            document.getElementById("healthObservation").value.trim();
+
+        const feedback =
+            document.getElementById("healthFeedback");
+
+        if (!observation) {
+            feedback.textContent = "Please write an observation first.";
+            return;
+        }
+
+        localStorage.setItem(
+            "phyto-observation",
+            observation
+        );
+
+        feedback.textContent =
+            "Your observation has been saved in this browser.";
+    });
+
+// Restore previous observation
+const savedObservation = localStorage.getItem("phyto-observation");
+
+if (savedObservation) {
+    document.getElementById("healthObservation").value =
+        savedObservation;
+}
+
+// ------------------------------------------------------------
+// 6. LOCAL BOTANICAL EDUCATION ASSISTANT
+// ------------------------------------------------------------
+
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+
+function assistantResponse(question) {
+
+    const q = question.toLowerCase();
+
+    if (q.includes("photosynthesis")) {
+        return "Photosynthesis is the process by which green plants use light energy to make sugars from carbon dioxide and water. Oxygen is released during the process.";
+    }
+
+    if (q.includes("maize") || q.includes("corn")) {
+        return "Maize, scientifically known as Zea mays, is a cereal crop in the grass family Poaceae. It is important for food, animal feed and agriculture.";
+    }
+
+    if (q.includes("root")) {
+        return "Roots usually anchor a plant, absorb water and mineral nutrients, and sometimes store food.";
+    }
+
+    if (q.includes("leaf")) {
+        return "Leaves are important plant organs. They commonly capture light and carry out photosynthesis, gas exchange and transpiration.";
+    }
+
+    if (q.includes("water")) {
+        return "Plants use water for photosynthesis, nutrient transport, cell functions and maintaining their structure. Water requirements differ among plant species.";
+    }
+
+    if (q.includes("rwanda")) {
+        return "Rwanda has diverse plant environments, including forests, wetlands, grasslands and agricultural landscapes. These ecosystems support biodiversity and human livelihoods.";
+    }
+
+    if (q.includes("disease")) {
+        return "Plant diseases can be caused by fungi, bacteria, viruses and other organisms. Environmental stress can also produce similar symptoms. Accurate identification requires careful observation and sometimes expert testing.";
+    }
+
+    return "That is an interesting botanical question. Start by identifying the plant, describing its characteristics and examining reliable scientific references. This demonstration assistant has a limited local knowledge base.";
+}
+
+function sendMessage() {
+
+    const question = chatInput.value.trim();
+
+    if (!question) return;
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "result-item";
+
+    const userTitle = document.createElement("strong");
+    userTitle.textContent = "You";
+
+    const userText = document.createElement("p");
+    userText.textContent = question;
+
+    userMessage.append(userTitle, userText);
+    chatMessages.appendChild(userMessage);
+
+    const answer = assistantResponse(question);
+
+    const botMessage = document.createElement("div");
+    botMessage.className = "result-item";
+
+    const botTitle = document.createElement("strong");
+    botTitle.textContent = "PHYTO Assistant";
+
+    const botText = document.createElement("p");
+    botText.textContent = answer;
+
+    botMessage.append(botTitle, botText);
+    chatMessages.appendChild(botMessage);
+
+    chatInput.value = "";
+
+    chatMessages.scrollIntoView({
+        behavior: "smooth",
+        block: "end"
+    });
+}
+
+document.getElementById("chatSend")
+    .addEventListener("click", sendMessage);
+
+chatInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") sendMessage();
+});
+
+// ------------------------------------------------------------
+// 7. SETTINGS
+// ------------------------------------------------------------
+
+const languageSelect = document.getElementById("languageSelect");
+
+const savedLanguage = localStorage.getItem("phyto-language");
+
+if (savedLanguage) {
+    languageSelect.value = savedLanguage;
+}
+
+document.getElementById("saveSettings")
+    .addEventListener("click", () => {
+
+        localStorage.setItem(
+            "phyto-language",
+            languageSelect.value
+        );
+
+        document.getElementById("settingsFeedback")
+            .textContent =
+            "Language preference saved: " + languageSelect.value;
+    });
+
+// ------------------------------------------------------------
+// 8. SIGN-IN DEMONSTRATION
+// ------------------------------------------------------------
+
+document.getElementById("signinForm")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        document.getElementById("signinFeedback")
+            .textContent =
+            "This is a visual sign-in demonstration. Secure account authentication has not been implemented.";
+    });
+
+// ------------------------------------------------------------
+// 9. FOOTER YEAR
+// ------------------------------------------------------------
+
+const year = new Date().getFullYear();
+
+const copyright = document.querySelector(".copyright");
+
+copyright.textContent =
+    "© " + year +
+    " PHYTO-NET · PHYTO-BILLY-2026 · Rwanda";
+
+// ------------------------------------------------------------
+// 10. INITIALIZATION
+// ------------------------------------------------------------
+
+console.log("PHYTO-NET website initialized.");
+console.log("Navigation, plant search and demo features are ready.");
+
+// ============================================================
+// END OF PHYTO-NET JAVASCRIPT
+// ============================================================
