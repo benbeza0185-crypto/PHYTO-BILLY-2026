@@ -1,73 +1,159 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHYTO-NET | Global Plant Intelligence</title>
+
+<title>PHYTO-NET | Global Plant Intelligence Platform</title>
+
+<meta name="description" content="PHYTO-NET - Global Plant Intelligence Platform. Smart Care for Healthier Plants, Greener Rwanda.">
 
 <style>
+
+/* =====================================
+   1. GLOBAL DESIGN
+===================================== */
+
+:root {
+    --forest: #071b12;
+    --forest-light: #102b1d;
+    --gold: #d9b653;
+    --gold-light: #f0d78d;
+    --white: #f5f5ed;
+    --muted: #a8b5aa;
+    --border: rgba(217,182,83,0.22);
+}
+
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background: #071b12;
-    color: white;
-    font-family: Arial, sans-serif;
+    background: var(--forest);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
 }
+
+
+/* =====================================
+   2. ORIGINAL HOMEPAGE IMAGE
+===================================== */
 
 .homepage {
     position: relative;
     width: 100%;
     max-width: 1648px;
     margin: auto;
-    overflow: visible;
 }
 
 .homepage > img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: fill;
+    height: auto;
 }
 
-/* INVISIBLE INTERACTIVE AREAS */
+
+/* =====================================
+   3. INVISIBLE INTERACTIVE AREAS
+===================================== */
 
 .hotspot {
     position: absolute;
     z-index: 5;
     display: block;
-    border: 0;
     background: transparent;
-    cursor: pointer;
+    border: none;
     border-radius: 8px;
+    cursor: pointer;
 }
 
 .hotspot:hover,
 .hotspot:focus-visible {
-    outline: 2px solid #f0d78d;
+    outline: 2px solid var(--gold);
     background: rgba(217,182,83,0.13);
 }
 
-button:focus-visible {
-    outline: 2px solid #f0d78d;
+/* SIDEBAR */
+
+.dashboard {
+    left: 0%;
+    top: 23.7%;
+    width: 13.3%;
+    height: 6%;
 }
 
-/* SIDEBAR LINKS */
+.explorer {
+    left: 0%;
+    top: 29.8%;
+    width: 13.3%;
+    height: 5.5%;
+}
 
-.dashboard  { left: 0%; top: 23.7%; width: 13.3%; height: 6%; }
-.explorer   { left: 0%; top: 29.8%; width: 13.3%; height: 5.5%; }
-.health     { left: 0%; top: 35.2%; width: 13.3%; height: 5.2%; }
-.diseases   { left: 0%; top: 40.5%; width: 13.3%; height: 6.3%; }
-.articles   { left: 0%; top: 48.5%; width: 13.3%; height: 5%; }
-.videos     { left: 0%; top: 53%; width: 13.3%; height: 5%; }
-.devices    { left: 0%; top: 57.7%; width: 13.3%; height: 5%; }
-.assistant  { left: 0%; top: 64%; width: 13.3%; height: 5%; }
-.about      { left: 0%; top: 68.3%; width: 13.3%; height: 4.8%; }
-.settings   { left: 0%; top: 73%; width: 13.3%; height: 5%; }
+.health {
+    left: 0%;
+    top: 35.2%;
+    width: 13.3%;
+    height: 5.2%;
+}
+
+.diseases {
+    left: 0%;
+    top: 40.5%;
+    width: 13.3%;
+    height: 6.3%;
+}
+
+.articles {
+    left: 0%;
+    top: 48.5%;
+    width: 13.3%;
+    height: 5%;
+}
+
+.videos {
+    left: 0%;
+    top: 53%;
+    width: 13.3%;
+    height: 5%;
+}
+
+.devices {
+    left: 0%;
+    top: 57.7%;
+    width: 13.3%;
+    height: 5%;
+}
+
+.assistant {
+    left: 0%;
+    top: 64%;
+    width: 13.3%;
+    height: 5%;
+}
+
+.about {
+    left: 0%;
+    top: 68.3%;
+    width: 13.3%;
+    height: 4.8%;
+}
+
+.settings {
+    left: 0%;
+    top: 73%;
+    width: 13.3%;
+    height: 5%;
+}
 
 /* TOPBAR */
 
@@ -99,7 +185,7 @@ button:focus-visible {
     height: 6.5%;
 }
 
-/* MAIN HERO BUTTONS */
+/* HERO BUTTONS */
 
 .explore-button {
     left: 17%;
@@ -115,7 +201,7 @@ button:focus-visible {
     height: 5.6%;
 }
 
-/* FEATURE CARDS */
+/* DASHBOARD CARDS */
 
 .card-one {
     left: 16.5%;
@@ -152,14 +238,144 @@ button:focus-visible {
     height: 19.5%;
 }
 
-/* INTERACTION PANEL */
+
+/* =====================================
+   4. ADDITIONAL HOMEPAGE CONTENT
+===================================== */
+
+.home-extra {
+    background: #0a2418;
+    border-top: 1px solid var(--border);
+    padding: 85px 7%;
+}
+
+.extra-content {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.extra-content h2 {
+    color: var(--gold-light);
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.extra-description {
+    color: var(--muted);
+    max-width: 650px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.extra-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.feature {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.feature span {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.feature h3 {
+    color: var(--gold-light);
+    font-family: Georgia, serif;
+    font-weight: normal;
+    margin: 15px 0 10px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   5. FOOTER
+===================================== */
+
+.site-footer {
+    background: #06170f;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 48px 20px;
+}
+
+.site-footer h2 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.site-footer p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-line {
+    max-width: 450px;
+    height: 1px;
+    background: var(--border);
+    margin: 23px auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   6. INTERACTION WINDOW
+===================================== */
 
 .overlay {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(0,0,0,0.78);
+    background: rgba(0,0,0,0.8);
     justify-content: center;
     align-items: center;
     padding: 20px;
@@ -174,23 +390,23 @@ button:focus-visible {
     max-height: 85vh;
     overflow-y: auto;
     background: #0c2619;
-    border: 1px solid #d9b653;
+    border: 1px solid var(--gold);
     border-radius: 15px;
     padding: 30px;
     box-shadow: 0 0 40px rgba(217,182,83,0.15);
 }
 
 .modal h2 {
+    color: var(--gold-light);
     font-family: Georgia, serif;
-    color: #e5c66f;
     font-size: 27px;
     margin-bottom: 15px;
 }
 
 .modal p {
     color: #c2cfc4;
-    line-height: 1.8;
     font-size: 14px;
+    line-height: 1.8;
     margin-bottom: 15px;
 }
 
@@ -198,7 +414,7 @@ button:focus-visible {
     float: right;
     background: transparent;
     border: none;
-    color: #e5c66f;
+    color: var(--gold);
     font-size: 25px;
     cursor: pointer;
 }
@@ -207,14 +423,14 @@ button:focus-visible {
     width: 100%;
     padding: 13px;
     margin: 10px 0;
-    background: #071b12;
-    border: 1px solid #d9b653;
+    background: var(--forest);
+    border: 1px solid var(--gold);
     border-radius: 7px;
     color: white;
 }
 
 .gold-button {
-    background: linear-gradient(120deg,#d9b653,#f0d78d);
+    background: linear-gradient(120deg, var(--gold), var(--gold-light));
     color: #102115;
     border: none;
     padding: 12px 22px;
@@ -224,149 +440,309 @@ button:focus-visible {
 }
 
 .result {
-    border: 1px solid rgba(217,182,83,.3);
+    border: 1px solid var(--border);
     padding: 13px;
     border-radius: 8px;
     margin: 10px 0;
-    color: #e5c66f;
+    color: var(--gold-light);
 }
+
+
+/* =====================================
+   7. LIGHT THEME
+===================================== */
 
 body.light {
     background: #e9eee7;
     color: #14271b;
 }
 
-body.light .modal {
+body.light .home-extra {
+    background: #e9eee7;
+}
+
+body.light .extra-content h2,
+body.light .feature h3 {
+    color: #254b32;
+}
+
+body.light .extra-description,
+body.light .feature p {
+    color: #405b48;
+}
+
+body.light .feature {
     background: #f4f6ef;
 }
 
-body.light .modal p {
-    color: #334c3a;
-}
 
-@media(max-width:600px) {
+/* =====================================
+   8. MOBILE RESPONSIVENESS
+===================================== */
+
+@media(max-width:700px) {
+
+    .extra-features {
+        grid-template-columns: 1fr;
+    }
+
+    .home-extra {
+        padding: 55px 22px;
+    }
+
     .modal {
         padding: 20px;
     }
+
 }
+
 </style>
+
 </head>
+
 
 <body>
 
+
+<!-- =====================================
+     ORIGINAL PHYTO-NET HOMEPAGE
+===================================== -->
+
 <main class="homepage">
 
-    <!-- ORIGINAL HOMEPAGE IMAGE -->
-    <img
-        src="./phyto-net-homepage.png"
-        alt="PHYTO-NET Global Plant Intelligence Platform"
-    >
+<img
+    src="./phyto-net-homepage.png"
+    alt="PHYTO-NET Global Plant Intelligence Platform"
+>
 
-    <!-- SIDEBAR INTERACTIONS -->
 
-    <button class="hotspot dashboard"
-        aria-label="Dashboard"
-        onclick="openPage('Dashboard')"></button>
+<!-- SIDEBAR INTERACTIVE AREAS -->
 
-    <button class="hotspot explorer"
-        aria-label="Plant Explorer"
-        onclick="openPage('Plant Explorer')"></button>
+<button class="hotspot dashboard"
+    aria-label="Dashboard"
+    onclick="openPage('Dashboard')"></button>
 
-    <button class="hotspot health"
-        aria-label="Plant Health"
-        onclick="openPage('Plant Health')"></button>
+<button class="hotspot explorer"
+    aria-label="Plant Explorer"
+    onclick="openPage('Plant Explorer')"></button>
 
-    <button class="hotspot diseases"
-        aria-label="Diseases and Treatments"
-        onclick="openPage('Diseases & Treatments')"></button>
+<button class="hotspot health"
+    aria-label="Plant Health"
+    onclick="openPage('Plant Health')"></button>
 
-    <button class="hotspot articles"
-        aria-label="Articles"
-        onclick="openPage('Articles')"></button>
+<button class="hotspot diseases"
+    aria-label="Diseases and Treatments"
+    onclick="openPage('Diseases & Treatments')"></button>
 
-    <button class="hotspot videos"
-        aria-label="Study Videos"
-        onclick="openPage('Study Videos')"></button>
+<button class="hotspot articles"
+    aria-label="Articles"
+    onclick="openPage('Articles')"></button>
 
-    <button class="hotspot devices"
-        aria-label="Devices"
-        onclick="openPage('Devices')"></button>
+<button class="hotspot videos"
+    aria-label="Study Videos"
+    onclick="openPage('Study Videos')"></button>
 
-    <button class="hotspot assistant"
-        aria-label="AI Assistant"
-        onclick="openPage('AI Assistant')"></button>
+<button class="hotspot devices"
+    aria-label="Devices"
+    onclick="openPage('Devices')"></button>
 
-    <button class="hotspot about"
-        aria-label="About"
-        onclick="openPage('About PHYTO-NET')"></button>
+<button class="hotspot assistant"
+    aria-label="AI Assistant"
+    onclick="openPage('AI Assistant')"></button>
 
-    <button class="hotspot settings"
-        aria-label="Settings"
-        onclick="openPage('Settings')"></button>
+<button class="hotspot about"
+    aria-label="About"
+    onclick="openPage('About PHYTO-NET')"></button>
 
-    <!-- TOPBAR INTERACTIONS -->
+<button class="hotspot settings"
+    aria-label="Settings"
+    onclick="openPage('Settings')"></button>
 
-    <button class="hotspot search-hotspot"
-        aria-label="Search plants"
-        onclick="openSearch()"></button>
 
-    <button class="hotspot theme-hotspot"
-        aria-label="Change theme"
-        onclick="toggleTheme()"></button>
+<!-- TOPBAR INTERACTIONS -->
 
-    <button class="hotspot notification-hotspot"
-        aria-label="Notifications"
-        onclick="openPage('Notifications')"></button>
+<button class="hotspot search-hotspot"
+    aria-label="Search"
+    onclick="openSearch()"></button>
 
-    <button class="hotspot profile-hotspot"
-        aria-label="Profile"
-        onclick="openPage('My Profile')"></button>
+<button class="hotspot theme-hotspot"
+    aria-label="Change theme"
+    onclick="toggleTheme()"></button>
 
-    <!-- HERO BUTTONS -->
+<button class="hotspot notification-hotspot"
+    aria-label="Notifications"
+    onclick="openPage('Notifications')"></button>
 
-    <button class="hotspot explore-button"
-        aria-label="Explore Plants"
-        onclick="openPage('Plant Explorer')"></button>
+<button class="hotspot profile-hotspot"
+    aria-label="Profile"
+    onclick="openPage('My Profile')"></button>
 
-    <button class="hotspot intro-button"
-        aria-label="Watch Introduction"
-        onclick="openPage('Project Introduction')"></button>
 
-    <!-- INFORMATION CARDS -->
+<!-- HERO BUTTONS -->
 
-    <button class="hotspot card-one"
-        aria-label="Plant species information"
-        onclick="openPage('Global Plant Species')"></button>
+<button class="hotspot explore-button"
+    aria-label="Explore Plants"
+    onclick="openPage('Plant Explorer')"></button>
 
-    <button class="hotspot card-two"
-        aria-label="Global countries"
-        onclick="openPage('Global Plant Coverage')"></button>
+<button class="hotspot intro-button"
+    aria-label="Watch Introduction"
+    onclick="openPage('Project Introduction')"></button>
 
-    <button class="hotspot card-three"
-        aria-label="Research information"
-        onclick="openPage('Scientific Research')"></button>
 
-    <button class="hotspot card-four"
-        aria-label="Greener planet"
-        onclick="openPage('Our Environmental Mission')"></button>
+<!-- DASHBOARD CARDS -->
 
-    <button class="hotspot card-five"
-        aria-label="Our community"
-        onclick="openPage('Our Community')"></button>
+<button class="hotspot card-one"
+    aria-label="Plant species"
+    onclick="openPage('Global Plant Species')"></button>
+
+<button class="hotspot card-two"
+    aria-label="Global coverage"
+    onclick="openPage('Global Plant Coverage')"></button>
+
+<button class="hotspot card-three"
+    aria-label="Research"
+    onclick="openPage('Scientific Research')"></button>
+
+<button class="hotspot card-four"
+    aria-label="Environmental mission"
+    onclick="openPage('Environmental Mission')"></button>
+
+<button class="hotspot card-five"
+    aria-label="Community"
+    onclick="openPage('Our Community')"></button>
 
 </main>
 
-<!-- INTERACTION WINDOW -->
+
+<!-- =====================================
+     ADDITIONAL HOMEPAGE CONTENT
+===================================== -->
+
+<section class="home-extra">
+
+<div class="extra-content">
+
+    <p class="eyebrow">DISCOVER PHYTO-NET</p>
+
+    <h2>
+        Understanding Plants.<br>
+        Inspiring a Greener Future.
+    </h2>
+
+    <p class="extra-description">
+        PHYTO-NET connects botanical knowledge,
+        scientific research and technological
+        innovation to help people understand
+        and protect the world's plants.
+    </p>
+
+    <div class="extra-features">
+
+        <div class="feature">
+            <span>01</span>
+            <h3>Explore Nature</h3>
+            <p>
+                Discover the diversity of plant life
+                and learn about botanical species.
+            </p>
+        </div>
+
+        <div class="feature">
+            <span>02</span>
+            <h3>Discover Science</h3>
+            <p>
+                Learn through reliable botanical
+                knowledge and scientific research.
+            </p>
+        </div>
+
+        <div class="feature">
+            <span>03</span>
+            <h3>Inspire Innovation</h3>
+            <p>
+                Connect plant science with technology
+                and environmental innovation.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================
+     PHYTO-NET FOOTER
+===================================== -->
+
+<footer class="site-footer">
+
+    <h2>PHYTO-NET</h2>
+
+    <p>Global Plant Intelligence Platform</p>
+
+    <p>
+        Smart Care for Healthier Plants,
+        Greener Rwanda.
+    </p>
+
+    <div class="footer-links">
+
+        <a href="#top" onclick="window.scrollTo(0,0);return false;">
+            Home
+        </a>
+
+        <a href="#about"
+           onclick="openPage('About PHYTO-NET');return false;">
+            About
+        </a>
+
+        <a href="#explorer"
+           onclick="openPage('Plant Explorer');return false;">
+            Plant Explorer
+        </a>
+
+        <a href="#articles"
+           onclick="openPage('Articles');return false;">
+            Articles
+        </a>
+
+    </div>
+
+    <div class="footer-line"></div>
+
+    <p>
+        © 2026 PHYTO-NET · PHYTO-BILLY-2026
+    </p>
+
+    <p>
+        Created by Beza Ben Billy · Partner: Cyusa Arnold
+    </p>
+
+    <p>
+        Hope Haven Christian School · Rwanda
+    </p>
+
+</footer>
+
+
+<!-- =====================================
+     INTERACTION WINDOW
+===================================== -->
 
 <div class="overlay" id="overlay">
 
-    <section class="modal" role="dialog"
+    <section class="modal"
+        role="dialog"
         aria-modal="true"
         aria-labelledby="modalTitle">
 
         <button class="modal-close"
             onclick="closeModal()"
-            aria-label="Close">&times;</button>
+            aria-label="Close">
+            &times;
+        </button>
 
         <h2 id="modalTitle">PHYTO-NET</h2>
 
@@ -376,15 +752,14 @@ body.light .modal p {
 
 </div>
 
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
 <script>
 
-/* =================================
-   PHYTO-NET SECTION 1 JAVASCRIPT
-================================= */
-
-const overlay = document.getElementById("overlay");
-const modalTitle = document.getElementById("modalTitle");
-const modalContent = document.getElementById("modalContent");
+/* PAGE INFORMATION */
 
 const descriptions = {
 
@@ -392,91 +767,110 @@ const descriptions = {
         "Welcome to the PHYTO-NET global plant intelligence dashboard.",
 
     "Plant Explorer":
-        "Discover plant species, scientific names, characteristics, habitats and botanical information.",
+        "Discover plant species, scientific names, characteristics and habitats.",
 
     "Plant Health":
-        "Explore plant health knowledge, symptoms, prevention and responsible plant-care information.",
+        "Explore plant health knowledge, prevention and responsible plant care.",
 
     "Diseases & Treatments":
-        "Learn about plant diseases, their causes, identification and scientifically supported management.",
+        "Learn about plant diseases, their causes and scientifically supported management.",
 
     "Articles":
-        "Explore scientific articles, botanical discoveries and plant research.",
+        "Explore botanical discoveries and plant research.",
 
     "Study Videos":
-        "Access educational videos about plant science, biology and agriculture.",
+        "Educational videos about plant science, biology and agriculture.",
 
     "Devices":
-        "Discover technology used in plant research, automation and environmental monitoring.",
+        "Discover technology used in plant research and automation.",
 
     "AI Assistant":
-        "The PHYTO-NET plant intelligence assistant will help users explore plant-related questions.",
+        "The PHYTO-NET plant intelligence assistant will help users explore plant questions.",
 
     "About PHYTO-NET":
-        "PHYTO-NET is a plant intelligence initiative created by Beza Ben Billy and Cyusa Arnold at Hope Haven Christian School in Rwanda.",
+        "PHYTO-NET is an innovation initiative created by Beza Ben Billy and Cyusa Arnold at Hope Haven Christian School in Rwanda.",
 
     "Settings":
         "Website preferences and accessibility settings.",
 
     "Notifications":
-        "Your notifications will appear here when platform notifications are implemented.",
+        "Your notifications will appear here.",
 
     "My Profile":
-        "Your PHYTO-NET profile and account features will be developed in a later section.",
+        "Your PHYTO-NET profile features will be developed in a later section.",
 
     "Project Introduction":
-        "The PHYTO-NET project introduction video will be added in a future development section.",
+        "The PHYTO-NET project introduction video will be added in a future section.",
 
     "Global Plant Species":
         "Explore plant diversity and botanical knowledge from around the world.",
 
     "Global Plant Coverage":
-        "PHYTO-NET aims to connect plant knowledge from different countries and regions.",
+        "PHYTO-NET aims to connect plant knowledge from different countries.",
 
     "Scientific Research":
-        "Explore research-based plant information and trusted scientific references.",
+        "Explore research-based plant information and scientific references.",
 
-    "Our Environmental Mission":
+    "Environmental Mission":
         "Promoting plant knowledge, responsible care and a greener future.",
 
     "Our Community":
         "A platform for researchers, farmers, students and plant innovators."
+
 };
+
+
+/* OPEN WEBSITE SECTIONS */
 
 function openPage(page) {
 
-    modalTitle.textContent = page;
+    const overlay = document.getElementById("overlay");
 
-    modalContent.innerHTML = `
-        <p>${descriptions[page] || "Explore PHYTO-NET."}</p>
-        <div class="result">
-            PHYTO-NET · Global Plant Intelligence
-        </div>
-        <p>
-            This section is part of our development roadmap.
-            Its full functionality will be built in the upcoming
-            sections.
-        </p>
-        <button class="gold-button" onclick="closeModal()">
-            Return to Homepage
-        </button>
-    `;
+    document.getElementById("modalTitle").textContent = page;
+
+    const content = document.getElementById("modalContent");
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = descriptions[page] || "Explore PHYTO-NET.";
+
+    const result = document.createElement("div");
+    result.className = "result";
+    result.textContent = "PHYTO-NET · Global Plant Intelligence";
+
+    const note = document.createElement("p");
+    note.textContent =
+        "This section is part of our development roadmap. Its complete features will be built in upcoming sections.";
+
+    const button = document.createElement("button");
+    button.className = "gold-button";
+    button.textContent = "Return to Homepage";
+    button.onclick = closeModal;
+
+    content.replaceChildren(paragraph, result, note, button);
 
     overlay.classList.add("show");
+
 }
 
+
+/* CLOSE WINDOW */
+
 function closeModal() {
-    overlay.classList.remove("show");
+    document.getElementById("overlay").classList.remove("show");
 }
+
+
+/* SEARCH */
 
 function openSearch() {
 
-    modalTitle.textContent = "Search Plants";
+    document.getElementById("modalTitle").textContent = "Search Plants";
 
-    modalContent.innerHTML = `
-        <p>Search for a plant by its common or scientific name.</p>
+    document.getElementById("modalContent").innerHTML = `
+        <p>Search by common or scientific plant name.</p>
 
         <form onsubmit="searchPlant(event)">
+
             <input
                 type="search"
                 id="plantSearch"
@@ -487,13 +881,18 @@ function openSearch() {
             <button class="gold-button" type="submit">
                 Search
             </button>
+
         </form>
 
         <div id="searchResult"></div>
     `;
 
-    overlay.classList.add("show");
+    document.getElementById("overlay").classList.add("show");
+
 }
+
+
+/* SEARCH RESPONSE */
 
 function searchPlant(event) {
 
@@ -501,41 +900,43 @@ function searchPlant(event) {
 
     const query = document.getElementById("plantSearch").value;
 
-    document.getElementById("searchResult").innerHTML = `
-        <div class="result">
-            Search received: ${escapeHTML(query)}
-        </div>
-        <p>
-            The complete plant database and search engine
-            will be implemented in the Plant Explorer section.
-        </p>
-    `;
+    const result = document.getElementById("searchResult");
+
+    result.textContent =
+        "Search received: " + query +
+        ". The complete plant database will be developed in Plant Explorer.";
+
+    result.className = "result";
+
 }
 
-function escapeHTML(value) {
-    return value.replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
+
+/* THEME */
 
 function toggleTheme() {
     document.body.classList.toggle("light");
 }
 
-overlay.addEventListener("click", function(event) {
-    if (event.target === overlay) {
+
+/* CLOSE ON BACKGROUND CLICK */
+
+document.getElementById("overlay").addEventListener("click", function(event) {
+
+    if (event.target === this) {
         closeModal();
     }
+
 });
 
+
+/* ESCAPE KEY */
+
 document.addEventListener("keydown", function(event) {
+
     if (event.key === "Escape") {
         closeModal();
     }
+
 });
 
 </script>
