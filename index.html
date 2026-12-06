@@ -32,9 +32,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* --------------------------------
-   1. ORIGINAL HOMEPAGE IMAGE
--------------------------------- */
+/* 1. HOMEPAGE IMAGE */
 
 .homepage {
     width: 100%;
@@ -54,9 +52,15 @@ body {
     display: block;
     width: 100%;
     height: auto;
+
+    /* Protect image from accidental interaction */
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
 }
 
-/* Transparent clickable areas */
+/* 2. INVISIBLE CLICKABLE AREAS */
 
 .hotspot {
     position: absolute;
@@ -69,17 +73,11 @@ body {
 }
 
 .hotspot:hover {
-    outline: 2px solid rgba(217, 182, 83, 0.75);
-    background: rgba(217, 182, 83, 0.08);
+    outline: 2px solid rgba(217,182,83,0.75);
+    background: rgba(217,182,83,0.08);
 }
 
-/*
-These clickable areas are approximate.
-You can adjust their positions after testing
-them against your uploaded homepage image.
-*/
-
-/* Sidebar navigation areas */
+/* Sidebar navigation */
 
 .nav-dashboard {
     left: 1%;
@@ -153,7 +151,7 @@ them against your uploaded homepage image.
     height: 8%;
 }
 
-/* Main dashboard cards */
+/* Main cards */
 
 .card-explorer {
     left: 23%;
@@ -176,9 +174,7 @@ them against your uploaded homepage image.
     height: 22%;
 }
 
-/* --------------------------------
-   2. DISCOVER PHYTO-NET SECTION
--------------------------------- */
+/* 3. DISCOVER PHYTO-NET */
 
 .home-extra {
     position: relative;
@@ -291,9 +287,7 @@ them against your uploaded homepage image.
     line-height: 1.8;
 }
 
-/* --------------------------------
-   3. FOOTER
--------------------------------- */
+/* 4. FOOTER */
 
 .site-footer {
     position: relative;
@@ -377,9 +371,7 @@ them against your uploaded homepage image.
     color: var(--gold);
 }
 
-/* --------------------------------
-   4. INFORMATION POPUP
--------------------------------- */
+/* 5. POPUP */
 
 .modal {
     display: none;
@@ -432,9 +424,7 @@ them against your uploaded homepage image.
     cursor: pointer;
 }
 
-/* --------------------------------
-   5. MOBILE RESPONSIVENESS
--------------------------------- */
+/* 6. MOBILE RESPONSIVENESS */
 
 @media (max-width: 850px) {
     .extra-features {
@@ -480,8 +470,6 @@ them against your uploaded homepage image.
         padding: 32px 24px;
     }
 
-    /* Hide image hotspots on very small screens
-       so accidental taps do not open the wrong page. */
     .hotspot {
         display: none;
     }
@@ -491,22 +479,21 @@ them against your uploaded homepage image.
 
 <body>
 
-<!-- =================================
-     HOMEPAGE IMAGE
-================================= -->
+<!-- HOMEPAGE -->
 
 <main class="homepage" id="home">
 
     <div class="image-container">
 
-        <!-- Keep this image file in the same folder as index.html -->
         <img
             src="./phyto-net-homepage.png"
             alt="PHYTO-NET original homepage design"
             class="homepage-image"
+            draggable="false"
+            oncontextmenu="return false;"
         >
 
-        <!-- Transparent interactive navigation areas -->
+        <!-- Invisible interactive areas -->
 
         <button class="hotspot nav-dashboard"
             aria-label="Dashboard"
@@ -548,8 +535,6 @@ them against your uploaded homepage image.
             aria-label="Profile"
             onclick="openPage('Sign In / Profile')"></button>
 
-        <!-- Main dashboard cards -->
-
         <button class="hotspot card-explorer"
             aria-label="Explore plants"
             onclick="openPage('Plant Explorer')"></button>
@@ -566,9 +551,7 @@ them against your uploaded homepage image.
 </main>
 
 
-<!-- =================================
-     DISCOVER PHYTO-NET
-================================= -->
+<!-- DISCOVER PHYTO-NET -->
 
 <section class="home-extra" id="discover">
 
@@ -623,9 +606,7 @@ them against your uploaded homepage image.
 </section>
 
 
-<!-- =================================
-     FOOTER
-================================= -->
+<!-- FOOTER -->
 
 <footer class="site-footer">
 
@@ -666,25 +647,21 @@ them against your uploaded homepage image.
     </div>
 
     <div class="footer-bottom">
-        <p>
-            © 2026 PHYTO-NET. All rights reserved.
-        </p>
+
+        <p>© 2026 PHYTO-NET. All rights reserved.</p>
 
         <p class="footer-signature">
             Created by Beza Ben Billy · Partner: Cyusa Arnold
         </p>
 
-        <p>
-            Hope Haven Christian School · Rwanda
-        </p>
+        <p>Hope Haven Christian School · Rwanda</p>
+
     </div>
 
 </footer>
 
 
-<!-- =================================
-     INTERACTIVE INFORMATION POPUP
-================================= -->
+<!-- POPUP -->
 
 <div class="modal" id="pageModal" onclick="closeOutside(event)">
 
@@ -704,9 +681,7 @@ them against your uploaded homepage image.
 </div>
 
 
-<!-- =================================
-     JAVASCRIPT
-================================= -->
+<!-- JAVASCRIPT -->
 
 <script>
 
