@@ -1,771 +1,109 @@
+                                 random.randint(8, 13),
+                                 random.uniform(0.45, 0.85))
+
+# Taller specimen palms at the rear corners.
+make_palm((-7.1, 3.4, 0.35), 3.8, 1.5)
+make_palm((7.1, 3.4, 0.35), 3.6, 1.4)
+
+# Small ivory flower clusters as subtle accents.
+for _ in range(32):
+    x = random.choice([-5.4, 5.4]) + random.uniform(-2.0, 2.0)
+    y = random.choice([-3.2, 1.2]) + random.uniform(-1.1, 1.1)
+    z = random.uniform(1.0, 2.1)
+    uv_sphere("Small ivory flower", (x, y, z), (0.07, 0.07, 0.07),
+              flower_mat, 10, 6)
+
+# -------------------- REFLECTIVE WATER FEATURE --------------------
+# Shallow pool outside the front of the greenhouse.
+cube_obj("Water basin stone rim", (0, -8.0, 0.02), (9.0, 3.2, 0.32),
+         stone_mat, 0.18)
+cube_obj("Reflective water surface", (0, -8.0, 0.205), (8.55, 2.75, 0.035),
+         water_mat, 0.08)
+
+# Decorative stepping stones beside the pool.
+for i in range(7):
+    x = -4.6 + i * 1.5
+    y = -5.95 + math.sin(i * 0.8) * 0.18
+    stone = uv_sphere("Garden stepping stone", (x, y, 0.17),
+                      (0.48, 0.32, 0.10), stone_mat, 16, 8)
+
+# -------------------- LIGHTING AND WORLD --------------------
+world = bpy.data.worlds.new("PHYTO-NET natural sky") if not bpy.data.worlds else bpy.data.worlds[0]
+scene.world = world
+world.use_nodes = True
+background = world.node_tree.nodes.get("Background")
+background.inputs["Color"].default_value = (0.20, 0.29, 0.34, 1)
+background.inputs["Strength"].default_value = 0.38
+
+# Sunlight entering from the upper left.
+bpy.ops.object.light_add(type='SUN', location=(-8, -7, 12))
+sun = bpy.context.object
+sun.name = "Warm morning sunlight"
+sun.data.energy = 2.0
+sun.rotation_euler = (math.radians(25), math.radians(-28), math.radians(-28))
+sun.data.angle = math.radians(18)
+
+# Soft interior fill.
+bpy.ops.object.light_add(type='AREA', location=(0, 0, 6.3))
+area = bpy.context.object
+area.name = "Soft greenhouse skylight"
+area.data.energy = 1100
+area.data.shape = 'DISK'
+area.data.size = 9
+area.rotation_euler = (0, 0, 0)
+
+# Warm entrance fill.
+bpy.ops.object.light_add(type='AREA', location=(0, -7, 5))
+fill = bpy.context.object
+fill.name = "Warm entrance fill"
+fill.data.energy = 450
+fill.data.shape = 'RECTANGLE'
+fill.data.size = 6
+fill.data.size_y = 3
+fill.rotation_euler = (math.radians(20), 0, 0)
+
+# -------------------- CAMERA --------------------
+bpy.ops.object.camera_add(location=(15.5, -23.5, 10.5))
+camera = bpy.context.object
+camera.name = "PHYTO-NET hero camera"
+target = Vector((0, -0.1, 2.5))
+direction = target - camera.location
+camera.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
+camera.data.lens = 34
+camera.data.dof.use_dof = True
+camera.data.dof.focus_object = None
+camera.data.dof.focus_distance = (Vector(camera.location) - target).length
+camera.data.dof.aperture_fstop = 8
+scene.camera = camera
+
+# -------------------- RENDER SETTINGS --------------------
+scene.render.engine = 'CYCLES'
+scene.cycles.samples = SAMPLES
+scene.cycles.use_denoising = True
+scene.render.resolution_x = RENDER_RESOLUTION[0]
+scene.render.resolution_y = RENDER_RESOLUTION[1]
+scene.render.resolution_percentage = 100
+scene.render.image_settings.file_format = 'PNG'
+scene.render.image_settings.color_mode = 'RGBA'
+scene.render.filepath = OUTPUT_FILE
+
+# Filmic/AgX gives a broad, natural highlight range.
+scene.view_settings.view_transform = 'AgX'
+scene.view_settings.look = 'AgX - Medium High Contrast'
+scene.render.image_settings.color_depth = '8'
+
+# Enable transparent glass where supported and keep shadows natural.
+scene.render.film_transparent = False
+
+# Select camera for a useful initial viewport.
+bpy.ops.object.select_all(action='DESELECT')
+camera.select_set(True)
+bpy.context.view_layer.objects.active = camera
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHYTO-NET | Global Plant Intelligence Platform</title>
+print("PHYTO-NET scene built. Starting Cycles render...")
+print("Output image:", OUTPUT_FILE)
 
-<style>
-:root {
-    --forest: #071b0d;
-    --deep: #041108;
-    --gold: #d9b653;
-    --light-gold: #f0d88c;
-    --text: #e9e8dc;
-    --muted: #b8c0b5;
-}
+# Render the image. The project can also be saved manually as a .blend file.
+bpy.ops.render.render(write_still=True)
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--deep);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-}
-
-/* 1. HOMEPAGE IMAGE */
-
-.homepage {
-    width: 100%;
-    background: #071b0d;
-    overflow: hidden;
-}
-
-.image-container {
-    position: relative;
-    width: 100%;
-    max-width: 1648px;
-    margin: auto;
-    line-height: 0;
-}
-
-.homepage-image {
-    display: block;
-    width: 100%;
-    height: auto;
-
-    /* Protect image from accidental interaction */
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-drag: none;
-    -webkit-user-select: none;
-}
-
-/* 2. INVISIBLE CLICKABLE AREAS */
-
-.hotspot {
-    position: absolute;
-    display: block;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    z-index: 5;
-    border-radius: 5px;
-}
-
-.hotspot:hover {
-    outline: 2px solid rgba(217,182,83,0.75);
-    background: rgba(217,182,83,0.08);
-}
-
-/* Sidebar navigation */
-
-.nav-dashboard {
-    left: 1%;
-    top: 22%;
-    width: 16%;
-    height: 5%;
-}
-
-.nav-explorer {
-    left: 1%;
-    top: 29%;
-    width: 16%;
-    height: 5%;
-}
-
-.nav-health {
-    left: 1%;
-    top: 36%;
-    width: 16%;
-    height: 5%;
-}
-
-.nav-articles {
-    left: 1%;
-    top: 43%;
-    width: 16%;
-    height: 5%;
-}
-
-.nav-videos {
-    left: 1%;
-    top: 50%;
-    width: 16%;
-    height: 5%;
-}
-
-.nav-devices {
-    left: 1%;
-    top: 57%;
-    width: 16%;
-    height: 5%;
-}
-
-.nav-ai {
-    left: 1%;
-    top: 64%;
-    width: 16%;
-    height: 5%;
-}
-
-.nav-about {
-    left: 1%;
-    top: 71%;
-    width: 16%;
-    height: 5%;
-}
-
-/* Top controls */
-
-.nav-settings {
-    right: 3%;
-    top: 2%;
-    width: 5%;
-    height: 8%;
-}
-
-.nav-profile {
-    right: 9%;
-    top: 2%;
-    width: 7%;
-    height: 8%;
-}
-
-/* Main cards */
-
-.card-explorer {
-    left: 23%;
-    top: 48%;
-    width: 22%;
-    height: 22%;
-}
-
-.card-health {
-    left: 47%;
-    top: 48%;
-    width: 22%;
-    height: 22%;
-}
-
-.card-articles {
-    left: 71%;
-    top: 48%;
-    width: 22%;
-    height: 22%;
-}
-
-/* 3. DISCOVER PHYTO-NET */
-
-.home-extra {
-    position: relative;
-    padding: 105px 7%;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(217,182,83,0.13), transparent 45%),
-        linear-gradient(145deg, #0c2b17, #06150b 65%, #020a05);
-    border-top: 1px solid rgba(217,182,83,0.45);
-    border-bottom: 1px solid rgba(217,182,83,0.25);
-}
-
-.extra-content {
-    max-width: 1250px;
-    margin: auto;
-    text-align: center;
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 13px;
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-}
-
-.eyebrow::before,
-.eyebrow::after {
-    content: "";
-    width: 35px;
-    height: 1px;
-    background: var(--gold);
-}
-
-.extra-content h2 {
-    max-width: 850px;
-    margin: 0 auto 23px;
-    color: var(--light-gold);
-    font-family: Georgia, serif;
-    font-size: clamp(34px, 5vw, 62px);
-    font-weight: normal;
-    line-height: 1.15;
-}
-
-.extra-description {
-    max-width: 760px;
-    margin: 0 auto;
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.9;
-}
-
-.extra-features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin-top: 65px;
-    text-align: left;
-}
-
-.feature {
-    position: relative;
-    min-height: 245px;
-    padding: 34px 30px;
-    overflow: hidden;
-    background: linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
-    border: 1px solid rgba(217,182,83,0.32);
-    transition: 0.3s ease;
-}
-
-.feature::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 65px;
-    height: 2px;
-    background: var(--gold);
-}
-
-.feature:hover {
-    transform: translateY(-8px);
-    border-color: var(--gold);
-    background: rgba(217,182,83,0.07);
-}
-
-.feature-number {
-    display: block;
-    margin-bottom: 27px;
-    color: var(--gold);
-    font-family: Georgia, serif;
-    font-size: 35px;
-}
-
-.feature h3 {
-    margin-bottom: 15px;
-    color: var(--light-gold);
-    font-family: Georgia, serif;
-    font-size: 23px;
-    font-weight: normal;
-}
-
-.feature p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-/* 4. FOOTER */
-
-.site-footer {
-    position: relative;
-    padding: 75px 7% 25px;
-    background:
-        radial-gradient(ellipse at 15% 0%, rgba(217,182,83,0.10), transparent 35%),
-        #030d06;
-}
-
-.footer-main {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr;
-    gap: 55px;
-    max-width: 1250px;
-    margin: auto;
-    padding-bottom: 55px;
-}
-
-.footer-brand h2 {
-    color: var(--light-gold);
-    font-family: Georgia, serif;
-    font-size: 34px;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
-}
-
-.footer-subtitle {
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 3px;
-    line-height: 1.8;
-    margin-bottom: 20px;
-}
-
-.footer-description {
-    max-width: 380px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.footer-column h3 {
-    color: var(--gold);
-    font-family: Georgia, serif;
-    font-size: 19px;
-    font-weight: normal;
-    margin-bottom: 22px;
-}
-
-.footer-column a {
-    display: block;
-    width: fit-content;
-    margin-bottom: 14px;
-    color: var(--muted);
-    font-size: 14px;
-    text-decoration: none;
-    transition: 0.2s;
-    cursor: pointer;
-}
-
-.footer-column a:hover {
-    color: var(--light-gold);
-    transform: translateX(4px);
-}
-
-.footer-bottom {
-    max-width: 1250px;
-    margin: auto;
-    padding-top: 23px;
-    border-top: 1px solid rgba(217,182,83,0.25);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-    color: #879387;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-.footer-signature {
-    color: var(--gold);
-}
-
-/* 5. POPUP */
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(0,0,0,0.82);
-    backdrop-filter: blur(7px);
-}
-
-.modal.show {
-    display: flex;
-}
-
-.modal-content {
-    position: relative;
-    width: 100%;
-    max-width: 550px;
-    padding: 42px;
-    background: linear-gradient(145deg, #10331b, #06140a);
-    border: 1px solid var(--gold);
-    box-shadow: 0 20px 70px rgba(0,0,0,0.5);
-}
-
-.modal-content h2 {
-    color: var(--light-gold);
-    font-family: Georgia, serif;
-    font-size: 30px;
-    font-weight: normal;
-    margin-bottom: 18px;
-}
-
-.modal-content p {
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 15px;
-}
-
-.close-modal {
-    position: absolute;
-    top: 12px;
-    right: 17px;
-    border: none;
-    background: none;
-    color: var(--gold);
-    font-size: 28px;
-    cursor: pointer;
-}
-
-/* 6. MOBILE RESPONSIVENESS */
-
-@media (max-width: 850px) {
-    .extra-features {
-        grid-template-columns: 1fr;
-    }
-
-    .feature {
-        min-height: auto;
-    }
-
-    .footer-main {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 550px) {
-    .home-extra {
-        padding: 70px 6%;
-    }
-
-    .extra-description {
-        font-size: 14px;
-    }
-
-    .footer-main {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .footer-brand {
-        grid-column: auto;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-    }
-
-    .modal-content {
-        padding: 32px 24px;
-    }
-
-    .hotspot {
-        display: none;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<!-- HOMEPAGE -->
-
-<main class="homepage" id="home">
-
-    <div class="image-container">
-
-        <img
-            src="./phyto-net-homepage.png"
-            alt="PHYTO-NET original homepage design"
-            class="homepage-image"
-            draggable="false"
-            oncontextmenu="return false;"
-        >
-
-        <!-- Invisible interactive areas -->
-
-        <button class="hotspot nav-dashboard"
-            aria-label="Dashboard"
-            onclick="openPage('Dashboard')"></button>
-
-        <button class="hotspot nav-explorer"
-            aria-label="Plant Explorer"
-            onclick="openPage('Plant Explorer')"></button>
-
-        <button class="hotspot nav-health"
-            aria-label="Plant Health"
-            onclick="openPage('Plant Health')"></button>
-
-        <button class="hotspot nav-articles"
-            aria-label="Articles"
-            onclick="openPage('Articles')"></button>
-
-        <button class="hotspot nav-videos"
-            aria-label="Study Videos"
-            onclick="openPage('Study Videos')"></button>
-
-        <button class="hotspot nav-devices"
-            aria-label="Devices"
-            onclick="openPage('Devices')"></button>
-
-        <button class="hotspot nav-ai"
-            aria-label="AI Assistant"
-            onclick="openPage('AI Assistant')"></button>
-
-        <button class="hotspot nav-about"
-            aria-label="About PHYTO-NET"
-            onclick="openPage('About PHYTO-NET')"></button>
-
-        <button class="hotspot nav-settings"
-            aria-label="Settings"
-            onclick="openPage('Settings')"></button>
-
-        <button class="hotspot nav-profile"
-            aria-label="Profile"
-            onclick="openPage('Sign In / Profile')"></button>
-
-        <button class="hotspot card-explorer"
-            aria-label="Explore plants"
-            onclick="openPage('Plant Explorer')"></button>
-
-        <button class="hotspot card-health"
-            aria-label="Plant health"
-            onclick="openPage('Plant Health')"></button>
-
-        <button class="hotspot card-articles"
-            aria-label="Plant articles"
-            onclick="openPage('Articles')"></button>
-
-    </div>
-</main>
-
-
-<!-- DISCOVER PHYTO-NET -->
-
-<section class="home-extra" id="discover">
-
-    <div class="extra-content">
-
-        <div class="eyebrow">THE PHYTO-NET VISION</div>
-
-        <h2>
-            Understanding Plants.<br>
-            Inspiring a Greener Future.
-        </h2>
-
-        <p class="extra-description">
-            PHYTO-NET is a global plant intelligence platform designed
-            to connect plant knowledge, scientific discovery and
-            technological innovation. Our vision is to make useful
-            plant information easier to explore, understand and share.
-        </p>
-
-        <div class="extra-features">
-
-            <article class="feature">
-                <span class="feature-number">01</span>
-                <h3>Explore Nature</h3>
-                <p>
-                    Discover plant species, their characteristics,
-                    habitats and importance to life on Earth.
-                </p>
-            </article>
-
-            <article class="feature">
-                <span class="feature-number">02</span>
-                <h3>Discover Science</h3>
-                <p>
-                    Learn about plant biology, plant health,
-                    diseases, research and scientific knowledge.
-                </p>
-            </article>
-
-            <article class="feature">
-                <span class="feature-number">03</span>
-                <h3>Inspire Innovation</h3>
-                <p>
-                    Explore technology, educational resources and
-                    ideas that support a greener future.
-                </p>
-            </article>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- FOOTER -->
-
-<footer class="site-footer">
-
-    <div class="footer-main">
-
-        <div class="footer-brand">
-            <h2>PHYTO-NET</h2>
-
-            <div class="footer-subtitle">
-                GLOBAL PLANT INTELLIGENCE PLATFORM
-            </div>
-
-            <p class="footer-description">
-                Smart Care for Healthier Plants, Greener Rwanda.
-                Connecting plant knowledge, science and innovation
-                for a more informed and sustainable world.
-            </p>
-        </div>
-
-        <div class="footer-column">
-            <h3>Explore</h3>
-
-            <a onclick="openPage('Plant Explorer')">Plant Explorer</a>
-            <a onclick="openPage('Plant Health')">Plant Health</a>
-            <a onclick="openPage('Articles')">Articles</a>
-            <a onclick="openPage('Study Videos')">Study Videos</a>
-        </div>
-
-        <div class="footer-column">
-            <h3>Our Platform</h3>
-
-            <a onclick="openPage('Devices')">Devices</a>
-            <a onclick="openPage('AI Assistant')">AI Assistant</a>
-            <a onclick="openPage('About PHYTO-NET')">About PHYTO-NET</a>
-            <a onclick="openPage('Contact')">Contact</a>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-
-        <p>© 2026 PHYTO-NET. All rights reserved.</p>
-
-        <p class="footer-signature">
-            Created by Beza Ben Billy · Partner: Cyusa Arnold
-        </p>
-
-        <p>Hope Haven Christian School · Rwanda</p>
-
-    </div>
-
-</footer>
-
-
-<!-- POPUP -->
-
-<div class="modal" id="pageModal" onclick="closeOutside(event)">
-
-    <div class="modal-content">
-
-        <button class="close-modal"
-            onclick="closePage()"
-            aria-label="Close">&times;</button>
-
-        <h2 id="modalTitle">Welcome to PHYTO-NET</h2>
-
-        <p id="modalDescription">
-            Explore the world of plant intelligence.
-        </p>
-
-    </div>
-</div>
-
-
-<!-- JAVASCRIPT -->
-
-<script>
-
-const pageDescriptions = {
-
-    "Dashboard":
-        "Welcome to the PHYTO-NET dashboard. This is the central place to explore the platform.",
-
-    "Plant Explorer":
-        "The Plant Explorer will help visitors discover plant species, scientific names, characteristics and habitats.",
-
-    "Plant Health":
-        "Explore educational information about plant health, plant care and healthy growing conditions.",
-
-    "Articles":
-        "Read educational and scientific articles about plants, nature, agriculture and innovation.",
-
-    "Study Videos":
-        "Explore educational learning resources about plants, including topics such as photosynthesis and plant biology.",
-
-    "Devices":
-        "Discover information about technology used in plant-care innovation, including Arduino, ESP32 and Raspberry Pi.",
-
-    "AI Assistant":
-        "The PHYTO-NET AI Assistant is planned as a plant-focused educational assistant.",
-
-    "About PHYTO-NET":
-        "PHYTO-NET is a plant intelligence project created by Beza Ben Billy, with partner Cyusa Arnold, at Hope Haven Christian School in Rwanda.",
-
-    "Settings":
-        "Platform settings and display preferences will be developed here.",
-
-    "Sign In / Profile":
-        "The user profile and sign-in experience will be developed here.",
-
-    "Contact":
-        "Contact information and communication features will be added here."
-};
-
-
-function openPage(pageName) {
-
-    const modal = document.getElementById("pageModal");
-    const title = document.getElementById("modalTitle");
-    const description = document.getElementById("modalDescription");
-
-    title.textContent = pageName;
-
-    description.textContent =
-        pageDescriptions[pageName] ||
-        "More information about this section will be available as PHYTO-NET develops.";
-
-    modal.classList.add("show");
-    document.body.style.overflow = "hidden";
-}
-
-
-function closePage() {
-
-    document.getElementById("pageModal").classList.remove("show");
-    document.body.style.overflow = "auto";
-
-}
-
-
-function closeOutside(event) {
-
-    if (event.target.id === "pageModal") {
-        closePage();
-    }
-
-}
-
-
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-        closePage();
-    }
-
-});
-
-</script>
-
-</body>
-</html>
-
+print("Render complete:", OUTPUT_FILE)
