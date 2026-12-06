@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03070c">
+<title>PHYTO-NET — A Living Planet</title>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{--ink:#f3f6f5;--muted:#a6b4b8;--green:#9bd5a7;--line:rgba(220,239,242,.2)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#03070c}
+body{margin:0;background:#03070c;color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.space-vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 66% 48%,transparent 15%,rgba(2,6,12,.18) 58%,rgba(2,6,12,.72) 100%)}
+header{position:fixed;z-index:10;top:0;left:0;width:100%;height:82px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(3,7,12,.75),rgba(3,7,12,.12));backdrop-filter:blur(10px)}
+.brand{font-size:15px;font-weight:700;letter-spacing:5px;color:white;text-decoration:none}
+.brand span{color:var(--green)}
+.nav{display:flex;align-items:center;gap:34px}
+.nav a,.nav button{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d7e0e1;text-decoration:none;background:none;border:0;cursor:pointer}
+.nav a:hover,.nav button:hover{color:var(--green)}
+.menu{display:none}
+.scene{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:130px 10%;pointer-events:none}
+.copy{width:min(510px,48vw);pointer-events:auto}
+.hero{min-height:115vh}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--green);margin:0 0 27px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em;margin:0;line-height:.98}
+h1{font-size:clamp(64px,8.2vw,118px)}
+h2{font-size:clamp(52px,6.5vw,88px)}
+.lead{font-size:15px;line-height:1.9;color:#b5c1c5;max-width:430px;margin:27px 0 0}
+.kicker{display:flex;align-items:center;gap:15px;margin-top:42px;color:#e5eeee;font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none}
+.kicker:before{content:"";width:42px;height:1px;background:var(--green);transition:width .3s}
+.kicker:hover:before{width:68px}
+.hero-meta{margin-top:65px;padding-top:17px;border-top:1px solid var(--line);display:flex;gap:32px;max-width:390px;color:#87969c;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.hero-meta strong{display:block;color:#eaf1ef;font-size:11px;font-weight:400;margin-bottom:7px}
+.right{margin-left:auto}
+.centered{margin:0 auto;text-align:center}
+.centered .lead{margin-left:auto;margin-right:auto}
+.section-index{display:block;font-size:10px;letter-spacing:3px;color:var(--green);margin-bottom:25px}
+.rule{height:1px;width:64px;background:var(--green);margin-top:34px}
+.right .rule{margin-left:auto}
+.right .lead{text-align:right;margin-left:auto}
+.right h2,.right .section-index{text-align:right}
+.right .kicker{justify-content:flex-end}
+.tagline{font-family:Georgia,serif;font-size:clamp(27px,3vw,42px);line-height:1.25;color:#e8efec;max-width:760px;margin:28px auto 0}
+.planet-label{position:fixed;z-index:4;right:5.5%;bottom:8%;text-align:right;pointer-events:none;color:rgba(218,235,237,.7);font-size:9px;letter-spacing:2px;line-height:2}
+.planet-label strong{display:block;color:#dcebe6;font-weight:400;font-size:11px;letter-spacing:3px}
+.scroll-indicator{position:absolute;bottom:36px;left:10%;display:flex;align-items:center;gap:13px;color:#93a2a8;font-size:9px;letter-spacing:3px;text-transform:uppercase}
+.scroll-indicator:before{content:"";width:35px;height:1px;background:var(--green)}
+footer{position:relative;z-index:2;min-height:48vh;padding:100px 10% 30px;background:linear-gradient(180deg,transparent,rgba(2,6,11,.94))}
+footer h2{font-size:clamp(48px,7vw,90px)}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:90px;padding-top:22px;color:#829197;font-size:9px;letter-spacing:1.5px}
+#loader{position:fixed;inset:0;z-index:30;background:#03070c;display:grid;place-items:center;color:#b6d9bd;font-size:10px;letter-spacing:5px;transition:opacity .8s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader small{display:block;margin-top:14px;color:#74858b;font-size:8px;letter-spacing:2px;text-align:center}
+@media(max-width:760px){
+ header{height:70px;padding:0 6%}.nav{gap:15px}.nav a{display:none}.nav .menu{display:block}
+ .scene{padding:115px 7%;align-items:flex-end;padding-bottom:19vh}.hero{min-height:110vh}
+ .copy{width:min(100%,540px)}h1{font-size:clamp(60px,15vw,94px)}h2{font-size:clamp(48px,12vw,70px)}
+ .lead{font-size:13px;max-width:350px}.right{margin-left:0}.right .lead,.right h2,.right .section-index{text-align:left;margin-left:0}
+ .right .rule{margin-left:0}.right .kicker{justify-content:flex-start}
+ .planet-label{right:6%;bottom:4%;font-size:8px}
+ .scroll-indicator{left:7%;bottom:30px}
+ footer{padding:80px 7% 25px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="loader">PHYTO-NET<small>PREPARING THE PLANET</small></div>
+<canvas id="space" aria-label="Realistic rotating Earth in space"></canvas>
+<div class="space-vignette"></div>
+<header>
+ <a class="brand" href="#home">PHYTO<span>·</span>NET</a>
+ <nav class="nav" aria-label="Main navigation">
+  <a href="#biosphere">Biosphere</a><a href="#research">Research</a><a href="#future">Future</a>
+  <button id="theme" type="button">LIGHTS</button><button class="menu" type="button" onclick="document.getElementById('biosphere').scrollIntoView({behavior:'smooth'})">EXPLORE</button>
+ </nav>
+</header>
+<main>
+ <section class="scene hero" id="home">
+  <div class="copy">
+   <p class="eyebrow">A global plant intelligence network · Rwanda</p>
+   <h1>One planet.<br>Millions of<br>living stories.</h1>
+   <p class="lead">Explore the world of plants, discover the systems that sustain life and connect botanical knowledge with the future of our planet.</p>
+   <a class="kicker" href="#biosphere">BEGIN THE JOURNEY</a>
+   <div class="hero-meta"><div><strong>01 / EARTH</strong>Our shared home</div><div><strong>02 / LIFE</strong>Our living system</div></div>
+  </div>
+  <div class="scroll-indicator">SCROLL TO TRAVEL</div>
+ </section>
+ <section class="scene" id="biosphere">
+  <div class="copy right">
+   <span class="section-index">02 — THE BIOSPHERE</span>
+   <h2>A living<br>blue planet.</h2>
+   <p class="lead">From tropical rainforests to high mountain ecosystems, plants shape habitats, support biodiversity and help keep Earth's natural systems in balance.</p>
+   <a class="kicker" href="#research">EXPLORE LIFE ON EARTH</a><div class="rule"></div>
+  </div>
+ </section>
+ <section class="scene" id="research">
+  <div class="copy">
+   <span class="section-index">03 — BOTANICAL INTELLIGENCE</span>
+   <h2>Understand<br>the green world.</h2>
+   <p class="lead">Explore plant species, scientific classification, habitats, characteristics, uses and the research that helps us understand plant life.</p>
+   <a class="kicker" href="#future">ENTER THE PLANT ARCHIVE</a><div class="rule"></div>
+  </div>
+ </section>
+ <section class="scene" id="future">
+  <div class="copy right">
+   <span class="section-index">04 — THE FUTURE</span>
+   <h2>Knowledge<br>that grows.</h2>
+   <p class="lead">Bring together plant science, responsible technology, education and innovation to help people learn about and care for the living world.</p>
+   <a class="kicker" href="#closing">DISCOVER PHYTO-NET</a><div class="rule"></div>
+  </div>
+ </section>
+</main>
+<div class="planet-label"><strong>EARTH · SOL III</strong>THE LIVING PLANET<br>PHYTO-NET / 2026</div>
+<footer id="closing">
+ <p class="eyebrow">PHYTO-BILLY-2026 · RWANDA</p>
+ <h2>For a greener<br>understanding.</h2>
+ <p class="tagline">Smart Care for Healthier Plants, Greener Rwanda.</p>
+ <div class="footer-bottom"><span>PHYTO-NET · GLOBAL PLANT INTELLIGENCE</span><span>BEZA BEN BILLY · CYUSA ARNOLD</span><span>BUILT TO EXPLORE. DESIGNED TO LEARN.</span></div>
+</footer>
+<script type="module">
+import * as THREE from "three";
+
+const canvas=document.querySelector("#space");
+const loader=document.querySelector("#loader");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x03070c);
+const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);
+camera.position.set(0,0,8.4);
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+
+scene.add(new THREE.AmbientLight(0x71859a,0.42));
+const sun=new THREE.DirectionalLight(0xfff2d9,3.0);
+sun.position.set(-4,2,5);
+scene.add(sun);
+
+const planet=new THREE.Group();
+scene.add(planet);
+
+const textureLoader=new THREE.TextureLoader();
+textureLoader.setCrossOrigin("anonymous");
+const earthMap="https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg";
+const cloudMap="https://threejs.org/examples/textures/planets/earth_clouds_1024.png";
+const normalMap="https://threejs.org/examples/textures/planets/earth_normal_2048.jpg";
+
+const earthTexture=await textureLoader.loadAsync(earthMap);
+earthTexture.colorSpace=THREE.SRGBColorSpace;
+const normalTexture=await textureLoader.loadAsync(normalMap);
+const cloudsTexture=await textureLoader.loadAsync(cloudMap);
+cloudsTexture.colorSpace=THREE.SRGBColorSpace;
+
+const earth=new THREE.Mesh(
+ new THREE.SphereGeometry(2.45,128,128),
+ new THREE.MeshStandardMaterial({map:earthTexture,normalMap:normalTexture,normalScale:new THREE.Vector2(.32,.32),roughness:1,metalness:0})
+);
+planet.add(earth);
+
+const clouds=new THREE.Mesh(
+ new THREE.SphereGeometry(2.475,128,128),
+ new THREE.MeshStandardMaterial({map:cloudsTexture,transparent:true,opacity:.27,depthWrite:false,roughness:1})
+);
+planet.add(clouds);
+
+const atmosphere=new THREE.Mesh(
+ new THREE.SphereGeometry(2.56,96,96),
+ new THREE.ShaderMaterial({
+  vertexShader:`varying vec3 vNormal; varying vec3 vView; void main(){vNormal=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.0);vView=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying vec3 vNormal;varying vec3 vView;void main(){float rim=pow(1.0-max(dot(normalize(vNormal),normalize(vView)),0.0),3.2);gl_FragColor=vec4(0.22,0.55,0.95,rim*0.72);}`,
+  transparent:true,blending:THREE.AdditiveBlending,side:THREE.BackSide,depthWrite:false
+ })
+);
+planet.add(atmosphere);
+
+// Star field: layered points at different distances.
+const starPositions=[];
+for(let i=0;i<2400;i++){
+ const radius=THREE.MathUtils.randFloat(13,42);
+ const theta=Math.random()*Math.PI*2;
+ const phi=Math.acos(THREE.MathUtils.randFloatSpread(2));
+ starPositions.push(radius*Math.sin(phi)*Math.cos(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.sin(theta));
+}
+const starGeometry=new THREE.BufferGeometry();
+starGeometry.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
+const stars=new THREE.Points(starGeometry,new THREE.PointsMaterial({color:0xc7d7e8,size:.035,sizeAttenuation:true,transparent:true,opacity:.8}));
+scene.add(stars);
+
+// Start with Africa and the Indian Ocean in view.
+planet.rotation.y=-0.42;
+planet.rotation.x=-0.12;
+
+const mobile=()=>innerWidth<760;
+function layout(){
+ const isMobile=mobile();
+ planet.position.set(isMobile?0.55:1.75, isMobile?0.35:0.0, 0);
+ planet.scale.setScalar(isMobile?.78:1.0);
+ camera.position.z=isMobile?9.5:8.4;
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+}
+layout();
+addEventListener("resize",layout);
+
+// Scroll is the camera director: the globe turns and changes framing with the story.
+if(window.gsap&&window.ScrollTrigger){
+ gsap.registerPlugin(ScrollTrigger);
+ const motion=gsap.timeline({
+  scrollTrigger:{trigger:"main",start:"top top",end:"bottom bottom",scrub:1.15}
+ });
+ motion.to(planet.rotation,{y:Math.PI*1.35,x:.08,ease:"none"},0)
+       .to(planet.position,{x:mobile()?-.35:-1.45,y:mobile()?.1:-.1,ease:"none"},0)
+       .to(planet.scale,{x:mobile()?.9:1.12,y:mobile()?.9:1.12,z:mobile()?.9:1.12,ease:"none"},0)
+       .to(camera.position,{z:mobile()?8.8:7.7,ease:"none"},0);
+ gsap.utils.toArray(".copy").forEach((el)=>{
+  gsap.fromTo(el,{y:35,opacity:.35},{y:0,opacity:1,duration:1,ease:"power2.out",
+   scrollTrigger:{trigger:el.closest(".scene"),start:"top 75%",end:"top 35%",scrub:.7}});
+ });
+}
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clock=new THREE.Clock();
+function render(){
+ requestAnimationFrame(render);
+ const t=clock.getElapsedTime();
+ if(!reduced){
+  planet.rotation.y+=.00045;
+  clouds.rotation.y+=.00011;
+  stars.rotation.y+=.000012;
+ }
+ renderer.render(scene,camera);
+}
+render();
+loader.classList.add("hide");
+setTimeout(()=>loader.remove(),1000);
+
+document.querySelector("#theme").addEventListener("click",()=>{
+ const isBright=document.body.dataset.light==="yes";
+ document.body.dataset.light=isBright?"no":"yes";
+ document.body.style.setProperty("--ink",isBright?"#f3f6f5":"#10202b");
+ document.body.style.setProperty("--muted",isBright?"#a6b4b8":"#50616a");
+ document.body.style.setProperty("--line",isBright?"rgba(220,239,242,.2)":"rgba(20,45,55,.2)");
+ document.body.style.background=isBright?"#03070c":"#e8eef0";
+ document.querySelector(".space-vignette").style.background=isBright?
+  "radial-gradient(ellipse at 66% 48%,transparent 15%,rgba(2,6,12,.18) 58%,rgba(2,6,12,.72) 100%)":
+  "radial-gradient(ellipse at 66% 48%,transparent 15%,rgba(230,239,242,.08) 58%,rgba(220,232,236,.65) 100%)";
+ document.querySelector("header").style.background=isBright?
+  "linear-gradient(180deg,rgba(3,7,12,.75),rgba(3,7,12,.12))":
+  "linear-gradient(180deg,rgba(235,242,244,.85),rgba(235,242,244,.25))";
+ document.querySelector(".brand").style.color=isBright?"white":"#10202b";
+ document.querySelectorAll(".nav a,.nav button").forEach(n=>n.style.color=isBright?"#d7e0e1":"#233942");
+ document.querySelector("#theme").textContent=isBright?"LIGHTS":"DARK";
+});
+</script>
+</body>
+</html>
