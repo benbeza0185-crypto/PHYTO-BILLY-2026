@@ -1,0 +1,421 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   PHYTO-NET GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+  --background: #fffaf1;
+  --foreground: #302044;
+
+  --purple: #7b3fe4;
+  --deep-purple: #51218f;
+  --dark-purple: #19082f;
+
+  --cream: #fff3d9;
+  --white: #ffffff;
+
+  --text-muted: #897b94;
+  --border-color: #eee4f5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Verdana, Geneva, sans-serif;
+}
+
+/* =========================================
+   GLOBAL TYPOGRAPHY
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: Verdana, Geneva, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================
+   PHYTO-NET SIDEBAR
+========================================= */
+
+.phyto-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 260px;
+  height: 100vh;
+  overflow: hidden;
+
+  padding: 18px 14px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    180deg,
+    #19082f 0%,
+    #100523 55%,
+    #0b0319 100%
+  );
+
+  border-right: 1px solid rgba(168, 85, 247, 0.3);
+
+  box-shadow: 8px 0 35px rgba(49, 12, 91, 0.2);
+}
+
+/* =========================================
+   BRAND AND MASCOT
+========================================= */
+
+.phyto-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 5px 4px 18px;
+
+  text-decoration: none;
+}
+
+.phyto-brand-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border: 2px solid #a855f7;
+  border-radius: 16px;
+
+  background: #fff3d9;
+
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
+}
+
+.phyto-brand-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.phyto-brand-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phyto-brand-name strong {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.phyto-brand-name span {
+  color: #c4a7e9;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+/* =========================================
+   SIDEBAR DIVIDERS
+========================================= */
+
+.sidebar-divider {
+  height: 1px;
+  flex-shrink: 0;
+
+  margin: 12px 0;
+
+  background: rgba(196, 167, 233, 0.13);
+}
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+.sidebar-navigation {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #7541a7 transparent;
+}
+
+.sidebar-group {
+  margin-bottom: 14px;
+}
+
+.sidebar-group h2 {
+  margin: 8px 10px 10px;
+
+  color: #a77bd2;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* Navigation links */
+
+.sidebar-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+
+  margin: 3px 0;
+  padding: 11px 12px;
+
+  color: #d4c4e7;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  text-decoration: none;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  transition: all 180ms ease;
+}
+
+.sidebar-link:hover {
+  color: #ffffff;
+
+  background: rgba(139, 92, 246, 0.15);
+
+  border-color: rgba(168, 85, 247, 0.18);
+
+  transform: translateX(2px);
+}
+
+.sidebar-link.active {
+  color: #ffffff;
+
+  background: linear-gradient(
+    100deg,
+    #7138c6,
+    #9333ea
+  );
+
+  border-color: rgba(216, 180, 254, 0.4);
+
+  box-shadow: 0 4px 18px rgba(126, 34, 206, 0.3);
+}
+
+.sidebar-active-dot {
+  width: 7px;
+  height: 7px;
+
+  margin-left: auto;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  box-shadow: 0 0 9px #ffffff;
+}
+
+/* =========================================
+   SETTINGS AND NOTIFICATIONS
+========================================= */
+
+.settings-link {
+  margin-top: 4px;
+}
+
+.notification-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 19px;
+
+  margin-left: auto;
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  border-radius: 50%;
+
+  background: #9333ea;
+}
+
+/* =========================================
+   SIDEBAR PROFILE
+========================================= */
+
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 14px;
+  padding: 12px 8px;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  border-top: 1px solid rgba(196, 167, 233, 0.18);
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 900;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #9333ea,
+    #51218f
+  );
+}
+
+.profile-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-details strong {
+  font-size: 11px;
+}
+
+.profile-details span {
+  color: #c4a7e9;
+  font-size: 10px;
+}
+
+/* =========================================
+   RESPONSIVE SIDEBAR
+========================================= */
+
+@media (max-height: 700px) {
+  .sidebar-group {
+    margin-bottom: 7px;
+  }
+
+  .sidebar-link {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .phyto-sidebar {
+    width: 76px;
+    padding: 14px 8px;
+  }
+
+  .phyto-brand {
+    justify-content: center;
+  }
+
+  .phyto-brand-name,
+  .sidebar-group h2,
+  .sidebar-link span,
+  .profile-details,
+  .sidebar-profile > svg {
+    display: none;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    padding: 12px 4px;
+  }
+
+  .phyto-brand-image {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* =========================================
+   SCROLLBAR DESIGN
+========================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d7c3e8;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a77bd2;
+}
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+::selection {
+  color: #ffffff;
+  background: #7138c6;
+}
