@@ -361,14 +361,99 @@ button {
   }
 }
 
+/* =========================================
+   MOBILE NAVIGATION HEADER
+========================================= */
+
+.phyto-mobile-header {
+  display: none;
+}
+
+.mobile-menu-backdrop {
+  display: none;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
 @media (max-width: 760px) {
+  .phyto-mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 70px;
+    padding: 9px 16px;
+
+    background: linear-gradient(
+      110deg,
+      #19082f,
+      #100523
+    );
+
+    border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+    box-shadow: 0 4px 18px rgba(49, 12, 91, 0.2);
+  }
+
+  .phyto-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+  }
+
+  .phyto-mobile-brand img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+  }
+
+  .phyto-mobile-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    color: #ffffff;
+    background: rgba(139, 92, 246, 0.18);
+
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 12px;
+  }
+
   .phyto-sidebar {
-    width: 76px;
-    padding: 14px 8px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 80;
+
+    width: min(290px, 85vw);
+    height: 100dvh;
+    padding: 18px 14px;
+
+    overflow-y: auto;
+
+    transform: translateX(-105%);
+    transition: transform 250ms ease;
+  }
+
+  .phyto-sidebar.mobile-open {
+    transform: translateX(0);
   }
 
   .phyto-brand {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .phyto-brand-name,
@@ -376,17 +461,31 @@ button {
   .sidebar-link span,
   .profile-details,
   .sidebar-profile > svg {
-    display: none;
-  }
-
-  .sidebar-link {
-    justify-content: center;
-    padding: 12px 4px;
+    display: initial;
   }
 
   .phyto-brand-image {
-    width: 48px;
-    height: 48px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .sidebar-link {
+    justify-content: flex-start;
+    padding: 11px 12px;
+  }
+
+  .mobile-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(8, 3, 18, 0.58);
+    border: 0;
   }
 }
 

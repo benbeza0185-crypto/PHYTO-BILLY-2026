@@ -1,4 +1,4 @@
-
+export const instant = false;
 type PlantRecord = {
   key: number;
   scientificName?: string;

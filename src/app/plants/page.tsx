@@ -37,36 +37,42 @@ const heroImages = [
 const plantGroups = [
   {
     title: "Flowering Plants",
+    slug: "flowering-plants",
     description:
       "Discover flowering plants, wildflowers, orchids, trees and thousands of other flowering groups.",
     icon: Sprout,
   },
   {
     title: "Trees and Shrubs",
+    slug: "trees-and-shrubs",
     description:
       "Explore forest trees, tropical trees, woodland plants and woody vegetation.",
     icon: Leaf,
   },
   {
     title: "Ferns and Related Plants",
+    slug: "ferns",
     description:
       "Discover ferns, horsetails, lycophytes and other ancient plant lineages.",
     icon: Globe2,
   },
   {
     title: "Mosses and Liverworts",
+    slug: "mosses",
     description:
       "Explore mosses, liverworts and hornworts from different environments.",
     icon: Microscope,
   },
   {
     title: "Conifers and Gymnosperms",
+    slug: "gymnosperms",
     description:
       "Learn about pines, cycads, ginkgo and other seed-producing plants.",
     icon: BookOpen,
   },
   {
     title: "Aquatic and Other Plants",
+    slug: "aquatic-plants",
     description:
       "Discover aquatic plants, carnivorous plants, climbers and many more.",
     icon: Globe2,
@@ -243,7 +249,7 @@ export default function PlantExplorerPage() {
                 </button>
               </form>
 
-              {/* SEARCH RESULTS - EXTENDS OUTSIDE PURPLE SEARCH AREA */}
+              {/* SEARCH RESULTS */}
               {showSuggestions && search.trim().length >= 2 && (
                 <div className="absolute left-0 right-0 top-full z-[100] mt-2 max-h-[70vh] overflow-y-auto overscroll-contain rounded-2xl border border-[#eee7f7] bg-white py-2 text-[#302443] shadow-2xl">
 
@@ -504,9 +510,10 @@ export default function PlantExplorerPage() {
               const Icon = group.icon;
 
               return (
-                <div
+                <Link
                   key={group.title}
-                  className="group rounded-2xl border border-[#eee8f5] bg-white p-6 transition hover:-translate-y-1 hover:shadow-xl"
+                  href={`/plants/category/${group.slug}`}
+                  className="group block rounded-2xl border border-[#eee8f5] bg-white p-6 transition hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f1eafa] text-[#8054c7] transition group-hover:bg-[#e8dcf7]">
                     <Icon size={22} />
@@ -521,10 +528,10 @@ export default function PlantExplorerPage() {
                   </p>
 
                   <div className="mt-5 flex items-center gap-2 border-t border-[#f0ebf5] pt-4 text-sm font-semibold text-[#8054c7]">
-                    <span>Explore through search</span>
+                    <span>Explore collection</span>
                     <ArrowRight size={17} />
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>

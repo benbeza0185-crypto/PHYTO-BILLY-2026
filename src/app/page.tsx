@@ -1,12 +1,26 @@
 
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import {
   Search,
   Bell,
   ArrowRight,
   ChevronRight,
 } from "lucide-react";
+
+const mascotImages = [
+  {
+    src: "/phyto-net-monkey.png",
+    alt: "PHYTO-NET monkey scientist",
+  },
+  {
+    src: "/phyto-net-monkey-2.png",
+    alt: "PHYTO-NET monkey scientist conducting botanical research",
+  },
+];
 
 const features = [
   {
@@ -31,9 +45,9 @@ const features = [
       "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=85",
   },
   {
-    title: "Plant Health",
-    description: "Learn about plant diseases, healthy growth and plant care.",
-    href: "/health",
+    title: "Plant Diseases",
+description: "Explore plant diseases, symptoms and botanical health information.",
+href: "/diseases",
     image:
       "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85",
   },
@@ -63,14 +77,17 @@ const learningLinks = [
   },
 ];
 
-const forestBackground = {
-  backgroundImage:
-    "linear-gradient(90deg, rgba(12,27,20,0.94), rgba(12,27,20,0.72), rgba(12,27,20,0.84)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=90')",
-  backgroundSize: "cover",
-  backgroundPosition: "center",
-};
-
 export default function HomePage() {
+  const [activeMascot, setActiveMascot] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveMascot((current) => (current + 1) % mascotImages.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#f8f5fb] text-[#302044]">
 
@@ -118,83 +135,70 @@ export default function HomePage() {
 
       <main className="space-y-12 px-5 pb-12 lg:px-10">
 
-        {/* HERO SECTION */}
-        <section
-          className="relative isolate overflow-hidden rounded-[32px] px-7 py-12 shadow-xl sm:px-12 lg:px-14 lg:py-16"
-          style={forestBackground}
-        >
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#10261b]/40 via-transparent to-[#10261b]/30" />
+        {/* HERO - ORIGINAL SIZE, MONKEY BACKGROUND */}
+        <section className="relative isolate overflow-hidden rounded-[32px] px-7 py-12 shadow-xl sm:px-12 lg:px-14 lg:py-16">
 
-          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          {/* FULL BACKGROUND SLIDESHOW */}
+          {mascotImages.map((mascot, index) => (
+            <Image
+              key={mascot.src}
+              src={mascot.src}
+              alt={mascot.alt}
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              className={`absolute inset-0 -z-20 object-cover object-center transition-opacity duration-[1500ms] ${
+                activeMascot === index
+                  ? "opacity-100"
+                  : "opacity-0"
+              }`}
+            />
+          ))}
 
-            {/* HERO TEXT */}
-            <div className="max-w-2xl">
-              <p className="mb-5 text-xs font-bold tracking-[0.28em] text-[#d9c0ff] sm:text-sm">
-                THE GLOBAL PLANT INTELLIGENCE NETWORK
-              </p>
+          {/* READABILITY OVERLAY */}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#28133d]/85 via-[#28133d]/55 to-[#28133d]/20" />
 
-              <h2 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Discover the
-                <br />
-                world of
-                <br />
-                <span className="text-[#d6b8ff]">plants.</span>
-              </h2>
+          {/* HERO CONTENT */}
+          <div className="relative z-10 max-w-2xl">
 
-              <p className="mt-6 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
-                Explore botanical science, discover plant species, learn
-                about biodiversity and connect with knowledge from around
-                the world.
-              </p>
+            <p className="mb-5 text-xs font-bold tracking-[0.28em] text-[#d9c0ff] sm:text-sm">
+              THE GLOBAL PLANT INTELLIGENCE NETWORK
+            </p>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link
-                  href="/plants"
-                  className="inline-flex items-center gap-3 rounded-xl bg-[#a879e8] px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-[#9561d5]"
-                >
-                  Explore plants
-                  <ArrowRight size={18} />
-                </Link>
+            <h2 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Discover the
+              <br />
+              world of
+              <br />
+              <span className="text-[#d6b8ff]">plants.</span>
+            </h2>
 
-                <Link
-                  href="/about"
-                  className="inline-flex items-center rounded-xl border border-white/40 bg-white/10 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
-                >
-                  About PHYTO-NET
-                </Link>
-              </div>
+            <p className="mt-6 max-w-xl text-sm leading-7 text-white/90 sm:text-base">
+              Explore botanical science, discover plant species, learn
+              about biodiversity and connect with knowledge from around
+              the world.
+            </p>
 
-              <p className="mt-10 text-xs font-bold tracking-[0.25em] text-white/90">
-                BORN IN RWANDA. BUILT FOR THE WORLD.
-              </p>
-            </div>
-
-            {/* OFFICIAL PHYTO-NET MASCOT */}
-            <div className="relative hidden min-h-[400px] items-center justify-center lg:flex xl:min-h-[470px]">
-
-              {/* Soft forest atmosphere */}
-              <div className="absolute inset-[5%] rounded-full bg-[#71966a]/20 blur-[100px]" />
-
-              {/* Equal blending on all four sides */}
-              <div
-                className="relative flex h-[440px] w-full items-center justify-center xl:h-[510px]"
-                style={{
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse at center, black 58%, rgba(0,0,0,0.85) 72%, rgba(0,0,0,0.45) 84%, transparent 100%)",
-                  maskImage:
-                    "radial-gradient(ellipse at center, black 58%, rgba(0,0,0,0.85) 72%, rgba(0,0,0,0.45) 84%, transparent 100%)",
-                }}
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/plants"
+                className="inline-flex items-center gap-3 rounded-xl bg-[#a879e8] px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-[#9561d5]"
               >
-                <Image
-                  src="/phyto-net-mascot.png"
-                  alt="Official PHYTO-NET monkey mascot"
-                  width={650}
-                  height={650}
-                  priority
-                  className="relative z-10 h-[440px] w-[440px] object-contain drop-shadow-[0_18px_35px_rgba(0,0,0,0.30)] xl:h-[510px] xl:w-[510px]"
-                />
-              </div>
+                Explore plants
+                <ArrowRight size={18} />
+              </Link>
+
+              <Link
+                href="/about"
+                className="inline-flex items-center rounded-xl border border-white/40 bg-white/10 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+              >
+                About PHYTO-NET
+              </Link>
             </div>
+
+            <p className="mt-10 text-xs font-bold tracking-[0.25em] text-white">
+              BORN IN RWANDA. BUILT FOR THE WORLD.
+            </p>
           </div>
         </section>
 
