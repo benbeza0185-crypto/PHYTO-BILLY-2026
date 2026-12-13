@@ -114,7 +114,7 @@ export default function DiseasesPage() {
           />
         ))}
 
-        {/* DARK PURPLE READABILITY OVERLAY */}
+        {/* DARK PURPLE OVERLAY */}
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#241630]/95 via-[#241630]/75 to-[#241630]/35" />
 
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#241630]/60 via-transparent to-[#241630]/20" />
@@ -141,6 +141,7 @@ export default function DiseasesPage() {
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
+
               <a
                 href="#disease-explorer"
                 className="rounded-full bg-[#d7c2a5] px-7 py-4 text-sm font-semibold text-[#281b32] transition hover:bg-white"
@@ -154,6 +155,14 @@ export default function DiseasesPage() {
               >
                 Research centre
               </a>
+
+              <Link
+                href="/diseases/diagnosis"
+                className="rounded-full border border-[#d7c2a5] px-7 py-4 text-sm font-semibold text-[#d7c2a5] transition hover:bg-[#d7c2a5] hover:text-[#281b32]"
+              >
+                Start Plant Diagnosis
+              </Link>
+
             </div>
 
             <div className="mt-12 flex items-center gap-3">
@@ -167,6 +176,7 @@ export default function DiseasesPage() {
                   }`}
                 />
               ))}
+
               <span className="ml-2 text-xs tracking-widest text-white/70">
                 RESEARCH IN MOTION
               </span>
@@ -183,6 +193,7 @@ export default function DiseasesPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#8b704f]">
               THE KNOWLEDGE CENTRE
             </p>
+
             <h2 className="mt-5 text-4xl font-semibold leading-tight sm:text-5xl">
               Understanding plant diseases begins with knowledge.
             </h2>
@@ -194,6 +205,55 @@ export default function DiseasesPage() {
             information and research topics to help students, researchers and
             agricultural communities understand plant health.
           </p>
+        </div>
+      </section>
+
+      {/* PLANT DIAGNOSIS FEATURE */}
+      <section className="px-6 pb-20 sm:px-12 lg:px-20">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-[#2a1c37] p-8 text-white sm:p-12 lg:p-16">
+          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#d7c2a5]">
+                PHYTO-NET INTELLIGENT DIAGNOSIS
+              </p>
+
+              <h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight sm:text-5xl">
+                A photograph could be the beginning of understanding plant health.
+              </h2>
+
+              <p className="mt-6 max-w-xl text-base leading-8 text-white/70">
+                Begin with a photograph of an affected plant. Our planned
+                diagnosis system will help users explore possible diseases,
+                review scientific findings and access verified plant-health
+                guidance.
+              </p>
+
+              <Link
+                href="/diseases/diagnosis"
+                className="mt-9 inline-flex rounded-full bg-[#d7c2a5] px-8 py-4 text-sm font-semibold text-[#281b32] transition hover:bg-white"
+              >
+                Open Diagnosis Centre
+              </Link>
+            </div>
+
+            <div className="border-t border-white/20 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <div className="space-y-7">
+                {[
+                  ["01", "Capture a plant photograph"],
+                  ["02", "Explore possible disease findings"],
+                  ["03", "Review verified treatment guidance"],
+                  ["04", "Schedule treatment reminders"],
+                ].map(([number, title]) => (
+                  <div key={number} className="flex gap-5">
+                    <span className="text-sm text-[#d7c2a5]">{number}</span>
+                    <p className="text-base font-medium">{title}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
         </div>
       </section>
 
@@ -209,9 +269,11 @@ export default function DiseasesPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#8b704f]">
                 KNOWLEDGE COLLECTION
               </p>
+
               <h2 className="mt-4 text-4xl font-semibold sm:text-5xl">
                 Explore the centre
               </h2>
+
               <p className="mt-4 max-w-xl leading-7 text-[#716879]">
                 Explore the main areas of plant disease knowledge and research.
               </p>
@@ -245,7 +307,9 @@ export default function DiseasesPage() {
                       alt={area.title}
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
+
                     <div className="absolute inset-0 bg-gradient-to-t from-[#21152d]/55 to-transparent" />
+
                     <span className="absolute bottom-5 left-5 text-sm font-medium tracking-[0.2em] text-white">
                       {area.number}
                     </span>
@@ -334,6 +398,7 @@ export default function DiseasesPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8b704f]">
             IMPORTANT INFORMATION
           </p>
+
           <p className="mt-4 max-w-4xl text-sm leading-7 text-[#716879]">
             PHYTO-NET provides educational plant health information. Website
             content should not be treated as a confirmed diagnosis or a
@@ -350,6 +415,7 @@ export default function DiseasesPage() {
             <p className="text-lg font-semibold tracking-[0.15em]">
               PHYTO-NET
             </p>
+
             <p className="mt-2 text-xs text-white/50">
               Plant Diseases Intelligence Centre
             </p>
