@@ -1,17 +1,77 @@
-
 import { NextRequest, NextResponse } from "next/server";
 
-
-const API_URL = "https://plant.id/api/v3/health_assessment";
+const IDENTIFICATION_URL = "https://plant.id/api/v3/identification";
+const HEALTH_URL = "https://plant.id/api/v3/health_assessment";
 
 const MAX_IMAGES = 5;
 const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-const ALLOWED_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-];
+type ProviderCall = {
+  ok: boolean;
+  data?: unknown;
+  error?: string;
+};
+
+async function callKindwise(
+  endpoint: string,
+  apiKey: string,
+  encodedImages: string[],
+  details: string
+): Promise<ProviderCall> {
+  const url = new URL(endpoint);
+  url.searchParams.set("language", "en");
+  url.searchParams.set("details", details);
+
+  try {
+    const response = await fetch(url.toString(), {
+      method: "POST",
+      headers: {
+        "Api-Key": apiKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        images: encodedImages,
+        similar_images: true,
+      }),
+      signal: AbortSignal.timeout(60000),
+    });
+
+    const responseText = await response.text();
+    let data: unknown;
+
+    try {
+      data = JSON.parse(responseText);
+    } catch {
+      return { ok: false, error: "The analysis provider returned an unreadable response." };
+    }
+
+    if (!response.ok) {
+      console.error("Kindwise request failed:", response.status, data);
+      return {
+        ok: false,
+        error: response.status === 402
+          ? "The plant analysis account has insufficient credits."
+          : "One part of the plant analysis service is temporarily unavailable.",
+      };
+    }
+
+    return { ok: true, data };
+  } catch (error) {
+    console.error("Kindwise connection error:", error);
+    return {
+      ok: false,
+      error: error instanceof Error && error.name === "TimeoutError"
+        ? "The analysis service took too long to respond."
+        : "Could not connect to the plant analysis service.",
+    };
+  }
+}
+
+function readObservation(formData: FormData, key: string, maxLength: number) {
+  const value = formData.get(key);
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -62,45 +122,37 @@ export async function POST(request: NextRequest) {
       encodedImages.push(buffer.toString("base64"));
     }
 
-    const url = new URL(API_URL);
+    const observations = {
+      symptoms: readObservation(formData, "symptoms", 2000),
+      duration: readObservation(formData, "duration", 100),
+      affectedArea: readObservation(formData, "affectedArea", 100),
+      watering: readObservation(formData, "watering", 100),
+      soil: readObservation(formData, "soil", 100),
+      growthStage: readObservation(formData, "growthStage", 100),
+    };
 
-    url.searchParams.set("language", "en");
-    url.searchParams.set(
-      "details",
-      "local_name,description,treatment,cause"
-    );
+    // Identification and health assessment are separate provider requests.
+    // Both are required for the complete PlantMind scan.
+    const [identification, healthAssessment] = await Promise.all([
+      callKindwise(
+        IDENTIFICATION_URL,
+        apiKey,
+        encodedImages,
+        "common_names,description,taxonomy,rank,gbif_id,inaturalist_id,synonyms,watering,propagation_methods"
+      ),
+      callKindwise(
+        HEALTH_URL,
+        apiKey,
+        encodedImages,
+        "local_name,description,cause"
+      ),
+    ]);
 
-    const providerResponse = await fetch(url.toString(), {
-      method: "POST",
-      headers: {
-        "Api-Key": apiKey,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        images: encodedImages,
-        similar_images: true,
-      }),
-      signal: AbortSignal.timeout(60000),
-    });
-
-    const responseText = await providerResponse.text();
-
-    let providerData: unknown;
-
-    try {
-      providerData = JSON.parse(responseText);
-    } catch {
+    if (!identification.ok && !healthAssessment.ok) {
       return NextResponse.json(
-        { error: "The diagnosis provider returned an invalid response." },
-        { status: 502 }
-      );
-    }
-
-    if (!providerResponse.ok) {
-      console.error("Kindwise provider error:", providerData);
-
-      return NextResponse.json(
-        { error: "The plant diagnosis provider rejected the request." },
+        {
+          error: identification.error || healthAssessment.error || "Plant analysis failed.",
+        },
         { status: 502 }
       );
     }
@@ -109,17 +161,23 @@ export async function POST(request: NextRequest) {
       success: true,
       provider: "Kindwise Plant.id",
       imageCount: encodedImages.length,
-      result: providerData,
+      identification: identification.ok ? identification.data : null,
+      identificationError: identification.error || null,
+      healthAssessment: healthAssessment.ok ? healthAssessment.data : null,
+      healthAssessmentError: healthAssessment.error || null,
+      observations,
+      completeness:
+        identification.ok && healthAssessment.ok ? "complete" : "partial",
     });
   } catch (error) {
-    console.error("Diagnosis API error:", error);
+    console.error("PlantMind diagnosis API error:", error);
 
     return NextResponse.json(
       {
         error:
           error instanceof Error && error.name === "TimeoutError"
-            ? "The diagnosis service took too long to respond."
-            : "An unexpected diagnosis error occurred.",
+            ? "The plant analysis service took too long to respond."
+            : "An unexpected plant analysis error occurred.",
       },
       { status: 500 }
     );
