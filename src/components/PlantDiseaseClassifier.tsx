@@ -11,10 +11,14 @@ type Suggestion = {
     local_name?: unknown;
     description?: unknown;
     cause?: unknown;
-    treatment?: {
-      biological?: string[];
-      prevention?: string[];
-    };
+    common_names?: unknown;
+    taxonomy?: unknown;
+    rank?: unknown;
+    gbif_id?: unknown;
+    inaturalist_id?: unknown;
+    synonyms?: unknown;
+    watering?: unknown;
+    propagation_methods?: unknown;
   };
 };
 
@@ -38,13 +42,16 @@ type ProviderResult = {
 type DiagnosisResult = {
   success?: boolean;
   provider?: string;
-  result?: {
+  identification?: {
     result?: ProviderResult;
-  };
-  assessment?: {
-    status?: string;
-    message?: string;
-  };
+  } | null;
+  identificationError?: string | null;
+  healthAssessment?: {
+    result?: ProviderResult;
+  } | null;
+  healthAssessmentError?: string | null;
+  observations?: Record<string, string>;
+  completeness?: "complete" | "partial";
   error?: string;
 };
 
@@ -142,6 +149,12 @@ export default function PlantDiseaseClassifier() {
       files.forEach((file) => {
         formData.append("images", file);
       });
+      formData.append("symptoms", description);
+      formData.append("duration", farmerDuration);
+      formData.append("affectedArea", farmerSpread);
+      formData.append("watering", farmerWatering);
+      formData.append("soil", farmerSoil);
+      formData.append("growthStage", farmerStage);
 
       const response = await fetch("/api/diagnosis", {
         method: "POST",
@@ -154,8 +167,8 @@ export default function PlantDiseaseClassifier() {
         throw new Error(data.error || "Plant assessment failed.");
       }
 
-      if (!data.result?.result) {
-        throw new Error("The provider returned no usable plant assessment.");
+      if (!data.identification && !data.healthAssessment) {
+        throw new Error("The provider returned no usable plant analysis.");
       }
 
       setDiagnosis(data);
@@ -170,11 +183,12 @@ export default function PlantDiseaseClassifier() {
     }
   }
 
-  const providerResult = diagnosis?.result?.result;
+  const identificationResult = diagnosis?.identification?.result;
+  const providerResult = diagnosis?.healthAssessment?.result;
 
   const plantDetected = providerResult?.is_plant?.binary;
   const plantSuggestions =
-    providerResult?.classification?.suggestions ?? [];
+    identificationResult?.classification?.suggestions ?? [];
 
   const health = providerResult?.is_healthy;
   const diseaseSuggestions =
@@ -444,21 +458,24 @@ export default function PlantDiseaseClassifier() {
                   Plant species identification
                 </h3>
 
-                {plantSuggestions.length === 0 ? (
+                {diagnosis?.identificationError ? (
                   <p className="mt-3 text-sm leading-6 text-[#6c6171]">
-                    The provider did not return a plant species.
-                    Try a clearer photograph showing the leaves and
-                    whole plant.
+                    Species identification could not be completed: {diagnosis.identificationError}
+                  </p>
+                ) : plantSuggestions.length === 0 ? (
+                  <p className="mt-3 text-sm leading-6 text-[#6c6171]">
+                    The provider did not return a reliable plant species.
+                    Try a clearer photograph showing the leaves and whole plant.
                   </p>
                 ) : (
                   <div className="mt-3 space-y-3">
-                    {plantSuggestions.slice(0, 5).map((item, index) => (
+                    {plantSuggestions.slice(0, 1).map((item) => (
                       <article
-                        key={item.id ?? `${item.name}-${index}`}
+                        key={item.id ?? item.name}
                         className="rounded-xl border border-[#e4dce7] bg-white p-4"
                       >
                         <p className="text-xs font-semibold uppercase tracking-wider text-purple-700">
-                          {index === 0 ? "Leading identification" : `Alternative ${index}`}
+                          Primary identification
                         </p>
 
                         <h4 className="mt-2 font-bold text-[#382447]">
@@ -472,9 +489,24 @@ export default function PlantDiseaseClassifier() {
                           </p>
                         )}
 
-                        {displayValue(item.details?.local_name) && (
+                        {displayValue(item.details?.common_names) && (
                           <p className="mt-2 text-sm text-[#625866]">
-                            Local name: {displayValue(item.details?.local_name)}
+                            Common names: {displayValue(item.details?.common_names)}
+                          </p>
+                        )}
+                        {displayValue(item.details?.taxonomy) && (
+                          <p className="mt-2 text-sm text-[#625866]">
+                            Taxonomy: {displayValue(item.details?.taxonomy)}
+                          </p>
+                        )}
+                        {displayValue(item.details?.rank) && (
+                          <p className="mt-2 text-sm text-[#625866]">
+                            Classification rank: {displayValue(item.details?.rank)}
+                          </p>
+                        )}
+                        {displayValue(item.details?.gbif_id) && (
+                          <p className="mt-2 text-sm text-[#625866]">
+                            GBIF reference: {displayValue(item.details?.gbif_id)}
                           </p>
                         )}
 
@@ -524,20 +556,23 @@ export default function PlantDiseaseClassifier() {
                   Possible disease explanations
                 </h3>
 
-                {diseaseSuggestions.length === 0 ? (
+                {diagnosis?.healthAssessmentError ? (
                   <p className="mt-3 text-sm leading-6 text-[#6c6171]">
-                    No disease suggestions were returned. This does
-                    not prove that the plant has no disease.
+                    Health assessment could not be completed: {diagnosis.healthAssessmentError}
+                  </p>
+                ) : diseaseSuggestions.length === 0 ? (
+                  <p className="mt-3 text-sm leading-6 text-[#6c6171]">
+                    No disease suggestion was returned. This does not prove that the plant has no disease.
                   </p>
                 ) : (
                   <div className="mt-3 space-y-4">
-                    {diseaseSuggestions.slice(0, 5).map((item, index) => (
+                    {diseaseSuggestions.slice(0, 1).map((item) => (
                       <article
-                        key={item.id ?? `${item.name}-${index}`}
+                        key={item.id ?? item.name}
                         className="rounded-xl border border-[#e4dce7] bg-white p-5"
                       >
                         <p className="text-xs font-semibold uppercase tracking-wider text-purple-700">
-                          {index === 0 ? "Leading possibility" : `Other possibility ${index}`}
+                          Leading health finding
                         </p>
 
                         <h4 className="mt-2 font-bold text-[#382447]">
