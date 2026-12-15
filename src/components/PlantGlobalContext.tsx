@@ -1,10 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getData } from "country-list";
+import NearbyAgriculturalSupport from "@/components/NearbyAgriculturalSupport";
+
+export type PlantWeatherContext = {
+  location: string;
+  coordinates: [number, number];
+  weather: WeatherData;
+};
 
 type Props = {
   plantName: string;
   diseaseName: string;
+  onWeatherContext?: (context: PlantWeatherContext | null) => void;
 };
 
 type Country = {
@@ -23,6 +32,9 @@ type GeoFeature = {
     coordinates: [number, number];
   };
   properties: {
+    osm_key?: string;
+    osm_value?: string;
+    type?: string;
     name?: string;
     country?: string;
     countrycode?: string;
@@ -169,6 +181,7 @@ function getPlaceName(place: GeoFeature) {
 export default function PlantGlobalContext({
   plantName,
   diseaseName,
+  onWeatherContext,
 }: Props) {
   const [countries, setCountries] = useState<Country[]>([]);
   const [countryCode, setCountryCode] = useState("");
@@ -182,44 +195,18 @@ export default function PlantGlobalContext({
   const [loadingWeather, setLoadingWeather] = useState(false);
   const [error, setError] = useState("");
 
+  // Send only confirmed, selected location and retrieved weather
+  // to the parent diagnosis component.
   useEffect(() => {
-    let active = true;
+    const worldwideCountries: Country[] = getData()
+      .map(({ name, code }) => ({
+        name: { common: name },
+        cca2: code,
+      }))
+      .sort((a, b) => a.name.common.localeCompare(b.name.common));
 
-    async function loadCountries() {
-      try {
-        const response = await fetch(
-          "https://restcountries.com/v3.1/all?fields=name,cca2"
-        );
-
-        if (!response.ok) {
-          throw new Error("Country list is currently unavailable.");
-        }
-
-        const data: Country[] = await response.json();
-
-        if (active) {
-          setCountries(
-            data
-              .filter((country) => country.name?.common && country.cca2)
-              .sort((a, b) =>
-                a.name.common.localeCompare(b.name.common)
-              )
-          );
-        }
-      } catch {
-        if (active) {
-          setError("Unable to load the worldwide country list. Please refresh the page and try again.");
-        }
-      } finally {
-        if (active) setLoadingCountries(false);
-      }
-    }
-
-    loadCountries();
-
-    return () => {
-      active = false;
-    };
+    setCountries(worldwideCountries);
+    setLoadingCountries(false);
   }, []);
 
   const selectedCountry = countries.find(
@@ -245,12 +232,12 @@ export default function PlantGlobalContext({
       return;
     }
 
-    const enteredAddress = Object.values(address)
-      .map((value) => value.trim())
-      .filter(Boolean);
+    const entered = Object.entries(address)
+      .map(([key, value]) => [key, String(value).trim()] as const)
+      .filter(([, value]) => Boolean(value));
 
-    if (enteredAddress.length === 0) {
-      setError("Enter at least one location detail, such as a district, city, village or street.");
+    if (entered.length === 0) {
+      setError("Enter at least one location detail.");
       return;
     }
 
@@ -258,42 +245,215 @@ export default function PlantGlobalContext({
     setError("");
     setMatches([]);
     setWeather(null);
+    setPlaceName("");
     setCoordinates(null);
+    onWeatherContext?.(null);
 
     try {
-      const query = [
-        ...enteredAddress,
-        selectedCountry.name.common,
-      ].join(", ");
+      const values = Object.fromEntries(entered);
+      const country = selectedCountry.name.common;
 
-      const response = await fetch(
-        `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5&lang=en`
+      // Try the complete address first, followed by shorter combinations.
+      const queryParts = [
+        entered.map(([, value]) => value),
+        [
+          values.village,
+          values.cell,
+          values.sector,
+          values.district,
+          values.province,
+        ].filter(Boolean),
+        [
+          values.village,
+          values.district,
+          values.province,
+        ].filter(Boolean),
+        [
+          values.sector,
+          values.district,
+          values.province,
+        ].filter(Boolean),
+      ];
+
+      const queries = Array.from(
+        new Set(
+          queryParts
+            .filter((parts) => parts.length > 0)
+            .map((parts) => [...parts, country].join(", "))
+        )
       );
 
-      if (!response.ok) {
-        throw new Error("The location search service is unavailable.");
+      const allResults = new Map<string, GeoFeature>();
+
+      for (const query of queries) {
+        const params = new URLSearchParams({
+          q: query,
+          limit: "20",
+          lang: "en",
+        });
+
+        const response = await fetch(
+          `https://photon.komoot.io/api/?${params.toString()}`,
+          { headers: { Accept: "application/json" } }
+        );
+
+        if (!response.ok) {
+          continue;
+        }
+
+        const data = await response.json() as {
+          features?: GeoFeature[];
+        };
+
+        for (const item of data.features || []) {
+          const coords = item.geometry?.coordinates;
+
+          if (
+            !Array.isArray(coords) ||
+            coords.length < 2 ||
+            !Number.isFinite(coords[0]) ||
+            !Number.isFinite(coords[1])
+          ) {
+            continue;
+          }
+
+          const key = `${coords[0]},${coords[1]}`;
+          if (!allResults.has(key)) {
+            allResults.set(key, item);
+          }
+        }
       }
 
-      const data = await response.json();
-      const results: GeoFeature[] = data.features || [];
+      const normalize = (value: unknown) =>
+        String(value || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^\p{L}\p{N}]+/gu, " ")
+          .trim();
 
-      const countryMatches = results.filter(
-        (item) =>
-          item.properties.countrycode?.toUpperCase() === countryCode
+      const countryResults = Array.from(allResults.values()).filter(
+        (item) => {
+          const p = item.properties;
+          const code = normalize(p.countrycode).toUpperCase();
+          const name = normalize(p.country);
+
+          return code === countryCode ||
+            (!code && name === normalize(country));
+        }
       );
 
-      if (countryMatches.length === 0) {
+      if (countryResults.length === 0) {
         throw new Error(
-          "No matching location was found in the selected country. Check the spelling or add more address details."
+          `No map results were found in ${country}. Check the spelling or try a nearby town or district.`
         );
       }
 
-      setMatches(countryMatches);
+      // Do not present rivers, streams or water bodies as farm locations.
+      const usableResults = countryResults.filter((item) => {
+        const p = item.properties;
+        const key = normalize(p.osm_key);
+        const value = normalize(p.osm_value);
+
+        return key !== "waterway" &&
+          !["river", "stream", "lake", "pond", "reservoir"].includes(value);
+      });
+
+      const candidates = usableResults.length
+        ? usableResults
+        : countryResults;
+
+      // Photon can store administrative names in different fields.
+      // Compare each entered name against all available address fields.
+      const searchableFields = [
+        "name",
+        "state",
+        "county",
+        "district",
+        "city",
+        "town",
+        "village",
+        "suburb",
+        "locality",
+        "municipality",
+        "street",
+        "postcode",
+      ] as const;
+
+      const weights: Record<string, number> = {
+        village: 8,
+        cell: 7,
+        sector: 6,
+        district: 5,
+        province: 4,
+        city: 3,
+        town: 3,
+        location: 2,
+        street: 1,
+        postcode: 1,
+      };
+
+      function scoreLocation(item: GeoFeature) {
+        const p = item.properties as Record<string, unknown>;
+
+        const searchable = searchableFields
+          .map((field) => normalize(p[field]))
+          .filter(Boolean);
+
+        const combined = searchable.join(" ");
+        let score = 0;
+        let matched = 0;
+
+        for (const [field, value] of entered) {
+          const expected = normalize(value);
+
+          if (!expected) continue;
+
+          const found = searchable.some(
+            (actual) => actual.includes(expected) ||
+              expected.includes(actual)
+          );
+
+          if (found || combined.includes(expected)) {
+            score += weights[field] || 2;
+            matched += 1;
+          }
+        }
+
+        return { score, matched };
+      }
+
+      const ranked = candidates
+        .map((item) => ({
+          item,
+          result: scoreLocation(item),
+        }))
+        .sort((a, b) =>
+          b.result.score - a.result.score ||
+          b.result.matched - a.result.matched
+        );
+
+      const results = ranked.slice(0, 10).map(({ item }) => item);
+
+      if (results.length === 0) {
+        throw new Error(
+          "The map did not return usable location results. Try a nearby town or district."
+        );
+      }
+
+      setMatches(results);
+
+      if (ranked[0].result.matched === 0) {
+        setError(
+          "Map results were found in your selected country, but the entered locality names could not be matched reliably. Review the suggestions carefully before selecting one."
+        );
+      }
     } catch (err) {
+      setMatches([]);
       setError(
         err instanceof Error
           ? err.message
-          : "Unable to find that location."
+          : "Unable to search for this location. Please try again."
       );
     } finally {
       setSearching(false);
@@ -607,6 +767,13 @@ export default function PlantGlobalContext({
             may not represent conditions at the exact plant or farm.
           </p>
         </div>
+      )}
+
+      {coordinates && (
+        <NearbyAgriculturalSupport
+          latitude={coordinates[0]}
+          longitude={coordinates[1]}
+        />
       )}
     </section>
   );

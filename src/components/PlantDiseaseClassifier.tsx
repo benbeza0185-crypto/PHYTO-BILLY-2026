@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import PlantGlobalContext from "@/components/PlantGlobalContext";
-
+import { useCallback, useRef, useState } from "react";
+import PlantGlobalContext, {
+  type PlantWeatherContext,
+} from "@/components/PlantGlobalContext";
 type Suggestion = {
   id?: string;
   name?: string;
@@ -100,6 +101,15 @@ export default function PlantDiseaseClassifier() {
   const [farmerWatering, setFarmerWatering] = useState("");
   const [farmerSoil, setFarmerSoil] = useState("");
   const [farmerStage, setFarmerStage] = useState("");
+  const [weatherContext, setWeatherContext] =
+    useState<PlantWeatherContext | null>(null);
+
+  const handleWeatherContext = useCallback(
+    (context: PlantWeatherContext | null) => {
+      setWeatherContext(context);
+    },
+    []
+  );
 
   function handleFiles(selectedFiles: FileList | null) {
     if (!selectedFiles) return;
@@ -168,6 +178,10 @@ export default function PlantDiseaseClassifier() {
       formData.append("watering", farmerWatering);
       formData.append("soil", farmerSoil);
       formData.append("growthStage", farmerStage);
+      formData.append(
+        "locationWeather",
+        JSON.stringify(weatherContext)
+      );
 
       const response = await fetch("/api/diagnosis", {
         method: "POST",
@@ -289,13 +303,14 @@ export default function PlantDiseaseClassifier() {
           {/* FARMER OBSERVATIONS */}
           <div className="mt-6 rounded-2xl border border-purple-200 bg-purple-50 p-5">
             <h3 className="text-lg font-bold text-[#382447]">
-              Plant history and observations
+              Additional Information (Optional)
             </h3>
 
             <p className="mt-2 text-sm leading-6 text-[#6c6171]">
-              These observations help a specialist interpret the
-              AI-generated findings. They are not independently
-              verified by the image model.
+              You may provide extra details to improve the assessment.
+              Every field in this section is optional. You can leave
+              everything blank and continue using your plant photograph.
+              These observations are not independently verified by the image model.
             </p>
 
             <label className="mt-5 block text-sm font-semibold text-[#382447]">
@@ -722,6 +737,7 @@ export default function PlantDiseaseClassifier() {
         <PlantGlobalContext
           plantName={plantName}
           diseaseName={diseaseName}
+          onWeatherContext={handleWeatherContext}
         />
       )}
     </div>

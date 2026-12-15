@@ -43,43 +43,59 @@ async function callKindwise(
     try {
       data = JSON.parse(responseText);
     } catch {
-      return { ok: false, error: "The analysis provider returned an unreadable response." };
+      return {
+        ok: false,
+        error: "The analysis provider returned an unreadable response.",
+      };
     }
 
     if (!response.ok) {
       console.error("Kindwise request failed:", response.status, data);
+
       return {
         ok: false,
-        error: response.status === 402
-          ? "The plant analysis account has insufficient credits."
-          : "One part of the plant analysis service is temporarily unavailable.",
+        error:
+          response.status === 402
+            ? "The plant analysis account has insufficient credits."
+            : "One part of the plant analysis service is temporarily unavailable.",
       };
     }
 
     return { ok: true, data };
   } catch (error) {
     console.error("Kindwise connection error:", error);
+
     return {
       ok: false,
-      error: error instanceof Error && error.name === "TimeoutError"
-        ? "The analysis service took too long to respond."
-        : "Could not connect to the plant analysis service.",
+      error:
+        error instanceof Error && error.name === "TimeoutError"
+          ? "The analysis service took too long to respond."
+          : "Could not connect to the plant analysis service.",
     };
   }
 }
 
-function readObservation(formData: FormData, key: string, maxLength: number) {
+function readObservation(
+  formData: FormData,
+  key: string,
+  maxLength: number
+) {
   const value = formData.get(key);
-  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+
+  return typeof value === "string"
+    ? value.trim().slice(0, maxLength)
+    : "";
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const apiKey = process.env.KINDWISE_API_KEY;
+    const kindwiseKey = process.env.KINDWISE_API_KEY;
 
-    if (!apiKey) {
+    if (!kindwiseKey) {
       return NextResponse.json(
-        { error: "KINDWISE_API_KEY is missing from the server environment." },
+        {
+          error: "KINDWISE_API_KEY is missing from the server environment.",
+        },
         { status: 500 }
       );
     }
@@ -119,7 +135,9 @@ export async function POST(request: NextRequest) {
       }
 
       const buffer = Buffer.from(await image.arrayBuffer());
-      encodedImages.push(buffer.toString("base64"));
+      const base64 = buffer.toString("base64");
+
+      encodedImages.push(base64);
     }
 
     const observations = {
@@ -131,18 +149,40 @@ export async function POST(request: NextRequest) {
       growthStage: readObservation(formData, "growthStage", 100),
     };
 
-    // Identification and health assessment are separate provider requests.
-    // Both are required for the complete PlantMind scan.
+    // Accept only a small, valid JSON weather context from the client.
+    // Invalid or missing weather never blocks the plant diagnosis.
+    let locationWeather: unknown = null;
+    const weatherText = readObservation(
+      formData,
+      "locationWeather",
+      6000
+    );
+
+    if (weatherText) {
+      try {
+        const parsedWeather: unknown = JSON.parse(weatherText);
+        if (
+          parsedWeather &&
+          typeof parsedWeather === "object" &&
+          !Array.isArray(parsedWeather)
+        ) {
+          locationWeather = parsedWeather;
+        }
+      } catch {
+        console.warn("Invalid location/weather context was ignored.");
+      }
+    }
+
     const [identification, healthAssessment] = await Promise.all([
       callKindwise(
         IDENTIFICATION_URL,
-        apiKey,
+        kindwiseKey,
         encodedImages,
         "common_names,description,taxonomy,rank,gbif_id,inaturalist_id,synonyms,watering,propagation_methods"
       ),
       callKindwise(
         HEALTH_URL,
-        apiKey,
+        kindwiseKey,
         encodedImages,
         "local_name,description,cause"
       ),
@@ -151,7 +191,10 @@ export async function POST(request: NextRequest) {
     if (!identification.ok && !healthAssessment.ok) {
       return NextResponse.json(
         {
-          error: identification.error || healthAssessment.error || "Plant analysis failed.",
+          error:
+            identification.error ||
+            healthAssessment.error ||
+            "Plant analysis failed.",
         },
         { status: 502 }
       );
@@ -176,7 +219,7 @@ export async function POST(request: NextRequest) {
       {
         error:
           error instanceof Error && error.name === "TimeoutError"
-            ? "The plant analysis service took too long to respond."
+            ? "Plant analysis took too long to respond."
             : "An unexpected plant analysis error occurred.",
       },
       { status: 500 }
