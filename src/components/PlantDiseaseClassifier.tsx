@@ -580,13 +580,13 @@ export default function PlantDiseaseClassifier() {
                         )}
 
                         {item.details?.treatment?.prevention &&
-                          item.details.treatment.prevention.length > 0 && (
+                          item.details?.treatment.prevention.length > 0 && (
                             <div className="mt-4">
                               <p className="text-sm font-semibold text-[#382447]">
                                 Prevention information
                               </p>
                               <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-[#625866]">
-                                {item.details.treatment.prevention.map(
+                                {item.details?.treatment.prevention.map(
                                   (entry, entryIndex) => (
                                     <li key={entryIndex}>{entry}</li>
                                   )
