@@ -474,13 +474,13 @@ export default function PlantDiseaseClassifier() {
 
                         {displayValue(item.details?.local_name) && (
                           <p className="mt-2 text-sm text-[#625866]">
-                            Local name: {displayValue(item.details.local_name)}
+                            Local name: {displayValue(item.details?.local_name)}
                           </p>
                         )}
 
                         {displayValue(item.details?.description) && (
                           <p className="mt-2 text-sm leading-6 text-[#625866]">
-                            {displayValue(item.details.description)}
+                            {displayValue(item.details?.description)}
                           </p>
                         )}
                       </article>
@@ -553,7 +553,7 @@ export default function PlantDiseaseClassifier() {
 
                         {displayValue(item.details?.local_name) && (
                           <p className="mt-2 text-sm text-[#625866]">
-                            Local name: {displayValue(item.details.local_name)}
+                            Local name: {displayValue(item.details?.local_name)}
                           </p>
                         )}
 
@@ -563,7 +563,7 @@ export default function PlantDiseaseClassifier() {
                               Explanation
                             </p>
                             <p className="mt-1 text-sm leading-7 text-[#625866]">
-                              {displayValue(item.details.description)}
+                              {displayValue(item.details?.description)}
                             </p>
                           </div>
                         )}
@@ -574,7 +574,7 @@ export default function PlantDiseaseClassifier() {
                               Possible cause
                             </p>
                             <p className="mt-1 text-sm leading-7 text-[#625866]">
-                              {displayValue(item.details.cause)}
+                              {displayValue(item.details?.cause)}
                             </p>
                           </div>
                         )}
