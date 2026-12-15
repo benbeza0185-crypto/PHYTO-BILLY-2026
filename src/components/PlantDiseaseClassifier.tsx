@@ -19,6 +19,9 @@ type Suggestion = {
     synonyms?: unknown;
     watering?: unknown;
     propagation_methods?: unknown;
+    treatment?: {
+      prevention?: string[];
+    };
   };
 };
 
@@ -65,8 +68,18 @@ function displayValue(value: unknown): string {
     return value.map(displayValue).filter(Boolean).join(", ");
   }
 
-  if (value && typeof value === "object" && "value" in value) {
-    return displayValue((value as { value: unknown }).value);
+  if (value && typeof value === "object") {
+    if ("value" in value) {
+      return displayValue((value as { value: unknown }).value);
+    }
+
+    return Object.entries(value as Record<string, unknown>)
+      .map(([key, item]) => {
+        const rendered = displayValue(item);
+        return rendered ? `${key}: ${rendered}` : "";
+      })
+      .filter(Boolean)
+      .join(", ");
   }
 
   return "";
