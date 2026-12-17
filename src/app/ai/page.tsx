@@ -192,7 +192,7 @@ export default function PhytoAIPage() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            {["BioCLIP 2", "GBIF TAXONOMY", "QWEN3"].map((item) => (
+            {["OPENROUTER", "GROQ", "GBIF TAXONOMY"].map((item) => (
               <span
                 key={item}
                 className="rounded-full border border-purple-400/40 bg-purple-400/10 px-4 py-2 text-xs font-bold tracking-wider text-purple-100"
@@ -214,8 +214,9 @@ export default function PhytoAIPage() {
             </h2>
 
             <p className="mt-2 text-sm leading-6 text-[#897b94]">
-              Upload a clear plant photograph to explore possible species
-              matches and botanical information.
+              Plant photograph recognition is being prepared for a separate
+              BioCLIP 2 model host. AI chat is available first; image analysis
+              will be enabled after that model is deployed.
             </p>
 
             <input
