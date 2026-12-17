@@ -1,3 +1,9 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env.local")
+
 import asyncio
 
 import httpx
@@ -20,6 +26,7 @@ from config import (
 
 from schemas import ChatRequest, ChatResponse
 from prompts import SYSTEM_PROMPT, build_user_prompt
+from ai_router import ask_cloud_ai
 from recognize import recognize_image
 from intelligence import (
     build_botanical_evidence,
@@ -68,34 +75,37 @@ async def root():
 
 @app.get("/health")
 async def health():
+    ollama_status = "offline"
+    model_available = False
+
     try:
-        async with httpx.AsyncClient(timeout=15) as client:
+        async with httpx.AsyncClient(timeout=3) as client:
             response = await client.get(OLLAMA_TAGS_URL)
             response.raise_for_status()
 
+        ollama_status = "online"
         models = response.json().get("models", [])
-
-        available = any(
+        model_available = any(
             item.get("name", "").startswith(LANGUAGE_MODEL)
             for item in models
         )
+    except (httpx.HTTPError, ValueError):
+        pass
 
-        return {
-            "success": True,
-            "api": "online",
-            "ollama": "online",
-            "language_model": LANGUAGE_MODEL,
-            "model_available": available,
-            "vision_engine": "BioCLIP 2",
-            "vision_model_loaded": False,
-            "taxonomy_source": "GBIF"
-        }
-
-    except httpx.HTTPError as error:
-        raise HTTPException(
-            status_code=503,
-            detail=f"Ollama unavailable: {error}"
-        )
+    return {
+        "success": True,
+        "api": "online",
+        "providers": {
+            "openrouter_configured": bool(os.getenv("OPENROUTER_API_KEY")),
+            "groq_configured": bool(os.getenv("GROQ_API_KEY"))
+        },
+        "ollama": ollama_status,
+        "language_model": LANGUAGE_MODEL,
+        "model_available": model_available,
+        "vision_engine": "BioCLIP 2",
+        "vision_model_loaded": False,
+        "taxonomy_source": "GBIF"
+    }
 
 
 async def ask_qwen(
@@ -161,9 +171,38 @@ async def ask_qwen(
         )
 
 
+
+
+async def ask_best_ai(
+    message: str,
+    language: str = "English",
+    detail: str = "detailed",
+    context: str = ""
+):
+    prompt = build_user_prompt(
+        message=message,
+        language=language,
+        detail=detail,
+        context=context
+    )
+
+    cloud_answer = await ask_cloud_ai(SYSTEM_PROMPT, prompt)
+
+    if cloud_answer:
+        return cloud_answer
+
+    # Preserve the existing local Qwen fallback.
+    return await ask_qwen(
+        message=message,
+        language=language,
+        detail=detail,
+        context=context
+    )
+
+
 @app.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest):
-    answer = await ask_qwen(
+    answer = await ask_best_ai(
         message=request.message,
         language=request.language,
         detail=request.detail,
@@ -172,7 +211,7 @@ async def chat(request: ChatRequest):
 
     return ChatResponse(
         success=True,
-        model=LANGUAGE_MODEL,
+        model="PHYTO-NET Multi-Provider AI",
         response=answer
     )
 
@@ -249,7 +288,7 @@ async def identify(
         )
     )
 
-    interpretation = await ask_qwen(
+    interpretation = await ask_best_ai(
         message=question,
         language=language,
         detail=detail,
